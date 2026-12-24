@@ -1,0 +1,14 @@
+block,preview,watch_new,watch_both,keep_new,keep_both,previews_run
+1,"selected rows, condition on the row alone",yes,yes,yes,yes,8
+1,insertion of rows with given keys,yes,yes,yes,yes,1
+1,all rows that a statement reads,yes,yes,yes,yes,1
+2,"first rows of an order, ordering value shown",yes,yes,no,no,2
+2,"rows with the largest value, value shown",yes,yes,no,no,1
+2,"condition with a looked-up value, value shown",yes,yes,no,no,2
+3,"number of selected rows, sums (empty sum: 0)",no,yes,no,yes,3
+3,first rows of an order and the number of all,no,yes,no,no,1
+4,the second block without the deciding value,no,no,no,no,3
+4,"averages, extreme values alone, distinct counts",no,no,no,no,3
+4,rows compared with an average or a count,no,no,no,no,2
+4,rows found or missing in another table,no,no,no,no,2
+4,all duplicates but the first,no,no,no,no,1

@@ -1,0 +1,16 @@
+[
+{"id":1,"sql_context":"CREATE TABLE salesperson (salesperson_id INT, name TEXT, region TEXT); INSERT INTO salesperson (salesperson_id, name, region) VALUES (1, 'John Doe', 'North'), (2, 'Jane Smith', 'South');","sql":"UPDATE salesperson SET region = 'East' WHERE name = 'John Doe';"},
+{"id":2,"sql_context":"CREATE TABLE wells (id INT PRIMARY KEY, region VARCHAR(20), volume INT, drill_date DATE); INSERT INTO wells (id, region, volume, drill_date) VALUES (1, 'Gulf', 100, '2019-01-01'), (2, 'North', 50, '2021-05-05');","sql":"DELETE FROM wells WHERE volume < 80 AND drill_date < '2020-01-01';"},
+{"id":3,"sql_context":"CREATE TABLE a (id INT, v INT); INSERT INTO a VALUES (1, 5), (2, 7);","sql":"DELETE FROM a WHERE v = (SELECT MAX(v) FROM a);"},
+{"id":4,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT, b_id INT); CREATE TABLE b (id INT PRIMARY KEY, flag INT); INSERT INTO a (id, v, b_id) VALUES (1,5,1),(2,7,2); INSERT INTO b (id, flag) VALUES (1,0),(2,1);","sql":"DELETE FROM a WHERE b_id IN (SELECT id FROM b WHERE flag = 1);"},
+{"id":5,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); INSERT INTO a (id, v) VALUES (1,5),(2,7);","sql":"UPDATE a SET v = v * 1.1 WHERE v > (SELECT AVG(v) FROM a);"},
+{"id":6,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); INSERT INTO a (id, v) VALUES (1,5),(2,7);","sql":"INSERT INTO a (id, v) VALUES (3, 9);"},
+{"id":7,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); CREATE TABLE b (id INT PRIMARY KEY, w INT); INSERT INTO b (id, w) VALUES (1,5),(2,7);","sql":"INSERT INTO a (id, v) SELECT id, w FROM b WHERE w > 5;"},
+{"id":8,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT, seen DATE); INSERT INTO a (id, v, seen) VALUES (1,5,'2024-01-01'),(2,7,'2024-07-01');","sql":"DELETE FROM a WHERE seen < CURRENT_DATE;"},
+{"id":9,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); CREATE TABLE b (id INT PRIMARY KEY, w INT); INSERT INTO b (id, w) VALUES (1,5),(2,7);","sql":"UPDATE a SET v = (SELECT w FROM b WHERE id = 2) WHERE id = 1;"},
+{"id":10,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT, n TEXT); INSERT INTO a (id, v, n) VALUES (1,5,'x'),(2,7,'y');","sql":"DELETE FROM a ORDER BY v DESC LIMIT 1;"},
+{"id":11,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); INSERT INTO a (id, v) VALUES (1,5),(2,7);","sql":"SELECT * FROM a;"},
+{"id":12,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); INSERT INTO a (id, v) VALUES (1,5),(2,7);","sql":"DELETE FROM a WHERE id NOT IN (SELECT MIN(id) FROM a GROUP BY v);"},
+{"id":13,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT); CREATE TABLE b (id INT PRIMARY KEY, w INT); INSERT INTO b (id, w) VALUES (1,5),(2,7);","sql":"UPDATE a SET v = b.w FROM b WHERE a.id = b.id;"},
+{"id":14,"sql_context":"CREATE TABLE a (id INT PRIMARY KEY, v INT, n TEXT); INSERT INTO a (id, v, n) VALUES (1,5,'x'),(2,7,'y');","sql":"UPDATE a SET n = CONCAT(n, '!') WHERE n LIKE '%x%' OR v BETWEEN 5 AND 6;"}
+]

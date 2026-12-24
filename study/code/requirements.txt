@@ -1,0 +1,9 @@
+sqlglot==30.41.0
+duckdb==2.0.1
+mcp==2.3.0
+numpy==2.4.6
+pandas==2.2.3
+pyarrow==23.0.1
+huggingface_hub==1.33.0
+pytest==9.1.1
+hypothesis==6.170.17

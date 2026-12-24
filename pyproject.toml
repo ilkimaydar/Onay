@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onay"
+version = "0.1.0"
+description = "tells you when the preview of a database change that you are reading is no longer true"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE*", "THIRD_PARTY*"]
+authors = [{name = "Ilkim Aydar"}]
+keywords = ["human approval", "AI agents", "databases", "incremental view maintenance", "Model Context Protocol"]
+dependencies = ["sqlglot>=30.41,<31"]
+
+[project.optional-dependencies]
+dev = ["matplotlib>=3.7", "pytest>=7", "hypothesis>=6", "numpy>=1.24"]
+
+[project.urls]
+Homepage = "https://github.com/ilkimaydar/Onay"
+Repository = "https://github.com/ilkimaydar/Onay"
+Demo = "https://huggingface.co/spaces/ilkimaydar/Onay-demo"
+
+[tool.setuptools]
+packages = ["onay"]

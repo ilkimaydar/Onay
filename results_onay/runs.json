@@ -1,0 +1,32 @@
+{
+ "machine": "Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13",
+ "made-up data if set": [
+  "CP5_DRY"
+ ],
+ "runs": [
+  {
+   "name": "trackers",
+   "what": "bulk writes of the Eclipse and Mozilla trackers, waiting times of persons",
+   "command": "cd code; bash jobs/CP5-S1.sh",
+   "minutes": 3.4
+  },
+  {
+   "name": "musicbrainz",
+   "what": "voted edits of MusicBrainz, the first part of the export",
+   "command": "cd code; bash jobs/CP5-S2.sh",
+   "minutes": 19.1
+  },
+  {
+   "name": "cost",
+   "what": "cost of the notice in SQLite and DuckDB, the service (the machine must be alone)",
+   "command": "cd code; bash jobs/CP5-S3.sh",
+   "minutes": "follows"
+  },
+  {
+   "name": "statements",
+   "what": "classes of the statements of a public corpus, random test of the watchers",
+   "command": "cd code; bash jobs/CP5-S4.sh",
+   "minutes": "follows"
+  }
+ ]
+}

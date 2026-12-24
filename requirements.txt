@@ -1,0 +1,2 @@
+# everything that the verification programs, tables and figures need; the package alone needs less (see pyproject.toml)
+.[dev]

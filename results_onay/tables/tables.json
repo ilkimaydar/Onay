@@ -1,0 +1,79 @@
+[
+ {
+  "name": "previews",
+  "source": "previews.csv",
+  "columns": [
+   {
+    "field": "preview",
+    "head": "Preview",
+    "align": "p"
+   },
+   {
+    "field": "watch_new",
+    "head": "new"
+   },
+   {
+    "field": "watch_both",
+    "head": "both"
+   },
+   {
+    "field": "keep_new",
+    "head": "new"
+   },
+   {
+    "field": "keep_both",
+    "head": "both"
+   }
+  ],
+  "rules_after": {
+   "field": "block"
+  },
+  "groups": [
+   {
+    "head": "Holds?",
+    "columns": [
+     "watch_new",
+     "watch_both"
+    ]
+   },
+   {
+    "head": "Live?",
+    "columns": [
+     "keep_new",
+     "keep_both"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "counterexamples print",
+  "source": "counterexamples_print.csv",
+  "columns": [
+   {
+    "field": "preview",
+    "head": "Preview",
+    "align": "p"
+   },
+   {
+    "field": "log",
+    "head": "Log",
+    "align": "p"
+   },
+   {
+    "field": "a",
+    "head": "Start in which the preview stays valid",
+    "align": "p"
+   },
+   {
+    "field": "b",
+    "head": "Start in which it becomes outdated",
+    "align": "p"
+   },
+   {
+    "field": "write",
+    "head": "Same write in both",
+    "align": "p"
+   }
+  ]
+ }
+]

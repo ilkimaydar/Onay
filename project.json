@@ -1,0 +1,48 @@
+{
+ "name": "Onay",
+ "package": "onay",
+ "summary": "tells you when the preview of a database change that you are reading is no longer true",
+ "version": "0.1.0",
+ "year": 2026,
+ "license": "MIT",
+ "license_texts": "CC-BY-4.0",
+ "authors": [
+  {
+   "family": "Aydar",
+   "given": "Ilkim",
+   "affiliation": "University of the District of Columbia"
+  }
+ ],
+ "keywords": [
+  "human approval",
+  "AI agents",
+  "databases",
+  "incremental view maintenance",
+  "Model Context Protocol"
+ ],
+ "python": ">=3.10",
+ "needs": [
+  "sqlglot>=30.41,<31"
+ ],
+ "dev": [
+  "matplotlib>=3.7",
+  "pytest>=7",
+  "hypothesis>=6",
+  "numpy>=1.24"
+ ],
+ "packages": [
+  "onay"
+ ],
+ "package_data": {},
+ "notebooks": [
+  "Quickstart"
+ ],
+ "addresses": {
+  "github": "https://github.com/ilkimaydar/Onay",
+  "pypi": "",
+  "arxiv": "",
+  "doi_preprint": "",
+  "doi_software": "",
+  "space": "https://huggingface.co/spaces/ilkimaydar/Onay-demo"
+ }
+}

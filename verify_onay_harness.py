@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Checks the software: self test, sources equal to those of the experiments, their unit tests, tables and figures from the result files. A minute or two."""
+import importlib
+import os
+import pkgutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DONE = []
+
+
+def check(name, good, more=""):
+    DONE.append(bool(good))
+    print(f"{'PASS' if good else 'FAIL'}  {name} {more}", flush=True)
+
+
+def run(*cmd, cwd=ROOT):
+    return subprocess.run([sys.executable, "-B", *cmd], cwd=cwd, capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+
+
+def text(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return f.read()
+
+
+def main():
+    r = run("-m", "onay.selftest")
+    check("self test", r.returncode == 0, r.stdout.strip().split("\n")[-1] + r.stderr[-400:])
+    r = run("sync_metadata.py", "--check")
+    check("name, author, version and addresses are the same in all files", r.returncode == 0, r.stdout.strip())
+    import onay as package
+    names = [m.name for m in pkgutil.walk_packages(package.__path__, "onay.") if not m.name.endswith("selftest")]
+    check("every module of the package can be loaded", all(importlib.import_module(n) for n in names), f"{len(names)} modules")
+    same = [f for f in ("plan.py", "watcher.py", "hosts.py") if text("onay", f) == text("study", "code", "watch", f)]
+    check("sources equal those of the experiments", len(same) == 3, ", ".join(same) + "; service.py differs in the line that says how to start it")
+    r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", cwd=os.path.join(ROOT, "study", "code"))
+    check("unit tests of the experiments (the part on DuckDB only if duckdb is installed)", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
+    with tempfile.TemporaryDirectory() as d:
+        r = run("export_onay_tables.py", "--out", d)
+        check("tables", r.returncode == 0 and os.path.getsize(os.path.join(d, "tables.md")) > 300, r.stdout.strip())
+        check("tables equal the stored ones", open(os.path.join(d, "tables.md"), encoding="utf-8").read() == text("results_onay", "tables", "tables.md"))
+        r = run("plot_onay_figures.py", "--out", d)
+        check("figures", r.returncode == 0, f"{sum(f.endswith('.pdf') for f in os.listdir(d))} drawn" + (r.stdout[-600:] + r.stderr[-600:] if r.returncode else ""))
+    print(f"{sum(DONE)} of {len(DONE)} checks passed")
+    return 0 if all(DONE) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
