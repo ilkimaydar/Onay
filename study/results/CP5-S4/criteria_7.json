@@ -1,0 +1,24 @@
+{
+ "program": "check_criteria.py",
+ "seed": 107,
+ "random_previews": 60000,
+ "exhaustive_part": {
+  "previews": 576,
+  "after_exact": 166,
+  "both_exact": 240,
+  "searched": 320,
+  "disagree": 0,
+  "both_only": 74
+ },
+ "all": {
+  "previews": 60576,
+  "after_exact": 31509,
+  "both_exact": 44508,
+  "searched": 5065,
+  "disagree": 0,
+  "both_only": 12999
+ },
+ "states_smallest": 4,
+ "states_largest": 12,
+ "result": "PASS"
+}

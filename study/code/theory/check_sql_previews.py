@@ -43,6 +43,7 @@ ONE = [
  ("sum only", "SELECT COALESCE(SUM(b),0) FROM t WHERE a=0", "sum"),
  ("first rows and their number", "SELECT (SELECT COUNT(*) FROM t WHERE a=0), id, b FROM t WHERE a=0 ORDER BY id LIMIT 1", "'1 of n rows' and the first one"),
  ("average", "SELECT AVG(b) FROM t WHERE a=0", "average"),
+ ("average and number of values", "SELECT AVG(b),COUNT(b) FROM t WHERE a=0", "average and the number of its values"),
  ("largest value", "SELECT MAX(b) FROM t WHERE a=0", "largest value"),
  ("number of different values", "SELECT COUNT(DISTINCT b) FROM t WHERE a=0", "number of different values"),
  ("is there a row", "SELECT EXISTS (SELECT 1 FROM t WHERE a=0)", "yes or no"),
@@ -50,6 +51,8 @@ ONE = [
 TWO = [
  ("row found in another table", "SELECT id,a,b FROM t WHERE a IN (SELECT id FROM u WHERE c=1)", "DELETE FROM t WHERE a IN (SELECT id FROM u WHERE c=1)"),
  ("row missing in another table", "SELECT id,a,b FROM t WHERE NOT EXISTS (SELECT 1 FROM u WHERE u.id=t.a)", "DELETE FROM t WHERE NOT EXISTS (SELECT 1 FROM u WHERE u.id=t.a)"),
+ ("row found in another table, inner rows recorded", "SELECT 't',id,a,b FROM t WHERE a IN (SELECT id FROM u WHERE c=1) UNION ALL SELECT 'u',id,0,0 FROM u WHERE c=1", "the same with the keys of the inner rows"),
+ ("row missing in another table, inner rows recorded", "SELECT 't',id,a,b FROM t WHERE NOT EXISTS (SELECT 1 FROM u WHERE u.id=t.a) UNION ALL SELECT 'u',id,0,0 FROM u", "the same with the keys of the inner rows"),
  ("value looked up in another table", "SELECT id,a,b FROM t WHERE a=(SELECT c FROM u WHERE id=0)", "DELETE FROM t WHERE a=(SELECT c FROM u WHERE id=0)"),
  ("the same, looked-up value shown", "SELECT 't',id,a,b FROM t WHERE a=(SELECT c FROM u WHERE id=0) UNION ALL SELECT 'u',0,c,0 FROM u WHERE id=0", "the same and the value itself"),
  ("row found, all rows read shown", "SELECT 't',id,a FROM t WHERE a IS NOT NULL UNION ALL SELECT 'u',id,c FROM u WHERE c=1", "every row that the statement reads"),

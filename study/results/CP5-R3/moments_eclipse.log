@@ -1,0 +1,21 @@
+loaded {'repeats': 2147, 'unsorted': 4, 'first_not_at_opening': 4, 'bugs': 165547, 'transactions': 653131, 'changes': 810439, 'before_opening': 0, 'persons': 21038, 'first': 1002742486, 'last': 1304813581, 'runs': 706, 'writes': 510} conditions 122 14.5 s
+looked 21.8 s
+any time|1 min                   statements 122 looks 2440 outdated by others 0.6 [0.0, 1.5] by anybody 7.0 percent
+any time|10 min                  statements 122 looks 2440 outdated by others 1.3 [0.4, 2.5] by anybody 12.3 percent
+any time|1 h                     statements 122 looks 2440 outdated by others 3.5 [1.7, 5.9] by anybody 16.8 percent
+any time|8 h                     statements 122 looks 2440 outdated by others 11.1 [7.8, 15.0] by anybody 26.8 percent
+any time|1 day                   statements 122 looks 2440 outdated by others 20.9 [15.7, 26.5] by anybody 38.8 percent
+any time|3 days                  statements 122 looks 2440 outdated by others 32.4 [25.4, 40.1] by anybody 54.8 percent
+any time|7 days                  statements 122 looks 2440 outdated by others 41.5 [34.0, 49.3] by anybody 67.3 percent
+any time|30 days                 statements 122 looks 2440 outdated by others 56.5 [49.5, 63.8] by anybody 84.9 percent
+any time|agent plan              statements 122 looks 241560 outdated by others 0.8 [0.3, 1.7] by anybody 8.7 percent
+any time|agent pull request      statements 122 looks 241560 outdated by others 3.0 [2.1, 4.2] by anybody 12.0 percent
+near|1 min                       statements 122 looks 2440 outdated by others 0.4 [0.1, 0.8] by anybody 8.0 percent
+near|10 min                      statements 122 looks 2440 outdated by others 1.2 [0.6, 2.2] by anybody 13.3 percent
+near|1 h                         statements 122 looks 2440 outdated by others 3.1 [1.5, 5.5] by anybody 17.7 percent
+near|8 h                         statements 122 looks 2440 outdated by others 9.2 [6.1, 13.2] by anybody 26.6 percent
+near|1 day                       statements 122 looks 2440 outdated by others 18.0 [13.0, 23.6] by anybody 37.5 percent
+near|3 days                      statements 122 looks 2440 outdated by others 27.5 [20.3, 35.6] by anybody 54.1 percent
+near|7 days                      statements 122 looks 2440 outdated by others 34.3 [26.5, 43.1] by anybody 64.7 percent
+near|30 days                     statements 122 looks 2440 outdated by others 45.5 [37.5, 54.1] by anybody 86.1 percent
+control {'compared': 60, 'wrong': 0} median days with ten bugs {'any time': 287.07666666666665, 'near': 90.00005208333333} never {'any time': 0, 'near': 0} | seconds 23.1

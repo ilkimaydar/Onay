@@ -1,0 +1,8 @@
+signal,ecl_missed,ecl_false,moz_missed,moz_false
+watcher,0,0,0,0
+any write to the table,0,100,0,100
+write under the condition,0,"4 [0, 8]",0,"5 [1, 12]"
+versions of listed rows,"39 [17, 58]","3 [0, 6]","40 [21, 61]","4 [0, 9]"
+run again every 10 minutes,0,"1 [0, 5]","4 [0, 13]","3 [0, 8]"
+run again every hour,"11 [0, 27]","3 [0, 7]","12 [0, 24]","3 [0, 9]"
+commit only,100,0,100,0

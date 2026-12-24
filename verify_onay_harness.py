@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks the software: self test, sources equal to those of the experiments, their unit tests, tables and figures from the result files. A minute or two."""
 import importlib
+import json
 import os
 import pkgutil
 import subprocess
@@ -38,6 +39,11 @@ def main():
     r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", cwd=os.path.join(ROOT, "study", "code"))
     check("unit tests of the experiments (the part on DuckDB only if duckdb is installed)", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
+        r = run("recompute.py", os.path.join(ROOT, "study", "results"), os.path.join(d, "again.json"), cwd=os.path.join(ROOT, "study", "code"))
+        new, old = json.loads(text(d, "again.json")) if r.returncode == 0 else {}, json.loads(text("study", "results", "numbers.json"))["numbers"]
+        both = [k for k in old if k in new and isinstance(old[k]["value"], (int, float))]
+        far = [k for k in both if abs(new[k] - old[k]["value"]) > (4 if k.endswith((".lo", ".hi")) else 1e-6 * max(1, abs(old[k]["value"])))]      # ends of intervals come from new random draws: four points
+        check("our numbers again from the raw rows, by a second program", len(both) > 100 and not far, f"{len(both) - len(far)} of {len(both)} agree " + " ".join(far[:5]) + r.stderr[-400:])
         r = run("export_onay_tables.py", "--out", d)
         check("tables", r.returncode == 0 and os.path.getsize(os.path.join(d, "tables.md")) > 300, r.stdout.strip())
         check("tables equal the stored ones", open(os.path.join(d, "tables.md"), encoding="utf-8").read() == text("results_onay", "tables", "tables.md"))

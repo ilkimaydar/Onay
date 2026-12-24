@@ -1,0 +1,389 @@
+{
+ "corpus": {
+  "source": "hf:gretelai/synthetic_text_to_sql",
+  "revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+  "licence": "Apache-2.0",
+  "files": [
+   {
+    "name": "synthetic_text_to_sql_test.snappy.parquet",
+    "bytes": 1901018,
+    "sha256": "f2056edcd897db59c89d12bde149a36d4e242ac0d2c6d4d42b1f2bc764318993"
+   },
+   {
+    "name": "synthetic_text_to_sql_train.snappy.parquet",
+    "bytes": 32363736,
+    "sha256": "2bee9ac07cf5057d36b5ea30fb47d948697e882f42bd1cc661185396287c0180"
+   }
+  ]
+ },
+ "statements": 9909,
+ "classes": [
+  [
+   "INSERT VALUES",
+   "row",
+   "given rows",
+   3039
+  ],
+  [
+   "DELETE",
+   "row",
+   "row condition",
+   2897
+  ],
+  [
+   "UPDATE",
+   "row",
+   "row condition",
+   2728
+  ],
+  [
+   "DELETE",
+   "chain",
+   "rows found by inner selections",
+   190
+  ],
+  [
+   "DELETE",
+   "unread",
+   "table not in the context",
+   172
+  ],
+  [
+   "INSERT",
+   "several",
+   "several statements",
+   148
+  ],
+  [
+   "INSERT",
+   "unread",
+   "table not in the context",
+   108
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "table not in the context",
+   100
+  ],
+  [
+   "UPDATE",
+   "chain",
+   "rows found by inner selections",
+   76
+  ],
+  [
+   "INSERT VALUES",
+   "reads",
+   "given rows",
+   74
+  ],
+  [
+   "INSERT SELECT",
+   "reads",
+   "rows computed from a query",
+   74
+  ],
+  [
+   "DELETE",
+   "reads",
+   "rows of other tables or groups",
+   60
+  ],
+  [
+   "DELETE",
+   "several",
+   "several statements",
+   39
+  ],
+  [
+   "UPDATE",
+   "reads",
+   "rows of other tables or groups",
+   30
+  ],
+  [
+   "UPDATE",
+   "several",
+   "several statements",
+   27
+  ],
+  [
+   "DELETE",
+   "extreme",
+   "rows at the largest or smallest value",
+   25
+  ],
+  [
+   "UPDATE",
+   "reads",
+   "join",
+   20
+  ],
+  [
+   "UPDATE",
+   "reads",
+   "totals of other rows",
+   18
+  ],
+  [
+   "DELETE",
+   "reads",
+   "totals of other rows",
+   17
+  ],
+  [
+   "DELETE",
+   "reads",
+   "join",
+   15
+  ],
+  [
+   "DELETE",
+   "reads",
+   "window",
+   11
+  ],
+  [
+   "UPDATE",
+   "reads",
+   "window",
+   11
+  ],
+  [
+   "INSERT",
+   "random",
+   "rand",
+   8
+  ],
+  [
+   "INSERT",
+   "unread",
+   "not parsed",
+   3
+  ],
+  [
+   "UPDATE",
+   "extreme",
+   "rows at the largest or smallest value",
+   3
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column status",
+   2
+  ],
+  [
+   "UPDATE",
+   "first",
+   "first rows in an order",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column total_investment",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "SET form",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column safety_status",
+   1
+  ],
+  [
+   "DELETE",
+   "unread",
+   "more than one target",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column environmental_impact_floa",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column rural_urban",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column ComplianceStatus",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column WinRate",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column vehicle_type",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column price",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column contract_status",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column medical_condition",
+   1
+  ],
+  [
+   "UPDATE",
+   "unread",
+   "unknown column ticket_price",
+   1
+  ]
+ ],
+ "update_delete": {
+  "chain": 266,
+  "several": 66,
+  "unread": 287,
+  "reads": 182,
+  "extreme": 28,
+  "row": 5625,
+  "first": 1,
+  "random": 0
+ },
+ "update_delete_read": 6102,
+ "share_new_rows_enough": 0.9265814487053425,
+ "share_with_inner_rows": 0.9701737135365454,
+ "tests": {
+  "row": {
+   "statements": 700,
+   "run": 684,
+   "with_pairs": 674,
+   "mixed": 928612,
+   "with_counterexample": 0,
+   "examples": [],
+   "not_run": [
+    [
+     "OperationalError",
+     16
+    ]
+   ]
+  },
+  "first": {
+   "statements": 1,
+   "run": 1,
+   "with_pairs": 1,
+   "mixed": 1482,
+   "with_counterexample": 0,
+   "examples": [],
+   "not_run": []
+  },
+  "extreme": {
+   "statements": 28,
+   "run": 27,
+   "with_pairs": 27,
+   "mixed": 24566,
+   "with_counterexample": 0,
+   "examples": [],
+   "not_run": [
+    [
+     "OperationalError",
+     1
+    ]
+   ]
+  },
+  "lookup": {
+   "statements": 0,
+   "run": 0,
+   "with_pairs": 0,
+   "mixed": 0,
+   "with_counterexample": 0,
+   "examples": [],
+   "not_run": []
+  },
+  "chain": {
+   "statements": 266,
+   "run": 242,
+   "with_pairs": 239,
+   "mixed": 466286,
+   "with_counterexample": 0,
+   "examples": [],
+   "not_run": [
+    [
+     "OperationalError",
+     24
+    ]
+   ]
+  },
+  "reads": {
+   "statements": 256,
+   "run": 171,
+   "with_pairs": 167,
+   "mixed": 189815,
+   "with_counterexample": 74,
+   "examples": [
+    {
+     "sql": "INSERT INTO AstronautMedicalData (AstronautName, MedicalIssue, MedicalDate) SELECT 'John Glenn', 'High Blood Pressure', '1999-01-01' FROM AstronautMedicalData WHERE AstronautName = 'John Glenn' LIMIT 1;",
+     "a": "(('Neil Armstrong', 'Anxiety', '1968-12-12', 1), ('Neil Armstrong', 'Allergies', None, 2), ('John Glenn', 'Anxiety', '1968-11-11', 3))",
+     "b": "(('Buzz Aldrin', None, '1968-12-12', 1), ('John Glenn', None, '1968-11-11', 2), ('Neil Armstrong', 'Anxiety', '1968-11-11', 3))",
+     "key": "('AstronautMedicalData', 3)"
+    },
+    {
+     "sql": "UPDATE donors d SET email = (SELECT email FROM donor_emails de WHERE d.donor_id = de.donor_id) WHERE EXISTS (SELECT 1 FROM donor_emails de WHERE d.donor_id = de.donor_id);",
+     "a": "((1, 'John Doe', None, 1), None, None, (None, None, 1), (None, '(invented address)', 2), None)",
+     "b": "(None, None, None, (1, '(invented address)', 1), (3, None, 2), (None, None, 3))",
+     "key": "('donor_emails', 1)"
+    },
+    {
+     "sql": "UPDATE europium_production SET quantity = 1200.0 WHERE id = (SELECT id FROM europium_production WHERE production_date = (SELECT MIN(production_date) FROM europium_production));",
+     "a": "((None, 'FutureTech', 'Eu', None, '2022-03-01', 1100.0, 1), (None, None, 'Eu', 'Canada', '2022-03-01', 1199.0, 2), None)",
+     "b": "((1, 'GreenTech', 'Eu', 'Mexico', '2022-03-01', 1000.0, 1), (None, 'GreenTech', 'Eu', None, '2022-02-01', None, 2), (3, 'GreenTech', None, 'USA', '2022-02-01', 1200.0, 3))",
+     "key": "('europium_production', 1)"
+    },
+    {
+     "sql": "INSERT INTO artworks (id, title, year, style_id) SELECT 1, 'The Starry Night', 1889, s.id FROM art_styles s WHERE s.style = 'Post-Impressionism';",
+     "a": "((None, 'The Starry Night', 2, 1, 1), None, (2, 'The Starry Night', 1, 2, 3), (None, 'Post-Impressionism', None, 1), None, None)",
+     "b": "((None, 'The Starry Night', 2, 1, 1), (None, 1, 2, 2, 2), (2, 'The Starry Night', 1, 2, 3), (1, None, None, 1), (1, None, 'Post-Impressionist Movement', 2), (None, 'Post-Impressionism', 'Post-Impressionist Movement', 3))",
+     "key": "('art_styles', 1)"
+    },
+    {
+     "sql": "UPDATE Product SET Price = 'Discontinued' WHERE Product.Category = 'Makeup' AND Product.Price > (SELECT AVG(Price) FROM Product WHERE Category = 'Skincare');",
+     "a": "((1, 2, None, None), None, (3, None, 'Makeup', 'Discontinued'))",
+     "b": "(None, (2, 1, 'Skincare', 'Discontinued'), None)",
+     "key": "('Product', 2)"
+    }
+   ],
+   "not_run": [
+    [
+     "OperationalError",
+     80
+    ],
+    [
+     "IntegrityError",
+     5
+    ]
+   ]
+  }
+ },
+ "sqlglot": "30.41.0",
+ "sqlite": "3.45.1",
+ "seconds": 18.2
+}

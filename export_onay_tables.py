@@ -87,11 +87,11 @@ def build(t):
                 v += c["suffix"]
             if c.get("interval") and v != "open":
                 lo, hi = (shown(r.get(q), c.get("format"), c.get("scale", 1)) for q in c["interval"])
-                v += f" [{lo}, {hi}]" if "open" not in (lo, hi) else ""
+                v += f" [{lo}, {hi}]" if "open" not in (lo, hi) and not lo == hi == shown("", None) else ""
             if c.get("pm") and v != "open":
                 v += " \u00b1 " + shown(r.get(c["pm"]), c.get("format"), c.get("scale", 1))
-            bold = top is not None and x == top or v.startswith("**")
-            cells.append((v.strip("*") if v.startswith("**") else v, bold))
+            whole = v.startswith("**") and v.endswith("**") and v.count("**") == 2
+            cells.append((v.strip("*") if whole else v, whole or top is not None and x == top))
         if c.get("merge"):
             cells = [("", False) if i and cells[i] == cells[i - 1] else cells[i] for i in range(len(cells))]
         body.append(cells)

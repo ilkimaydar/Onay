@@ -1,6 +1,6 @@
 {
- "sqlite": "3.53.1",
- "cpu_seconds": 11.3,
+ "sqlite": "3.45.1",
+ "cpu_seconds": 10.8,
  "previews": [
   {
    "preview": "row condition",
@@ -245,6 +245,17 @@
    "keep_both": false
   },
   {
+   "preview": "average and number of values",
+   "statement": "average and the number of its values",
+   "sql": "SELECT AVG(b),COUNT(b) FROM t WHERE a=0",
+   "states": 343,
+   "classes": 10,
+   "watch_after": false,
+   "watch_both": true,
+   "keep_after": false,
+   "keep_both": true
+  },
+  {
    "preview": "largest value",
    "statement": "largest value",
    "sql": "SELECT MAX(b) FROM t WHERE a=0",
@@ -296,6 +307,28 @@
    "classes": 49,
    "watch_after": false,
    "watch_both": false,
+   "keep_after": false,
+   "keep_both": false
+  },
+  {
+   "preview": "row found in another table, inner rows recorded",
+   "statement": "the same with the keys of the inner rows",
+   "sql": "SELECT 't',id,a,b FROM t WHERE a IN (SELECT id FROM u WHERE c=1) UNION ALL SELECT 'u',id,0,0 FROM u WHERE c=1",
+   "states": 441,
+   "classes": 44,
+   "watch_after": true,
+   "watch_both": true,
+   "keep_after": false,
+   "keep_both": false
+  },
+  {
+   "preview": "row missing in another table, inner rows recorded",
+   "statement": "the same with the keys of the inner rows",
+   "sql": "SELECT 't',id,a,b FROM t WHERE NOT EXISTS (SELECT 1 FROM u WHERE u.id=t.a) UNION ALL SELECT 'u',id,0,0 FROM u",
+   "states": 441,
+   "classes": 108,
+   "watch_after": true,
+   "watch_both": true,
    "keep_after": false,
    "keep_both": false
   },

@@ -41,7 +41,7 @@ def fetch(folder):
                 print("retry", i, e, flush=True); time.sleep(5 * (i + 1))
         with tarfile.open(p) as t:
             for m in t:
-                if "/data/v02/" in m.name and m.isfile():
+                if "data/v02/" in m.name and m.isfile():
                     m.name = m.name.split("/data/", 1)[1]
                     t.extract(m, folder, filter="data")
     return {f"{s}/{f}": sha256(os.path.join(folder, "v02", s, f)) for s in ("eclipse", "mozilla") for f in sorted(os.listdir(os.path.join(folder, "v02", s)))}

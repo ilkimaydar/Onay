@@ -2,7 +2,7 @@
 # CP5-S4: as CP-504c (statements written by a language model, test of the watchers, test of the theorems) with fewer tests (PLAN.md, Sections 5 and 6, addendum S)
 export PYTHONDONTWRITEBYTECODE=1
 N=${JOBS:-8}; S=${SECONDS_EACH:-80}; C=${CASES:-60000}; T=${TESTS:-700}; Q=${STATES:-40}
-python3 -c "import sqlglot" 2>/dev/null || pip install -q sqlglot==30.41.0
+pip install -q sqlglot==30.41.0
 pip install -q duckdb==2.0.1
 python3 -c "import sqlglot, sqlite3; print('sqlglot', sqlglot.__version__, 'sqlite', sqlite3.sqlite_version)"; python3 -c "import duckdb; print('duckdb', duckdb.__version__)" || exit 1
 python3 -c "import pytest, hypothesis" 2>/dev/null || pip install -q pytest hypothesis

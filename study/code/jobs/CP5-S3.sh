@@ -1,7 +1,7 @@
 #!/bin/bash
 # CP5-S3: as CP-503c (what watching costs, held transactions, the service through its protocol) with fewer and shorter repetitions (PLAN.md, Section 4, addendum S)
 export PYTHONDONTWRITEBYTECODE=1
-python3 -c "import sqlglot" 2>/dev/null || pip install -q sqlglot==30.41.0
+pip install -q sqlglot==30.41.0
 pip install -q duckdb==2.0.1
 python3 -c "import mcp.server.mcpserver" 2>/dev/null || pip install -q mcp==2.3.0
 python3 -c "import duckdb, sqlglot, sqlite3, importlib.metadata as m; print('duckdb', duckdb.__version__, 'sqlglot', sqlglot.__version__, 'sqlite', sqlite3.sqlite_version, 'mcp', m.version('mcp'))" || exit 1

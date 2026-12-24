@@ -107,22 +107,19 @@ def waiting():
 
 
 def cost():
-    fs.register("running again", "writing alone", ours="watching")
+    names = ("watching", "touched previews again", "all previews again"); fs.register(*names[1:], ours=names[0])
     fig, axs = fs.new("column", 2.1, 1, 2, sharey=True)
     for ax, e, name in zip(axs, ("sqlite", "duckdb"), ("SQLite", "DuckDB")):
-        fs.panel(ax, "a" if e == "sqlite" else "b", name); fs.grid(ax); ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.8, 1300); ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"]); ax.minorticks_off(); ax.set_xlabel("Open previews"); ax.set_ylim(2, 1e6)
-        if "cost" not in D:
+        fs.panel(ax, "a" if e == "sqlite" else "b", name); fs.grid(ax); ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.8, 1300); ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"]); ax.minorticks_off(); ax.set_xlabel("Open previews"); ax.set_ylim(8, 2e7); ax.set_yticks([1e1, 1e3, 1e5, 1e7])
+        if "lines" not in D.get("cost", {}):
             open_panel(ax); continue
-        T = [x for x in D["cost"] if x["engine"] == e and x["batch"] == 1]; again = {}
-        for x in T:                                              # running again: with or without indexes, whichever is faster
-            if x["mode"] in ("run again", "run again, indexes") and x["watch_us"] < again.get(x["previews"], {"watch_us": 1e99})["watch_us"]: again[x["previews"]] = x
-        for s, p in (("watching", [x for x in T if x["mode"] == "one query for all"]), ("running again", list(again.values()))):
-            p = sorted(p, key=lambda x: x["previews"]); fs.line(ax, [x["previews"] for x in p], [x["watch_us"] for x in p], [x["watch_lo"] for x in p], [x["watch_hi"] for x in p], name=s)
-        w = next(x for x in T if x["mode"] == "writes only")["write_us"]; ax.axhline(w, color=SOFT, lw=1.0, ls=(0, (4, 2)), zorder=2); ax.text(1200, w * 0.78, "the write itself", ha="right", va="top", fontsize=7.5, color=SOFT)
+        for s in names[::-1]:
+            p = sorted((x for x in D["cost"]["lines"] if x["engine"] == e and x["line"] == s), key=lambda x: x["previews"]); fs.line(ax, [x["previews"] for x in p], [x["us"] for x in p], [x["lo"] for x in p], [x["hi"] for x in p], name=s)
+        w = D["cost"]["write"][e]; ax.axhline(w, color=SOFT, lw=1.0, ls=(0, (4, 2)), zorder=2); up = e == "sqlite"; ax.text(1200, w * (1.2 if up else 0.78), "the write itself", ha="right", va="bottom" if up else "top", fontsize=7.5, color=SOFT)
     axs[0].set_ylabel("Microseconds per change")
-    if "cost" in D:
-        h, n = axs[0].get_legend_handles_labels(); fig.legend(h, n, loc="outside upper center", ncol=2, fontsize=7.5); named(axs[0], "a"); named(axs[1], "b")
-    fs.save(fig, out("cost"), data=D.get("cost", {"open": True}), alt="Time added to each committed change against the number of open previews for watching and for running every preview again, in SQLite and DuckDB.")
+    if "lines" in D.get("cost", {}):
+        h, n = axs[0].get_legend_handles_labels(); fig.legend(h[::-1], n[::-1], loc="outside upper center", ncol=3, fontsize=7.2, columnspacing=.9, handlelength=1.8, handletextpad=.4); named(axs[0], "a"); named(axs[1], "b")
+    fs.save(fig, out("cost"), data=D["cost"]["lines"] if "lines" in D.get("cost", {}) else {"open": True}, alt="Mean time added to each committed change against the number of open previews, in SQLite and DuckDB, for watching, for running only the touched previews again, and for running every preview again.")
 
 
 if __name__ == "__main__":

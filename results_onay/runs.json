@@ -20,13 +20,25 @@
    "name": "cost",
    "what": "cost of the notice in SQLite and DuckDB, the service (the machine must be alone)",
    "command": "cd code; bash jobs/CP5-S3.sh",
-   "minutes": "follows"
+   "minutes": 13.4
+  },
+  {
+   "name": "rival",
+   "what": "cost against a service that runs the touched previews again, classes of the statements of a public corpus, random test of the watchers",
+   "command": "cd code; bash jobs/CP5-R1.sh",
+   "minutes": 8.3
+  },
+  {
+   "name": "moments",
+   "what": "the conditions of the bulk writes at random moments",
+   "command": "cd code; bash jobs/CP5-R3.sh",
+   "minutes": 1.2
   },
   {
    "name": "statements",
-   "what": "classes of the statements of a public corpus, random test of the watchers",
+   "what": "an earlier count of the statements, before selections through other tables could be watched",
    "command": "cd code; bash jobs/CP5-S4.sh",
-   "minutes": "follows"
+   "minutes": 7.5
   }
  ]
 }

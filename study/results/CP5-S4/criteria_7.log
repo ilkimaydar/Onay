@@ -1,0 +1,3 @@
+exhaustive part {'previews': 576, 'after_exact': 166, 'both_exact': 240, 'searched': 320, 'disagree': 0, 'both_only': 74} 0.1 s
+with random part {'previews': 60576, 'after_exact': 31509, 'both_exact': 44508, 'searched': 5065, 'disagree': 0, 'both_only': 12999} 31.4 s
+RESULT PASS

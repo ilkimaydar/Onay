@@ -8,6 +8,7 @@ Kept by Ilkim Aydar, University of the District of Columbia. A manuscript that d
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![verification](https://github.com/ilkimaydar/Onay/actions/workflows/ci.yml/badge.svg)](https://github.com/ilkimaydar/Onay/actions/workflows/ci.yml)
 [![Quickstart in Colab](https://img.shields.io/badge/Colab-Quickstart-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Onay/blob/main/Onay_Quickstart.ipynb)
+[![Benchmarks in Colab](https://img.shields.io/badge/Colab-Benchmarks-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Onay/blob/main/Onay_Benchmarks.ipynb)
 [![Demo](https://img.shields.io/badge/Hugging_Face-Demo-FFD21E)](https://huggingface.co/spaces/ilkimaydar/Onay-demo)
 <!-- end -->
 
@@ -54,11 +55,20 @@ python -m onay.service tracker.db '{"bug": ["id", ["id", "title", "owner", "stat
 
 ### Inside a program of your own
 
-`Plan` turns a statement into its preview, `Watch` follows many previews, and `SQLiteHost` or `DuckHost` reads the log of changes that triggers write. `Plan(sql, schema).exact` says whether the log alone decides; if not, each possible change costs one run of the preview query.
+`Plan` turns a statement into its preview, `Watch` follows many previews, and `SQLiteHost` or `DuckHost` reads the log of changes that triggers write. `Plan(sql, schema).exact` says whether the log alone decides, `.cls` names the class of the statement:
+
+| class | the condition uses | log alone decides |
+|---|---|---|
+| `row` | the row itself: `status = 'open'` | yes |
+| `first` | the first rows of an order: `ORDER BY price LIMIT 5` | yes, the preview shows the price |
+| `extreme` | the largest or smallest value | yes, the preview shows it |
+| `lookup` | a value of one row with a given key | yes, the preview shows it |
+| `chain` | rows found in other tables: `owner IN (SELECT name FROM account WHERE closed)` | yes, the preview records what was found there |
+| `reads` | averages, groups, joins | no: each change that may matter costs one run of the preview query |
 
 ## Notebooks for Google Colab
 
-`Onay_Quickstart.ipynb` lets an agent propose, others write, and shows every notice.
+`Onay_Quickstart.ipynb` lets an agent propose, others write, and shows every notice. `Onay_Benchmarks.ipynb` repeats our measurements: it runs the tests in SQLite and DuckDB, checks both theorems on random previews, classifies all statements of the public corpus again and repeats the analysis of the Eclipse tracker from the public file, one line each, PASS or FAIL. A processor is enough, and no sign-in to any service is needed.
 
 ## Repeating the experiments
 
@@ -67,7 +77,7 @@ python -m onay.service tracker.db '{"bug": ["id", ["id", "title", "owner", "stat
 | part | machine | time |
 |---|---|---|
 | package, verification, tables, figures | any computer with Python | minutes |
-| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13 | see the table below |
+| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13 | 53 minutes together |
 
 No graphics processor was used.
 
@@ -76,8 +86,8 @@ No graphics processor was used.
 ```bash
 git clone https://github.com/ilkimaydar/Onay && cd Onay
 pip install ".[dev]"                  # pip install duckdb adds the tests in DuckDB
-python verify_onay_theory.py       # both theorems against first principles, 31 kinds of previews in SQLite
-python verify_onay_harness.py      # sources, unit tests, tables, figures
+python verify_onay_theory.py       # both theorems against first principles, 34 kinds of previews in SQLite
+python verify_onay_harness.py      # sources, unit tests, our numbers again from the raw rows, tables, figures
 ```
 
 ### 2. The runs
@@ -88,8 +98,10 @@ python verify_onay_harness.py      # sources, unit tests, tables, figures
 |---|---|---|
 | trackers | bulk writes of the Eclipse and Mozilla trackers, waiting times of persons | 3.4 |
 | musicbrainz | voted edits of MusicBrainz, the first part of the export | 19.1 |
-| cost | cost of the notice in SQLite and DuckDB, the service (the machine must be alone) | follows |
-| statements | classes of the statements of a public corpus, random test of the watchers | follows |
+| cost | cost of the notice in SQLite and DuckDB, the service (the machine must be alone) | 13.4 |
+| rival | cost against a service that runs the touched previews again, classes of the statements of a public corpus, random test of the watchers | 8.3 |
+| moments | the conditions of the bulk writes at random moments | 1.2 |
+| statements | an earlier count of the statements, before selections through other tables could be watched | 7.5 |
 
 ### 3. Tables and figures from the stored results
 
@@ -100,22 +112,35 @@ python plot_onay_figures.py        # results_onay/figures/*.pdf and *.png
 
 ## Results in this repository
 
-* `results_onay/tables/`: which previews the log decides alone, and for the others the smallest pair of tables that proves the contrary, as CSV, with `tables.json` (how each table is printed) and `tables.md`. Both come from `study/code/theory/`, which every computer repeats in seconds.
-* `results_onay/figures/`: the running example and the parts of the service.
-* **The results of our four runs follow.** What each run measures and what we expect of it was written down before it started (`study/plan/`, with checksums). Its result is added when it has been read, whatever it says.
+* `results_onay/tables/`: which previews the log decides alone, and for the others the smallest pair of tables that proves the contrary; the errors of the signals; what happens if a transaction stays open; the classes of the statements; what we had expected before the runs and what came. All as CSV, with `tables.json` (how each table is printed) and `tables.md`.
+* `results_onay/figures/`: the running example, the parts of the service, and three plots of the measurements.
+* `study/results/`: what every run wrote, one row per bulk write and waiting time and one per repetition of a time (not only means); `study/results/numbers.json` names the file behind each number.
+
+## What we measured
+
+How long do approvals wait, and how often does the data change under them? We took four public records: voted edits of MusicBrainz, bulk writes in the Eclipse and Mozilla bug trackers, answers of persons to the plans of coding agents, and pull requests that agents wrote.
+
+* **Minutes are safe, days are not.** In both trackers no preview with a condition was overtaken within one minute. After one day it was 19 percent in Eclipse and 25 percent in Mozilla, after a week 39 and 42 percent. We count changes by other persons only.
+* **Votes.** Of 2,456,840 edits, 1.3 percent were overtaken before the vote was over. In 47 percent of these cases a quarter of the wait or more was still ahead.
+* **Not only when somebody writes in bulk.** The same conditions, asked at random moments, are out of date after a day in 21 (Eclipse) and 19 percent (Mozilla) of the cases.
+* **Other signals miss or cry wolf.** The versions of the listed rows miss 39 percent (Eclipse) and 40 percent (Mozilla) of the previews that are outdated after a day, because a row that enters the selection was never listed. A notice at any write to the table is wrong for every preview that still holds. The watcher made no error in 348,144 comparisons with a new run of the preview.
+* **Cost.** With 100 open previews on a table of 388,806 bugs, a change costs 105 microseconds more in SQLite and 29.6 milliseconds more in DuckDB. A service that tests the same conditions and then runs the touched previews again needs 5.7 times as long in SQLite, and the same time in DuckDB. Half of the notices reach a client of the service within 8 milliseconds.
+* **Reach.** The new values in the log are enough for 93 percent of 6,102 generated UPDATE and DELETE statements, and for 97 percent if the preview records the rows that were found in other tables.
+* **Three of twelve expectations failed, and one could not be measured.** `results_onay/tables/expectations.csv` lists all of them.
 
 ## Structure
 
 * `onay/`: the package. `plan.py` (from a statement to its preview and its class), `watcher.py` (the two watchers), `hosts.py` (log and queries in SQLite and DuckDB), `service.py` (approvals, server for the Model Context Protocol), `selftest.py`.
-* `study/`: programs, plan and tests of the experiments; start with `study/README.md` and `study/DATA_SOURCES.md` (addresses, checksums and licences of all public data).
+* `study/`: programs, plan, tests and results of the experiments; start with `study/README.md` and `study/DATA_SOURCES.md` (addresses, checksums and licences of all public data).
 * `project.json` with name, author, version and addresses; `sync_metadata.py` writes them into all other files.
 * `verify_onay_theory.py`, `verify_onay_harness.py`, `run_onay_benchmarks.py`, `export_onay_tables.py`, `plot_onay_figures.py`, `figures/`.
 
 ## Where it does not help
 
-* **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice. It pays where a proposal waits for hours or days.
-* **Previews that the log cannot decide.** A condition on other tables or on an average is outside. The package then watches what the statement reads, and asks the database once for every change that may matter.
+* **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice, and half of the answers to plans of agents came within 100 seconds. It pays where a proposal waits for hours or days.
+* **Previews that the log cannot decide.** A condition on an average, a group or a join is outside. The package then watches what the statement reads, and asks the database once for every change that may matter.
 * **A column that the preview leaves out.** If its value changes, nobody is told: the comparison covers what the person sees, no more.
+* **Many changes per second in DuckDB.** There a step of the watcher takes tens of milliseconds, for ten changes hardly longer than for one (1.1 times). Let it read the log once per second, not after every change.
 * **Writes past the log.** If somebody changes the data where the log does not see it, only the check at the commit remains.
 
 ## Citation

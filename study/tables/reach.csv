@@ -1,0 +1,6 @@
+cls,example,number,share,log
+condition on the row,status = 'open',5625,92.2,yes
+first n rows in an order,ORDER BY price LIMIT 5,1,0.0,yes
+largest or smallest value,year = (SELECT MIN(year) ...),28,0.5,yes
+"rows or value of an inner selection, recorded",customer IN (SELECT id ...),266,4.4,yes
+"totals, groups, other joins",price > (SELECT AVG(price) ...),182,3.0,no

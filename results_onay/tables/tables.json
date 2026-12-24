@@ -15,33 +15,124 @@
    {
     "field": "watch_both",
     "head": "both"
-   },
-   {
-    "field": "keep_new",
-    "head": "new"
-   },
-   {
-    "field": "keep_both",
-    "head": "both"
    }
   ],
   "rules_after": {
    "field": "block"
-  },
+  }
+ },
+ {
+  "name": "signals",
+  "source": "signals.csv",
+  "columns": [
+   {
+    "field": "signal",
+    "head": "Signal",
+    "align": "p"
+   },
+   {
+    "field": "ecl_missed",
+    "head": "missed"
+   },
+   {
+    "field": "ecl_false",
+    "head": "false"
+   },
+   {
+    "field": "moz_missed",
+    "head": "missed"
+   },
+   {
+    "field": "moz_false",
+    "head": "false"
+   }
+  ],
   "groups": [
    {
-    "head": "Holds?",
+    "head": "Eclipse",
     "columns": [
-     "watch_new",
-     "watch_both"
+     "ecl_missed",
+     "ecl_false"
     ]
    },
    {
-    "head": "Live?",
+    "head": "Mozilla",
     "columns": [
-     "keep_new",
-     "keep_both"
+     "moz_missed",
+     "moz_false"
     ]
+   }
+  ],
+  "rename": {
+   "watcher": "**Watcher (ours)**"
+  }
+ },
+ {
+  "name": "held",
+  "source": "held.csv",
+  "columns": [
+   {
+    "field": "engine",
+    "head": "Engine",
+    "merge": true
+   },
+   {
+    "field": "way",
+    "head": "While the person reads",
+    "align": "p"
+   },
+   {
+    "field": "others",
+    "head": "Other writers",
+    "align": "p"
+   },
+   {
+    "field": "closed",
+    "head": "A listed bug is closed",
+    "align": "p"
+   },
+   {
+    "field": "enters",
+    "head": "A matching bug is filed",
+    "align": "p"
+   },
+   {
+    "field": "undone",
+    "head": "A change is undone",
+    "align": "p"
+   }
+  ],
+  "rules_after": {
+   "field": "engine"
+  }
+ },
+ {
+  "name": "reach",
+  "source": "reach.csv",
+  "columns": [
+   {
+    "field": "cls",
+    "head": "Class",
+    "align": "p"
+   },
+   {
+    "field": "example",
+    "head": "Example",
+    "align": "p"
+   },
+   {
+    "field": "number",
+    "head": "Number",
+    "format": ",d"
+   },
+   {
+    "field": "share",
+    "head": "Percent",
+    "format": ".1f"
+   },
+   {
+    "field": "log",
+    "head": "Exact"
    }
   ]
  },
@@ -73,6 +164,225 @@
     "field": "write",
     "head": "Same write in both",
     "align": "p"
+   }
+  ]
+ },
+ {
+  "name": "previews",
+  "source": "previews.csv",
+  "columns": [
+   {
+    "field": "preview",
+    "head": "Preview",
+    "align": "p"
+   },
+   {
+    "field": "keep_new",
+    "head": "new"
+   },
+   {
+    "field": "keep_both",
+    "head": "both"
+   }
+  ],
+  "rules_after": {
+   "field": "block"
+  }
+ },
+ {
+  "name": "expectations",
+  "source": "expectations.csv",
+  "columns": [
+   {
+    "field": "n",
+    "head": "No."
+   },
+   {
+    "field": "expected",
+    "head": "Expected",
+    "align": "p"
+   },
+   {
+    "field": "result",
+    "head": "Result",
+    "align": "p"
+   },
+   {
+    "field": "held",
+    "head": "Held"
+   }
+  ]
+ },
+ {
+  "name": "variants",
+  "source": "variants.csv",
+  "columns": [
+   {
+    "field": "window",
+    "head": "Waiting time"
+   },
+   {
+    "field": "ecl_0",
+    "head": "our main count"
+   },
+   {
+    "field": "ecl_1",
+    "head": "without title"
+   },
+   {
+    "field": "ecl_2",
+    "head": "all columns"
+   },
+   {
+    "field": "ecl_3",
+    "head": "general condition"
+   },
+   {
+    "field": "moz_0",
+    "head": "our main count"
+   },
+   {
+    "field": "moz_1",
+    "head": "without title"
+   },
+   {
+    "field": "moz_2",
+    "head": "all columns"
+   },
+   {
+    "field": "moz_3",
+    "head": "general condition"
+   }
+  ],
+  "groups": [
+   {
+    "head": "Eclipse",
+    "columns": [
+     "ecl_0",
+     "ecl_1",
+     "ecl_2",
+     "ecl_3"
+    ]
+   },
+   {
+    "head": "Mozilla",
+    "columns": [
+     "moz_0",
+     "moz_1",
+     "moz_2",
+     "moz_3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "moments",
+  "source": "moments.csv",
+  "columns": [
+   {
+    "field": "window",
+    "head": "Waiting time"
+   },
+   {
+    "field": "ecl_any",
+    "head": "whole history"
+   },
+   {
+    "field": "ecl_near",
+    "head": "90 days around the write"
+   },
+   {
+    "field": "moz_any",
+    "head": "whole history"
+   },
+   {
+    "field": "moz_near",
+    "head": "90 days around the write"
+   }
+  ],
+  "groups": [
+   {
+    "head": "Eclipse",
+    "columns": [
+     "ecl_any",
+     "ecl_near"
+    ]
+   },
+   {
+    "head": "Mozilla",
+    "columns": [
+     "moz_any",
+     "moz_near"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rival",
+  "source": "rival.csv",
+  "columns": [
+   {
+    "field": "engine",
+    "head": "Engine",
+    "merge": true
+   },
+   {
+    "field": "previews",
+    "head": "Open previews",
+    "format": ",d"
+   },
+   {
+    "field": "w_mean",
+    "head": "mean"
+   },
+   {
+    "field": "w_median",
+    "head": "median"
+   },
+   {
+    "field": "w_p99",
+    "head": "99th percentile"
+   },
+   {
+    "field": "r_mean",
+    "head": "mean"
+   },
+   {
+    "field": "r_median",
+    "head": "median"
+   },
+   {
+    "field": "r_p99",
+    "head": "99th percentile"
+   },
+   {
+    "field": "changes",
+    "head": "Changes"
+   },
+   {
+    "field": "touched",
+    "head": "Touching a preview"
+   }
+  ],
+  "rules_after": {
+   "field": "engine"
+  },
+  "groups": [
+   {
+    "head": "Watcher",
+    "columns": [
+     "w_mean",
+     "w_median",
+     "w_p99"
+    ]
+   },
+   {
+    "head": "Touched previews again",
+    "columns": [
+     "r_mean",
+     "r_median",
+     "r_p99"
+    ]
    }
   ]
  }

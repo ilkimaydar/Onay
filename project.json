@@ -35,7 +35,8 @@
  ],
  "package_data": {},
  "notebooks": [
-  "Quickstart"
+  "Quickstart",
+  "Benchmarks"
  ],
  "addresses": {
   "github": "https://github.com/ilkimaydar/Onay",

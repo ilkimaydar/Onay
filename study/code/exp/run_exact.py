@@ -19,7 +19,7 @@ def statement(r):
                              f"NOT (n = {i()})", "prio = n", f"owner LIKE '%n%'", f"prio BETWEEN {i()} AND {i()}", f"COALESCE(n, 9) > {i()}", f"NOT (owner = {o()} OR status <> {s()})"])
     cond = lambda: r.choice([atom, lambda: f"{atom()} AND {atom()}", lambda: f"({atom()} OR {atom()})", lambda: f"{atom()} AND ({atom()} OR {atom()})"])()
     sets = lambda: r.choice(["owner = " + o(), "n = n + 1", "status = 'done', prio = 0", "prio = CASE WHEN n > 1 THEN 1 ELSE prio END", "n = prio"])
-    k = r.randrange(12)
+    k = r.randrange(13)
     if k < 5: return f"UPDATE bug SET {sets()} WHERE {cond()}" if r.random() < 0.6 else f"DELETE FROM bug WHERE {cond()}"
     if k < 7: return f"DELETE FROM bug WHERE {cond()} ORDER BY {r.choice(['n', 'prio DESC', 'owner, n DESC'])} LIMIT {r.randrange(1, 4)}"
     if k == 7:
@@ -27,8 +27,13 @@ def statement(r):
         return f"UPDATE bug SET status = 'done' WHERE {x} = (SELECT {f}({x}) FROM bug" + (f" WHERE {c}) AND {c}" if c else ")")
     if k == 8: return f"UPDATE bug SET owner = (SELECT name FROM person WHERE id = {r.randrange(1, 4)}) WHERE {cond()}"
     if k == 9: return f"INSERT INTO bug(id, owner, status, prio, n) VALUES ({r.randrange(1, 13)}, {o()}, 'open', 1, 0)"
-    if k == 10: return f"DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE gone = {r.randrange(2)}) AND {atom()}"
-    return f"UPDATE bug SET n = 0 WHERE {atom()} AND n > (SELECT AVG(n) FROM bug)"
+    g = f"gone = {r.randrange(2)}"
+    if k in (10, 11):                                            # rows found by inner selections, one or two steps deep
+        return r.choice([f"DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE {g}) AND {atom()}", f"UPDATE bug SET n = 0 WHERE owner NOT IN (SELECT name FROM person WHERE {g}) OR {atom()}",
+                         f"DELETE FROM bug WHERE NOT EXISTS (SELECT 1 FROM person WHERE person.name = bug.owner AND person.{g})", f"DELETE FROM bug WHERE EXISTS (SELECT 1 FROM person p WHERE p.name = bug.owner AND p.{g}) AND {atom()}",
+                         f"UPDATE bug SET {sets()} WHERE id IN (SELECT b.id FROM bug b JOIN person p ON b.owner = p.name WHERE p.{g} AND b.n < {i()})", f"DELETE FROM bug WHERE prio = (SELECT id FROM person WHERE name = {o()} AND {g} AND id < 3)",
+                         f"DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE id IN (SELECT n FROM bug WHERE {atom()}))"])
+    return r.choice([f"UPDATE bug SET n = 0 WHERE {atom()} AND n > (SELECT AVG(n) FROM bug)", f"DELETE FROM bug WHERE owner IN (SELECT owner FROM bug GROUP BY owner HAVING COUNT(*) > {r.randrange(1, 3)}) AND {atom()}"])
 
 
 class Db:

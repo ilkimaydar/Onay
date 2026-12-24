@@ -1,0 +1,233 @@
+{
+ "tracker": "mozilla",
+ "commit": "f5084232f88b1b92d60c8492be5f0737fac320f7",
+ "sha256": {
+  "mozilla/assigned_to.json": "9564fae898263704ee53973a6ff76a801afef224243ccc0a60f637ee92127ac2",
+  "mozilla/bug_status.json": "0cd856ac8657399613479c62239d1815a8edefcd78ef0f6db9d0a62d5657f0c6",
+  "mozilla/cc.json": "4f93898654248898f0f03893cbe89c3b433535248cffab88fd640cf60dbc4247",
+  "mozilla/component.json": "8e6a45cb0aaa9d0577b61a4748b1f2fac6041ebe15647c6cf79a6b51aabb8b83",
+  "mozilla/op_sys.json": "84f068f49921359f02fca9e6cab5539eb58c5a0599b43a090729c0a1227375a6",
+  "mozilla/priority.json": "d5300e5c5db748e55af4356ded6b07dd3fc091daf72c3dda0b442030bb5bff76",
+  "mozilla/product.json": "c5b02cf7f20f90c4d18eef081fa0d8ceb45ba70371b27c68db734e1a4bd106be",
+  "mozilla/reports.json": "4de16a5a73597307eaa45cae8807008848f9a98880b74e41aa0c9cdb6ef7b158",
+  "mozilla/resolution.json": "70e6aa5678e0973ef65e71ffc4e27e077c1cb4c1d9050c151fbbe236027b6ca0",
+  "mozilla/severity.json": "6a62b259ba0cd208f3fa303221da787693fc27b45d36479d4a85854eb636dd4e",
+  "mozilla/short_desc.json": "f1ab3ce0339ea020b903308dfe5eda3a35f4adb61a6a5a8d97cd333a84d933d1",
+  "mozilla/version.json": "5963a221aeb26e8f055189927a78f8058ee335f5c74b9aca50d606262837ab17"
+ },
+ "conditions": 107,
+ "draws": 20,
+ "control": {
+  "compared": 60,
+  "wrong": 0
+ },
+ "tables": {
+  "any time|1 min": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.003738317757009346,
+   "lo": 0.0,
+   "hi": 0.014814814814814817,
+   "outdated_all_changes": 0.015887850467289723,
+   "all_lo": 0.0,
+   "all_hi": 0.040801126760563376
+  },
+  "any time|10 min": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.005607476635514019,
+   "lo": 0.0006754504504504505,
+   "hi": 0.016671511627906952,
+   "outdated_all_changes": 0.030373831775700934,
+   "all_lo": 0.002061538786547237,
+   "all_hi": 0.07349486180014173
+  },
+  "any time|1 h": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.014018691588785047,
+   "lo": 0.007525717551435103,
+   "hi": 0.022872340425531913,
+   "outdated_all_changes": 0.04485981308411215,
+   "all_lo": 0.01270295164762378,
+   "all_hi": 0.09278714984900552
+  },
+  "any time|8 h": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.08130841121495326,
+   "lo": 0.05738046832900603,
+   "hi": 0.11818426197458452,
+   "outdated_all_changes": 0.12570093457943923,
+   "all_lo": 0.07999579831932774,
+   "all_hi": 0.18814591032872982
+  },
+  "any time|1 day": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.1864485981308411,
+   "lo": 0.14087564921392476,
+   "hi": 0.25210526315789467,
+   "outdated_all_changes": 0.25046728971962623,
+   "all_lo": 0.18161062412342216,
+   "all_hi": 0.33469917212167877
+  },
+  "any time|3 days": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.3345794392523364,
+   "lo": 0.2671542977656179,
+   "hi": 0.4288240950226244,
+   "outdated_all_changes": 0.42102803738317757,
+   "all_lo": 0.33128516194922675,
+   "all_hi": 0.5288553370786516
+  },
+  "any time|7 days": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.4752336448598132,
+   "lo": 0.3960756397683758,
+   "hi": 0.5859078947368421,
+   "outdated_all_changes": 0.5663551401869158,
+   "all_lo": 0.4680552013909011,
+   "all_hi": 0.6810557275541795
+  },
+  "any time|30 days": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.6757009345794392,
+   "lo": 0.6007790801717967,
+   "hi": 0.7640321483496982,
+   "outdated_all_changes": 0.7892523364485982,
+   "all_lo": 0.7240990051347882,
+   "all_hi": 0.8716199152542373
+  },
+  "any time|agent plan": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 211860,
+   "outdated": 0.004592655527234966,
+   "lo": 0.0008252217887345522,
+   "hi": 0.014720709047718982,
+   "outdated_all_changes": 0.020603228547153782,
+   "all_lo": 0.0012520911628054483,
+   "all_hi": 0.050425476927493044
+  },
+  "any time|agent pull request": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 211860,
+   "outdated": 0.023987538940809967,
+   "lo": 0.01740639283720087,
+   "hi": 0.035027770305388256,
+   "outdated_all_changes": 0.04614839988671764,
+   "all_lo": 0.02313299023328093,
+   "all_hi": 0.0805533976124885
+  },
+  "near|1 min": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.004672897196261682,
+   "lo": 0.0,
+   "hi": 0.017117760617760616,
+   "outdated_all_changes": 0.017289719626168223,
+   "all_lo": 0.0,
+   "all_hi": 0.04392975473321858
+  },
+  "near|10 min": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.009813084112149532,
+   "lo": 0.002362111870450156,
+   "hi": 0.022857142857142857,
+   "outdated_all_changes": 0.03457943925233645,
+   "all_lo": 0.002965478564307079,
+   "all_hi": 0.08393087260677466
+  },
+  "near|1 h": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.017757009345794397,
+   "lo": 0.009696892393320965,
+   "hi": 0.02889035087719298,
+   "outdated_all_changes": 0.05046728971962617,
+   "all_lo": 0.01623309449171518,
+   "all_hi": 0.10177313207124453
+  },
+  "near|8 h": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.07757009345794393,
+   "lo": 0.04734617516629712,
+   "hi": 0.12084821428571423,
+   "outdated_all_changes": 0.1261682242990654,
+   "all_lo": 0.07187160326086955,
+   "all_hi": 0.20001096491228065
+  },
+  "near|1 day": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.14859813084112153,
+   "lo": 0.09269842907013646,
+   "hi": 0.22347163619315513,
+   "outdated_all_changes": 0.22149532710280376,
+   "all_lo": 0.14173586196412286,
+   "all_hi": 0.3189524076147816
+  },
+  "near|3 days": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.2696261682242991,
+   "lo": 0.173824377966934,
+   "hi": 0.3883091755319148,
+   "outdated_all_changes": 0.37196261682242987,
+   "all_lo": 0.25618492898772144,
+   "all_hi": 0.5006025933000293
+  },
+  "near|7 days": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.37523364485981314,
+   "lo": 0.2526912251655629,
+   "hi": 0.5196862787668258,
+   "outdated_all_changes": 0.5200934579439253,
+   "all_lo": 0.37726609157266094,
+   "all_hi": 0.6678084159974808
+  },
+  "near|30 days": {
+   "statements": 107,
+   "persons": 56,
+   "looks": 2140,
+   "outdated": 0.48271028037383173,
+   "lo": 0.35651373441186385,
+   "hi": 0.636314165286768,
+   "outdated_all_changes": 0.7775700934579439,
+   "all_lo": 0.6552223320158101,
+   "all_hi": 0.9066293826993366
+  }
+ },
+ "days_with_ten_bugs_median": {
+  "any time": 837.0504513888889,
+  "near": 90.00028935185185
+ },
+ "never_ten_bugs": {
+  "any time": 0,
+  "near": 0
+ },
+ "seconds": 42.3
+}

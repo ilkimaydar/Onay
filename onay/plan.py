@@ -6,6 +6,8 @@ classify() names its class (paper, Table II):
   first    the same with ORDER BY ... LIMIT n
   extreme  ... WHERE c = (SELECT MAX(c) FROM the same table [WHERE P]) [AND P]
   lookup   the condition or the new values use a value read from one row with a given key
+  chain    ... use the results of inner selections, each of which judges a row by itself and by the results of the selections inside it;
+           the preview records these results with their keys
   reads    everything else: watched through the rows that the statement reads (never misses, may be too careful)
 A Plan gives the listing (what the approver sees) and, once the listing is known, the parts to watch.
 """
@@ -133,7 +135,7 @@ class Plan:
             if isinstance(t.expression, E.Values) and not subqueries(t.expression):
                 return "row", "given rows"
             return "reads", "rows computed from a query"
-        if t.args.get("from_") or t.args.get("from") or t.args.get("using") or t.args.get("joins") or t.find(E.Join):
+        if t.args.get("from_") or t.args.get("from") or t.args.get("using") or t.args.get("joins") or any(not any(isinstance(p, E.Select) for p in self._up(j, t)) for j in t.find_all(E.Join)):
             return "reads", "join"
         subs = [s for s in subqueries(t)]
         if t.find(E.Window):
@@ -148,6 +150,10 @@ class Plan:
             return "extreme", "rows at the largest or smallest value"
         if all(self._lookup(s) for s in subs):
             return "lookup", "value of one given row"
+        if self.canonical() is not None:
+            return "chain", "rows found by inner selections"
+        if t.find(E.Join):
+            return "reads", "join"
         return "reads", "totals of other rows" if all(self._total(s) for s in subs) else "rows of other tables or groups"
 
     @staticmethod
@@ -199,6 +205,135 @@ class Plan:
         if not (isinstance(a, E.Column) and a.name.lower() == ukey.lower() and isinstance(b, (E.Literal, E.Neg))):
             return None
         return u, ukey, next((c for c in ucols if c.lower() == y.name.lower()), None), b
+
+    # ---- inner selections (Proposition 1 (e))
+    def canonical(self):
+        """The statement with every subquery written as nested selections from one table each, "column IN (SELECT column FROM one table WHERE ...)";
+        None if a subquery is no selection (groups, totals, first rows, outer joins, windows) or depends on the outer row in another way than EXISTS with one equality."""
+        if self.kind == "insert" or self.limit is not None:
+            return None
+        t = self.tree.copy(); outer = {self.alias.lower(): (self.table, self.key, self.cols)}
+        try:
+            for _ in range(20):
+                s = next((x for x in subqueries(t) if not x.args.get("_done") and not x.meta.get("done")), None)
+                if s is None:
+                    return t
+                if isinstance(s, E.In):
+                    q = self._select(s.args["query"].this, outer, None)
+                    if q is None: return None
+                    q.meta["done"] = True; new = E.In(this=s.this.copy(), query=self._sub(q)); new.meta["done"] = True; s.replace(new)
+                elif isinstance(s, E.Exists):
+                    link = []; q = self._select(s.this.this if isinstance(s.this, E.Subquery) else s.this, outer, link)
+                    if q is None: return None
+                    new = E.In(this=link[0].copy(), query=self._sub(q)); new.meta["done"] = True; s.replace(E.func("COALESCE", new, E.false()))      # EXISTS is never unknown
+                else:
+                    q = self._select(s.this, outer, None)
+                    if q is None: return None
+                    s.replace(self._sub(q))
+        except (Refused, KeyError):
+            pass
+        return None
+
+    @staticmethod
+    def _sub(q):
+        s = E.Subquery(this=q); s.meta["done"] = True; return s
+
+    def _select(self, q, outer, link):
+        """one inner query as nested selections; link: gets the outer column of the only equality with the outer row (EXISTS)"""
+        if not isinstance(q, E.Select) or any(q.args.get(k) for k in ("group", "having", "limit", "offset", "with_", "with", "laterals", "windows", "qualify")) or q.find(E.Window) or q.find(E.Union):
+            return None
+        src = q.args.get("from_") or q.args.get("from")
+        if src is None or not isinstance(src.this, E.Table) or (link is None and len(q.expressions) != 1):
+            return None
+        tabs, cs = {}, conj(q.args.get("where"))
+        def table(tb):
+            n = self._name(tb.name); a = (tb.alias or tb.name).lower()
+            if a in tabs or tb.args.get("joins"): raise Refused("alias")
+            tabs[a] = (n, *self.schema[n], tb.alias or tb.name); return a
+        first = table(src.this)
+        for j in q.args.get("joins") or []:
+            if not isinstance(j.this, E.Table) or j.args.get("side") or (j.args.get("kind") or "INNER").upper() not in ("INNER", "CROSS") or j.args.get("using") or j.args.get("method"):
+                return None
+            table(j.this); cs += conj(j.args.get("on"))
+        def home(c):
+            """alias of a column; ("outer", ...) for a column of the outer row"""
+            n = c.name.lower()
+            if c.table:
+                a = c.table.lower()
+                if a in tabs: return a if n in [x.lower() for x in tabs[a][2]] else None
+                return "outer" if a in outer else None
+            own = [a for a, v in tabs.items() if n in [x.lower() for x in v[2]]]
+            return own[0] if len(own) == 1 else None if own else "outer" if any(n in [x.lower() for x in v[2]] for v in outer.values()) else None
+        direct = lambda e: [c for c in e.find_all(E.Column) if not any(isinstance(p, E.Select) for p in self._up(c, e))]
+        own, edges, corr = {a: [] for a in tabs}, [], []
+        for c in cs:
+            if any(isinstance(x, AGG) for x in c.find_all(*AGG)) and not subqueries(c): return None
+            hs = [home(x) for x in direct(c)]
+            if None in hs: return None
+            c = c.copy()
+            for s in [x for x in subqueries(c)]:                    # selections inside this one: they may not look at the rows outside
+                if s.parent is None and s is not c: continue
+                if s.meta.get("done"): continue
+                if isinstance(s, E.In): r = self._select(s.args["query"].this, {}, None)
+                elif isinstance(s, E.Exists): return None
+                elif isinstance(s.parent, E.In) and s.parent.args.get("query") is s: continue
+                else: r = self._select(s.this, {}, None)
+                if r is None: return None
+                if isinstance(s, E.In): s.set("query", self._sub(r)); s.meta["done"] = True
+                else: s.replace(self._sub(r))
+            u = set(hs)
+            if "outer" in u:
+                if link is None or not (isinstance(c, E.EQ) and isinstance(c.this, E.Column) and isinstance(c.expression, E.Column)) or len(u) != 2: return None
+                a, b = (c.this, c.expression) if hs[1] == "outer" else (c.expression, c.this); corr.append((a, b))
+            elif len(u) <= 1: own[next(iter(u), first)].append(c)
+            elif len(u) == 2 and isinstance(c, E.EQ) and isinstance(c.this, E.Column) and isinstance(c.expression, E.Column): edges.append((hs[0], c.this.name, hs[1], c.expression.name))
+            else: return None
+        if link is not None:
+            if len(corr) != 1: return None
+            out = corr[0][0]; root = home(out); link.append(corr[0][1]); own[root].append(E.Not(this=E.Is(this=E.column(out.name, table=tabs[root][3]), expression=E.Null())))
+        else:
+            out = q.expressions[0].unalias()
+            if not isinstance(out, E.Column): return None
+            root = home(out)
+            if root in (None, "outer"): return None
+        if len(edges) != len(tabs) - 1: return None
+        seen = set()
+        def build(a, col):
+            seen.add(a); n, key, _, al = tabs[a]; w = [x for x in own[a]]
+            for x, cx, y, cy in edges:
+                for p, cp, r, cr in ((x, cx, y, cy), (y, cy, x, cx)):
+                    if p == a and r not in seen: i = E.In(this=E.column(cp, table=al), query=self._sub(build(r, cr))); i.meta["done"] = True; w.append(i)
+            s = E.select(E.column(col, table=al)).from_(E.alias_(E.to_table(n), al, table=True)); s.meta["done"] = True
+            return s.where(all_of(w)) if w else s
+        s = build(root, out.name)
+        return s if len(seen) == len(tabs) else None
+
+    def inner(self):
+        """the inner selections of the canonical statement as SQL that lists their keys and values: what the preview has to record"""
+        t = self.canonical(); r = []
+        for s in t.find_all(E.Subquery) if t is not None else ():
+            q = s.this.copy(); tb = (q.args.get("from_") or q.args.get("from")).this; key = self.schema[self._name(tb.name)][0]
+            q.set("expressions", [E.column(key, table=tb.alias or tb.name)] + q.expressions); r.append(q.sql(dialect=self.dialect))
+        return r
+
+    def _chain(self, run):
+        """records the inner selections from the inside out, puts their values into the statement, and goes on with a statement without subqueries"""
+        d = self.dialect; t = self.canonical(); parts = []; shown = []
+        lit = lambda v: E.Null() if v is None else E.Literal.string(v) if isinstance(v, str) else E.convert(v)
+        while True:
+            s = next((x for x in t.find_all(E.Subquery) if not any(y is not x for y in x.find_all(E.Subquery))), None)
+            if s is None:
+                break
+            q = s.this; tb = (q.args.get("from_") or q.args.get("from")).this; n = self._name(tb.name); al = tb.alias or tb.name; key, cols = self.schema[n]; c = q.expressions[0]; w = q.args.get("where")
+            p = Part(n, key, [c.name], [text(c, d)], text(w.this, d) if w is not None else None, al); got = run(p.select(n)); p.shown = {r[0]: tuple(r[1:]) for r in got}; parts.append(p)
+            shown += [(f"{n}.{c.name} of row", *r) for r in got]; vs = list(dict.fromkeys(r[1] for r in got))
+            if isinstance(s.parent, E.In) and s.parent.args.get("query") is s:
+                i = s.parent
+                if vs: i.set("query", None); i.set("expressions", [lit(v) for v in vs])
+                else: i.replace(E.false())
+            else: s.replace(lit(vs[0] if vs else None))
+        q = Plan(t.sql(dialect=d), self.schema, d); rows, ps = q.preview(run)
+        return shown + rows, parts + ps
 
     # ---- what is shown
     def _own(self, trees):
@@ -266,6 +401,8 @@ class Plan:
                 s.replace(E.Null() if v is None else E.Literal.string(v) if isinstance(v, str) else sqlglot.parse_one(repr(v)))
             q = Plan(tree.sql(dialect=d), self.schema, d); rows, ps = q.preview(run)
             return [(f"{p.table}.{p.names[0]} of row", k, *v) for p in parts for k, v in p.shown.items()] + rows, parts + ps      # the looked-up values are shown, too
+        if self.cls == "chain":
+            return self._chain(run)
         return self._reads(run)
 
     def _insert(self, run):

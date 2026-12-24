@@ -1,0 +1,651 @@
+{
+ "sqlite version": "3.45.1",
+ "sqlite|write|another row is written": {
+  "other": "refused: database is locked",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|write|a listed row, column not shown": {
+  "other": "refused: database is locked",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|write|a listed row is closed": {
+  "other": "refused: database is locked",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|write|a listed row is deleted": {
+  "other": "refused: database is locked",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|write|a new row matches": {
+  "other": "refused: database is locked",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|write|a change is undone": {
+  "other": "refused: database is locked",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|snapshot|another row is written": {
+  "other": "goes on",
+  "yes": "refused: database is locked",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   2,
+   6
+  ],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|snapshot|a listed row, column not shown": {
+  "other": "goes on",
+  "yes": "refused: database is locked",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   2,
+   6
+  ],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|snapshot|a listed row is closed": {
+  "other": "goes on",
+  "yes": "refused: database is locked",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   6
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|snapshot|a listed row is deleted": {
+  "other": "goes on",
+  "yes": "refused: database is locked",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   6
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|snapshot|a new row matches": {
+  "other": "goes on",
+  "yes": "refused: database is locked",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   2,
+   6,
+   7
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|snapshot|a change is undone": {
+  "other": "goes on",
+  "yes": "refused: database is locked",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   2,
+   6
+  ],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|check|another row is written": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|check|a listed row, column not shown": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|check|a listed row is closed": {
+  "other": "goes on",
+  "yes": "refused: preview differs",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   6
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|check|a listed row is deleted": {
+  "other": "goes on",
+  "yes": "refused: preview differs",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   6
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|check|a new row matches": {
+  "other": "goes on",
+  "yes": "refused: preview differs",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   2,
+   6,
+   7
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "sqlite|check|a change is undone": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb version": "2.0.1",
+ "duckdb|write|another row is written": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|write|a listed row, column not shown": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|write|a listed row is closed": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|write|a listed row is deleted": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": false,
+  "commits_as_shown": false,
+  "left_behind": false
+ },
+ "duckdb|write|a new row matches": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [
+   7
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": true
+ },
+ "duckdb|write|a change is undone": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|snapshot|another row is written": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|snapshot|a listed row, column not shown": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|snapshot|a listed row is closed": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|snapshot|a listed row is deleted": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": false,
+  "commits_as_shown": false,
+  "left_behind": false
+ },
+ "duckdb|snapshot|a new row matches": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [
+   7
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": true
+ },
+ "duckdb|snapshot|a change is undone": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|check|another row is written": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|check|a listed row, column not shown": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|check|a listed row is closed": {
+  "other": "goes on",
+  "yes": "refused: preview differs",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   6
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|check|a listed row is deleted": {
+  "other": "goes on",
+  "yes": "refused: preview differs",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   6
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|check|a new row matches": {
+  "other": "goes on",
+  "yes": "refused: preview differs",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [],
+  "still_matching": [
+   1,
+   2,
+   6,
+   7
+  ],
+  "preview_still_right": false,
+  "commits_as_shown": true,
+  "left_behind": false
+ },
+ "duckdb|check|a change is undone": {
+  "other": "goes on",
+  "yes": "commits",
+  "shown": [
+   1,
+   2,
+   6
+  ],
+  "moved": [
+   1,
+   2,
+   6
+  ],
+  "still_matching": [],
+  "preview_still_right": true,
+  "commits_as_shown": true,
+  "left_behind": false
+ }
+}

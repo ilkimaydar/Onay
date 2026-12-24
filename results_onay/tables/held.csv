@@ -1,0 +1,7 @@
+engine,way,others,closed,enters,undone
+SQLite,write transaction stays open,are refused,cannot happen,cannot happen,cannot happen
+SQLite,"snapshot stays open, write after the approval",go on,"refused, database is locked","refused, database is locked","refused, database is locked"
+SQLite,"nothing stays open, check at the commit",go on,refused,refused,commits what was shown
+DuckDB,write transaction stays open,go on,commits the outdated view,commits the outdated view,commits what was shown
+DuckDB,"snapshot stays open, write after the approval",go on,commits the outdated view,commits the outdated view,commits what was shown
+DuckDB,"nothing stays open, check at the commit",go on,refused,refused,commits what was shown

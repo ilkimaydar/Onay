@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks the theorems behind the method by numbers (study/code/verify_theory.py): random previews on small sets of states are decided from first principles and compared with the criteria,
-and 31 kinds of previews run in SQLite on every small database. Ten seconds; --full: 90,000 random previews, about a minute."""
+and 34 kinds of previews run in SQLite on every small database. Ten seconds; --full: 90,000 random previews, about a minute."""
 import os
 import subprocess
 import sys

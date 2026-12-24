@@ -11,3 +11,4 @@ dist/
 study/public/
 study/out/
 out/
+.hypothesis/

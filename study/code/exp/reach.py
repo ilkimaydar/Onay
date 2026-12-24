@@ -13,7 +13,7 @@ from sqlglot.errors import SqlglotError
 from watch.plan import Plan, Refused, subqueries, volatile
 
 CLOCK = {"now", "curdate", "curtime", "getdate", "sysdate", "current_date", "current_timestamp", "current_time", "currentdate", "currenttimestamp", "currenttime", "today", "utc_date", "utc_timestamp", "localtimestamp", "currentdatetime"}
-NAMES = {"row": "row condition", "first": "first n rows", "extreme": "largest or smallest value", "lookup": "looked-up value"}
+NAMES = {"row": "row condition", "first": "first n rows", "extreme": "largest or smallest value", "lookup": "looked-up value", "chain": "rows found by inner selections, recorded"}
 
 
 def corpus():
@@ -130,7 +130,7 @@ def mix(job):
             k, _ = s[n]; ks = [1, 2, 3] if k == "_rid" else list(dict.fromkeys([v for v in pool[n, k] if v is not None] + ([1, 2, 3] if not any(isinstance(v, str) for v in pool[n, k]) else ["k1", "k2"])))[:3]
             slots += [(n, v) for v in ks]
         rand = lambda n, kv: None if r.random() < 0.3 else tuple(kv if x == s[n][0] else r.choice(pool[n, x]) for x in s[n][1])
-        key, cols = s[target]; ki = cols.index(key); subs = [q.this.sql(dialect="sqlite") for q in tree.find_all(E.Subquery)] if c["cls"] == "lookup" else []
+        key, cols = s[target]; ki = cols.index(key); subs = [q.this.sql(dialect="sqlite") for q in tree.find_all(E.Subquery)] if c["cls"] == "lookup" else Plan(tree.sql(dialect="sqlite"), s, "sqlite").inner() if c["cls"] == "chain" else []      # what the preview shows or records besides the rows
         st = tree.copy(); order, limit = st.args.get("order"), st.args.get("limit")
         if limit is not None:                                          # SQLite without the LIMIT option: the first n keys
             q = E.select(E.column(key)).from_(E.to_table(target)); q = q.where(st.args["where"].this.copy()) if st.args.get("where") else q
@@ -177,19 +177,19 @@ def main():
         cs = pool.map(classify, rows, chunksize=200); tab = collections.Counter((c["kind"], c["cls"], c["why"]) for c in cs)
         for k, v in tab.most_common(40): print(v, k, flush=True)
         r = random.Random(1); jobs = []
-        for cls in ("row", "first", "extreme", "lookup", "reads"):
+        for cls in ("row", "first", "extreme", "lookup", "chain", "reads"):
             i = [j for j, c in enumerate(cs) if c["cls"] == cls and c["kind"] != "INSERT VALUES"]; r.shuffle(i); jobs += [(rows[j], j, a.states) for j in i[:a.tests]]
         ms = pool.map(mix, jobs, chunksize=20)
     test = {}
-    for cls in ("row", "first", "extreme", "lookup", "reads"):
+    for cls in ("row", "first", "extreme", "lookup", "chain", "reads"):
         m = [x for x in ms if x["cls"] == cls]; ran = [x for x in m if "mixed" in x]
         test[cls] = {"statements": len(m), "run": len(ran), "with_pairs": sum(x["mixed"] > 0 for x in ran), "mixed": sum(x["mixed"] for x in ran), "with_counterexample": sum(x["counterexample"] is not None for x in ran),
                      "examples": [x["counterexample"] for x in ran if x["counterexample"]][:5], "not_run": collections.Counter(x["not_run"].split(":")[0] for x in m if "not_run" in x).most_common(6)}
         print(cls, {k: v for k, v in test[cls].items() if k != "examples"}, flush=True)
-    k = collections.Counter((c["kind"], c["cls"]) for c in cs); ud = {c: k["UPDATE", c] + k["DELETE", c] for c in {x for _, x in k}}; read = sum(v for c, v in ud.items() if c in ("row", "first", "extreme", "lookup", "reads"))
+    k = collections.Counter((c["kind"], c["cls"]) for c in cs); ud = {c: k["UPDATE", c] + k["DELETE", c] for c in {x for _, x in k}}; read = sum(v for c, v in ud.items() if c in ("row", "first", "extreme", "lookup", "chain", "reads"))
     res = {"corpus": src, "statements": len(rows), "classes": [[*x, v] for x, v in sorted(tab.items(), key=lambda q: -q[1])], "update_delete": ud, "update_delete_read": read,
-           "share_new_rows_enough": sum(ud.get(c, 0) for c in NAMES) / read if read else None, "tests": test, "sqlglot": sqlglot.__version__, "sqlite": sqlite3.sqlite_version, "seconds": round(time.time() - t0, 1)}
-    json.dump(res, open(a.out, "w"), indent=1); print("share for which the new rows are enough", res["share_new_rows_enough"], "of", read, "| seconds", res["seconds"])
+           "share_new_rows_enough": sum(ud.get(c, 0) for c in NAMES if c != "chain") / read if read else None, "share_with_inner_rows": sum(ud.get(c, 0) for c in NAMES) / read if read else None, "tests": test, "sqlglot": sqlglot.__version__, "sqlite": sqlite3.sqlite_version, "seconds": round(time.time() - t0, 1)}
+    json.dump(res, open(a.out, "w"), indent=1); print("share for which the new rows are enough", res["share_new_rows_enough"], "with the inner rows recorded", res["share_with_inner_rows"], "of", read, "| seconds", res["seconds"])
 
 
 if __name__ == "__main__":

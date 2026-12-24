@@ -1,0 +1,1373 @@
+tracker,signal,write,person,outdated,valid,missed,false,missed_all,false_all
+ecl,watcher,7,0,1,0,0,,0,0
+ecl,any write to the table,7,0,1,0,0,,0,0
+ecl,write under the condition,7,0,1,0,0,,0,0
+ecl,versions of listed rows,7,0,1,0,100,,100,0
+ecl,run again every 10 minutes,7,0,1,0,0,,0,0
+ecl,run again every hour,7,0,1,0,0,,0,0
+ecl,commit only,7,0,1,0,100,,100,0
+ecl,watcher,8,8,1,0,0,,0,0
+ecl,any write to the table,8,8,1,0,0,,0,0
+ecl,write under the condition,8,8,1,0,0,,0,0
+ecl,versions of listed rows,8,8,1,0,0,,0,0
+ecl,run again every 10 minutes,8,8,1,0,0,,0,0
+ecl,run again every hour,8,8,1,0,0,,0,0
+ecl,commit only,8,8,1,0,100,,100,0
+ecl,watcher,36,30,0,1,,0,0,0
+ecl,any write to the table,36,30,0,1,,100,0,100
+ecl,write under the condition,36,30,0,1,,0,0,0
+ecl,versions of listed rows,36,30,0,1,,0,0,0
+ecl,run again every 10 minutes,36,30,0,1,,0,0,0
+ecl,run again every hour,36,30,0,1,,0,0,0
+ecl,commit only,36,30,0,1,,0,0,0
+ecl,watcher,44,33,0,1,,0,0,0
+ecl,any write to the table,44,33,0,1,,100,0,100
+ecl,write under the condition,44,33,0,1,,0,0,0
+ecl,versions of listed rows,44,33,0,1,,100,0,100
+ecl,run again every 10 minutes,44,33,0,1,,0,0,0
+ecl,run again every hour,44,33,0,1,,0,0,0
+ecl,commit only,44,33,0,1,,0,0,0
+ecl,watcher,54,32,1,0,0,,0,0
+ecl,any write to the table,54,32,1,0,0,,0,0
+ecl,write under the condition,54,32,1,0,0,,0,0
+ecl,versions of listed rows,54,32,1,0,0,,0,0
+ecl,run again every 10 minutes,54,32,1,0,0,,0,0
+ecl,run again every hour,54,32,1,0,0,,0,0
+ecl,commit only,54,32,1,0,100,,100,0
+ecl,watcher,83,33,0,1,,0,0,0
+ecl,any write to the table,83,33,0,1,,100,0,100
+ecl,write under the condition,83,33,0,1,,0,0,0
+ecl,versions of listed rows,83,33,0,1,,0,0,0
+ecl,run again every 10 minutes,83,33,0,1,,0,0,0
+ecl,run again every hour,83,33,0,1,,0,0,0
+ecl,commit only,83,33,0,1,,0,0,0
+ecl,watcher,84,17,1,0,0,,0,0
+ecl,any write to the table,84,17,1,0,0,,0,0
+ecl,write under the condition,84,17,1,0,0,,0,0
+ecl,versions of listed rows,84,17,1,0,0,,0,0
+ecl,run again every 10 minutes,84,17,1,0,0,,0,0
+ecl,run again every hour,84,17,1,0,0,,0,0
+ecl,commit only,84,17,1,0,100,,100,0
+ecl,watcher,92,31,0,1,,0,0,0
+ecl,any write to the table,92,31,0,1,,100,0,100
+ecl,write under the condition,92,31,0,1,,0,0,0
+ecl,versions of listed rows,92,31,0,1,,0,0,0
+ecl,run again every 10 minutes,92,31,0,1,,0,0,0
+ecl,run again every hour,92,31,0,1,,0,0,0
+ecl,commit only,92,31,0,1,,0,0,0
+ecl,watcher,95,3,1,0,0,,0,0
+ecl,any write to the table,95,3,1,0,0,,0,0
+ecl,write under the condition,95,3,1,0,0,,0,0
+ecl,versions of listed rows,95,3,1,0,0,,0,0
+ecl,run again every 10 minutes,95,3,1,0,0,,0,0
+ecl,run again every hour,95,3,1,0,0,,0,0
+ecl,commit only,95,3,1,0,100,,100,0
+ecl,watcher,97,3,0,1,,0,0,0
+ecl,any write to the table,97,3,0,1,,100,0,100
+ecl,write under the condition,97,3,0,1,,0,0,0
+ecl,versions of listed rows,97,3,0,1,,0,0,0
+ecl,run again every 10 minutes,97,3,0,1,,0,0,0
+ecl,run again every hour,97,3,0,1,,0,0,0
+ecl,commit only,97,3,0,1,,0,0,0
+ecl,watcher,98,3,1,0,0,,0,0
+ecl,any write to the table,98,3,1,0,0,,0,0
+ecl,write under the condition,98,3,1,0,0,,0,0
+ecl,versions of listed rows,98,3,1,0,100,,100,0
+ecl,run again every 10 minutes,98,3,1,0,0,,0,0
+ecl,run again every hour,98,3,1,0,0,,0,0
+ecl,commit only,98,3,1,0,100,,100,0
+ecl,watcher,103,30,1,0,0,,0,0
+ecl,any write to the table,103,30,1,0,0,,0,0
+ecl,write under the condition,103,30,1,0,0,,0,0
+ecl,versions of listed rows,103,30,1,0,0,,0,0
+ecl,run again every 10 minutes,103,30,1,0,0,,0,0
+ecl,run again every hour,103,30,1,0,0,,0,0
+ecl,commit only,103,30,1,0,100,,100,0
+ecl,watcher,105,30,1,0,0,,0,0
+ecl,any write to the table,105,30,1,0,0,,0,0
+ecl,write under the condition,105,30,1,0,0,,0,0
+ecl,versions of listed rows,105,30,1,0,100,,100,0
+ecl,run again every 10 minutes,105,30,1,0,0,,0,0
+ecl,run again every hour,105,30,1,0,0,,0,0
+ecl,commit only,105,30,1,0,100,,100,0
+ecl,watcher,107,16,0,1,,0,0,0
+ecl,any write to the table,107,16,0,1,,100,0,100
+ecl,write under the condition,107,16,0,1,,0,0,0
+ecl,versions of listed rows,107,16,0,1,,0,0,0
+ecl,run again every 10 minutes,107,16,0,1,,0,0,0
+ecl,run again every hour,107,16,0,1,,0,0,0
+ecl,commit only,107,16,0,1,,0,0,0
+ecl,watcher,109,33,0,1,,0,0,0
+ecl,any write to the table,109,33,0,1,,100,0,100
+ecl,write under the condition,109,33,0,1,,0,0,0
+ecl,versions of listed rows,109,33,0,1,,0,0,0
+ecl,run again every 10 minutes,109,33,0,1,,0,0,0
+ecl,run again every hour,109,33,0,1,,0,0,0
+ecl,commit only,109,33,0,1,,0,0,0
+ecl,watcher,111,12,1,0,0,,0,0
+ecl,any write to the table,111,12,1,0,0,,0,0
+ecl,write under the condition,111,12,1,0,0,,0,0
+ecl,versions of listed rows,111,12,1,0,100,,100,0
+ecl,run again every 10 minutes,111,12,1,0,0,,0,0
+ecl,run again every hour,111,12,1,0,0,,0,0
+ecl,commit only,111,12,1,0,100,,100,0
+ecl,watcher,112,6,0,1,,0,0,0
+ecl,any write to the table,112,6,0,1,,100,0,100
+ecl,write under the condition,112,6,0,1,,0,0,0
+ecl,versions of listed rows,112,6,0,1,,0,0,0
+ecl,run again every 10 minutes,112,6,0,1,,0,0,0
+ecl,run again every hour,112,6,0,1,,0,0,0
+ecl,commit only,112,6,0,1,,0,0,0
+ecl,watcher,115,33,0,1,,0,0,0
+ecl,any write to the table,115,33,0,1,,100,0,100
+ecl,write under the condition,115,33,0,1,,0,0,0
+ecl,versions of listed rows,115,33,0,1,,0,0,0
+ecl,run again every 10 minutes,115,33,0,1,,0,0,0
+ecl,run again every hour,115,33,0,1,,0,0,0
+ecl,commit only,115,33,0,1,,0,0,0
+ecl,watcher,117,30,0,1,,0,0,0
+ecl,any write to the table,117,30,0,1,,100,0,100
+ecl,write under the condition,117,30,0,1,,0,0,0
+ecl,versions of listed rows,117,30,0,1,,0,0,0
+ecl,run again every 10 minutes,117,30,0,1,,0,0,0
+ecl,run again every hour,117,30,0,1,,0,0,0
+ecl,commit only,117,30,0,1,,0,0,0
+ecl,watcher,118,30,0,1,,0,0,0
+ecl,any write to the table,118,30,0,1,,100,0,100
+ecl,write under the condition,118,30,0,1,,0,0,0
+ecl,versions of listed rows,118,30,0,1,,0,0,0
+ecl,run again every 10 minutes,118,30,0,1,,0,0,0
+ecl,run again every hour,118,30,0,1,,0,0,0
+ecl,commit only,118,30,0,1,,0,0,0
+ecl,watcher,125,27,0,1,,0,0,0
+ecl,any write to the table,125,27,0,1,,100,0,100
+ecl,write under the condition,125,27,0,1,,0,0,0
+ecl,versions of listed rows,125,27,0,1,,0,0,0
+ecl,run again every 10 minutes,125,27,0,1,,0,0,0
+ecl,run again every hour,125,27,0,1,,0,0,0
+ecl,commit only,125,27,0,1,,0,0,0
+ecl,watcher,127,28,0,1,,0,0,0
+ecl,any write to the table,127,28,0,1,,100,0,100
+ecl,write under the condition,127,28,0,1,,100,0,100
+ecl,versions of listed rows,127,28,0,1,,0,0,0
+ecl,run again every 10 minutes,127,28,0,1,,100,0,100
+ecl,run again every hour,127,28,0,1,,100,0,100
+ecl,commit only,127,28,0,1,,0,0,0
+ecl,watcher,131,3,0,1,,0,0,0
+ecl,any write to the table,131,3,0,1,,100,0,100
+ecl,write under the condition,131,3,0,1,,0,0,0
+ecl,versions of listed rows,131,3,0,1,,0,0,0
+ecl,run again every 10 minutes,131,3,0,1,,0,0,0
+ecl,run again every hour,131,3,0,1,,0,0,0
+ecl,commit only,131,3,0,1,,0,0,0
+ecl,watcher,134,40,0,1,,0,0,0
+ecl,any write to the table,134,40,0,1,,100,0,100
+ecl,write under the condition,134,40,0,1,,0,0,0
+ecl,versions of listed rows,134,40,0,1,,0,0,0
+ecl,run again every 10 minutes,134,40,0,1,,0,0,0
+ecl,run again every hour,134,40,0,1,,0,0,0
+ecl,commit only,134,40,0,1,,0,0,0
+ecl,watcher,148,19,0,1,,0,0,0
+ecl,any write to the table,148,19,0,1,,100,0,100
+ecl,write under the condition,148,19,0,1,,0,0,0
+ecl,versions of listed rows,148,19,0,1,,0,0,0
+ecl,run again every 10 minutes,148,19,0,1,,0,0,0
+ecl,run again every hour,148,19,0,1,,0,0,0
+ecl,commit only,148,19,0,1,,0,0,0
+ecl,watcher,150,47,0,1,,0,0,0
+ecl,any write to the table,150,47,0,1,,100,0,100
+ecl,write under the condition,150,47,0,1,,0,0,0
+ecl,versions of listed rows,150,47,0,1,,0,0,0
+ecl,run again every 10 minutes,150,47,0,1,,0,0,0
+ecl,run again every hour,150,47,0,1,,0,0,0
+ecl,commit only,150,47,0,1,,0,0,0
+ecl,watcher,152,21,0,1,,0,0,0
+ecl,any write to the table,152,21,0,1,,100,0,100
+ecl,write under the condition,152,21,0,1,,0,0,0
+ecl,versions of listed rows,152,21,0,1,,0,0,0
+ecl,run again every 10 minutes,152,21,0,1,,0,0,0
+ecl,run again every hour,152,21,0,1,,0,0,0
+ecl,commit only,152,21,0,1,,0,0,0
+ecl,watcher,161,1,0,1,,0,0,0
+ecl,any write to the table,161,1,0,1,,100,0,100
+ecl,write under the condition,161,1,0,1,,0,0,0
+ecl,versions of listed rows,161,1,0,1,,100,0,100
+ecl,run again every 10 minutes,161,1,0,1,,0,0,0
+ecl,run again every hour,161,1,0,1,,0,0,0
+ecl,commit only,161,1,0,1,,0,0,0
+ecl,watcher,168,33,1,0,0,,0,0
+ecl,any write to the table,168,33,1,0,0,,0,0
+ecl,write under the condition,168,33,1,0,0,,0,0
+ecl,versions of listed rows,168,33,1,0,100,,100,0
+ecl,run again every 10 minutes,168,33,1,0,0,,0,0
+ecl,run again every hour,168,33,1,0,0,,0,0
+ecl,commit only,168,33,1,0,100,,100,0
+ecl,watcher,178,33,0,1,,0,0,0
+ecl,any write to the table,178,33,0,1,,100,0,100
+ecl,write under the condition,178,33,0,1,,0,0,0
+ecl,versions of listed rows,178,33,0,1,,0,0,0
+ecl,run again every 10 minutes,178,33,0,1,,0,0,0
+ecl,run again every hour,178,33,0,1,,0,0,0
+ecl,commit only,178,33,0,1,,0,0,0
+ecl,watcher,184,2,0,1,,0,0,0
+ecl,any write to the table,184,2,0,1,,100,0,100
+ecl,write under the condition,184,2,0,1,,0,0,0
+ecl,versions of listed rows,184,2,0,1,,0,0,0
+ecl,run again every 10 minutes,184,2,0,1,,0,0,0
+ecl,run again every hour,184,2,0,1,,0,0,0
+ecl,commit only,184,2,0,1,,0,0,0
+ecl,watcher,192,46,0,1,,0,0,0
+ecl,any write to the table,192,46,0,1,,100,0,100
+ecl,write under the condition,192,46,0,1,,0,0,0
+ecl,versions of listed rows,192,46,0,1,,0,0,0
+ecl,run again every 10 minutes,192,46,0,1,,0,0,0
+ecl,run again every hour,192,46,0,1,,0,0,0
+ecl,commit only,192,46,0,1,,0,0,0
+ecl,watcher,202,31,0,1,,0,0,0
+ecl,any write to the table,202,31,0,1,,100,0,100
+ecl,write under the condition,202,31,0,1,,0,0,0
+ecl,versions of listed rows,202,31,0,1,,0,0,0
+ecl,run again every 10 minutes,202,31,0,1,,0,0,0
+ecl,run again every hour,202,31,0,1,,0,0,0
+ecl,commit only,202,31,0,1,,0,0,0
+ecl,watcher,204,16,0,1,,0,0,0
+ecl,any write to the table,204,16,0,1,,100,0,100
+ecl,write under the condition,204,16,0,1,,0,0,0
+ecl,versions of listed rows,204,16,0,1,,0,0,0
+ecl,run again every 10 minutes,204,16,0,1,,0,0,0
+ecl,run again every hour,204,16,0,1,,0,0,0
+ecl,commit only,204,16,0,1,,0,0,0
+ecl,watcher,214,18,0,1,,0,0,0
+ecl,any write to the table,214,18,0,1,,100,0,100
+ecl,write under the condition,214,18,0,1,,0,0,0
+ecl,versions of listed rows,214,18,0,1,,0,0,0
+ecl,run again every 10 minutes,214,18,0,1,,0,0,0
+ecl,run again every hour,214,18,0,1,,0,0,0
+ecl,commit only,214,18,0,1,,0,0,0
+ecl,watcher,225,52,0,1,,0,0,0
+ecl,any write to the table,225,52,0,1,,100,0,100
+ecl,write under the condition,225,52,0,1,,0,0,0
+ecl,versions of listed rows,225,52,0,1,,0,0,0
+ecl,run again every 10 minutes,225,52,0,1,,0,0,0
+ecl,run again every hour,225,52,0,1,,0,0,0
+ecl,commit only,225,52,0,1,,0,0,0
+ecl,watcher,226,35,0,1,,0,0,0
+ecl,any write to the table,226,35,0,1,,100,0,100
+ecl,write under the condition,226,35,0,1,,0,0,0
+ecl,versions of listed rows,226,35,0,1,,0,0,0
+ecl,run again every 10 minutes,226,35,0,1,,0,0,0
+ecl,run again every hour,226,35,0,1,,0,0,0
+ecl,commit only,226,35,0,1,,0,0,0
+ecl,watcher,227,48,0,1,,0,0,0
+ecl,any write to the table,227,48,0,1,,100,0,100
+ecl,write under the condition,227,48,0,1,,0,0,0
+ecl,versions of listed rows,227,48,0,1,,0,0,0
+ecl,run again every 10 minutes,227,48,0,1,,0,0,0
+ecl,run again every hour,227,48,0,1,,0,0,0
+ecl,commit only,227,48,0,1,,0,0,0
+ecl,watcher,232,38,0,1,,0,0,0
+ecl,any write to the table,232,38,0,1,,100,0,100
+ecl,write under the condition,232,38,0,1,,0,0,0
+ecl,versions of listed rows,232,38,0,1,,0,0,0
+ecl,run again every 10 minutes,232,38,0,1,,0,0,0
+ecl,run again every hour,232,38,0,1,,0,0,0
+ecl,commit only,232,38,0,1,,0,0,0
+ecl,watcher,237,40,0,1,,0,0,0
+ecl,any write to the table,237,40,0,1,,100,0,100
+ecl,write under the condition,237,40,0,1,,0,0,0
+ecl,versions of listed rows,237,40,0,1,,0,0,0
+ecl,run again every 10 minutes,237,40,0,1,,0,0,0
+ecl,run again every hour,237,40,0,1,,0,0,0
+ecl,commit only,237,40,0,1,,0,0,0
+ecl,watcher,241,66,0,1,,0,0,0
+ecl,any write to the table,241,66,0,1,,100,0,100
+ecl,write under the condition,241,66,0,1,,100,0,100
+ecl,versions of listed rows,241,66,0,1,,0,0,0
+ecl,run again every 10 minutes,241,66,0,1,,0,0,0
+ecl,run again every hour,241,66,0,1,,0,0,0
+ecl,commit only,241,66,0,1,,0,0,0
+ecl,watcher,242,62,0,1,,0,0,0
+ecl,any write to the table,242,62,0,1,,100,0,100
+ecl,write under the condition,242,62,0,1,,0,0,0
+ecl,versions of listed rows,242,62,0,1,,0,0,0
+ecl,run again every 10 minutes,242,62,0,1,,0,0,0
+ecl,run again every hour,242,62,0,1,,0,0,0
+ecl,commit only,242,62,0,1,,0,0,0
+ecl,watcher,269,33,0,1,,0,0,0
+ecl,any write to the table,269,33,0,1,,100,0,100
+ecl,write under the condition,269,33,0,1,,0,0,0
+ecl,versions of listed rows,269,33,0,1,,0,0,0
+ecl,run again every 10 minutes,269,33,0,1,,0,0,0
+ecl,run again every hour,269,33,0,1,,0,0,0
+ecl,commit only,269,33,0,1,,0,0,0
+ecl,watcher,278,66,0,1,,0,0,0
+ecl,any write to the table,278,66,0,1,,100,0,100
+ecl,write under the condition,278,66,0,1,,0,0,0
+ecl,versions of listed rows,278,66,0,1,,0,0,0
+ecl,run again every 10 minutes,278,66,0,1,,0,0,0
+ecl,run again every hour,278,66,0,1,,0,0,0
+ecl,commit only,278,66,0,1,,0,0,0
+ecl,watcher,279,66,0,1,,0,0,0
+ecl,any write to the table,279,66,0,1,,100,0,100
+ecl,write under the condition,279,66,0,1,,0,0,0
+ecl,versions of listed rows,279,66,0,1,,0,0,0
+ecl,run again every 10 minutes,279,66,0,1,,0,0,0
+ecl,run again every hour,279,66,0,1,,0,0,0
+ecl,commit only,279,66,0,1,,0,0,0
+ecl,watcher,280,33,0,1,,0,0,0
+ecl,any write to the table,280,33,0,1,,100,0,100
+ecl,write under the condition,280,33,0,1,,0,0,0
+ecl,versions of listed rows,280,33,0,1,,0,0,0
+ecl,run again every 10 minutes,280,33,0,1,,0,0,0
+ecl,run again every hour,280,33,0,1,,0,0,0
+ecl,commit only,280,33,0,1,,0,0,0
+ecl,watcher,286,56,0,1,,0,0,0
+ecl,any write to the table,286,56,0,1,,100,0,100
+ecl,write under the condition,286,56,0,1,,0,0,0
+ecl,versions of listed rows,286,56,0,1,,0,0,0
+ecl,run again every 10 minutes,286,56,0,1,,0,0,0
+ecl,run again every hour,286,56,0,1,,0,0,0
+ecl,commit only,286,56,0,1,,0,0,0
+ecl,watcher,294,55,0,1,,0,0,0
+ecl,any write to the table,294,55,0,1,,100,0,100
+ecl,write under the condition,294,55,0,1,,0,0,0
+ecl,versions of listed rows,294,55,0,1,,0,0,0
+ecl,run again every 10 minutes,294,55,0,1,,0,0,0
+ecl,run again every hour,294,55,0,1,,0,0,0
+ecl,commit only,294,55,0,1,,0,0,0
+ecl,watcher,299,44,0,1,,0,0,0
+ecl,any write to the table,299,44,0,1,,100,0,100
+ecl,write under the condition,299,44,0,1,,0,0,0
+ecl,versions of listed rows,299,44,0,1,,0,0,0
+ecl,run again every 10 minutes,299,44,0,1,,0,0,0
+ecl,run again every hour,299,44,0,1,,0,0,0
+ecl,commit only,299,44,0,1,,0,0,0
+ecl,watcher,310,39,0,1,,0,0,0
+ecl,any write to the table,310,39,0,1,,100,0,100
+ecl,write under the condition,310,39,0,1,,0,0,0
+ecl,versions of listed rows,310,39,0,1,,0,0,0
+ecl,run again every 10 minutes,310,39,0,1,,0,0,0
+ecl,run again every hour,310,39,0,1,,0,0,0
+ecl,commit only,310,39,0,1,,0,0,0
+ecl,watcher,314,16,0,1,,0,0,0
+ecl,any write to the table,314,16,0,1,,100,0,100
+ecl,write under the condition,314,16,0,1,,0,0,0
+ecl,versions of listed rows,314,16,0,1,,0,0,0
+ecl,run again every 10 minutes,314,16,0,1,,0,0,0
+ecl,run again every hour,314,16,0,1,,0,0,0
+ecl,commit only,314,16,0,1,,0,0,0
+ecl,watcher,316,16,1,0,0,,0,0
+ecl,any write to the table,316,16,1,0,0,,0,0
+ecl,write under the condition,316,16,1,0,0,,0,0
+ecl,versions of listed rows,316,16,1,0,0,,0,0
+ecl,run again every 10 minutes,316,16,1,0,0,,0,0
+ecl,run again every hour,316,16,1,0,0,,0,0
+ecl,commit only,316,16,1,0,100,,100,0
+ecl,watcher,317,55,0,1,,0,0,0
+ecl,any write to the table,317,55,0,1,,100,0,100
+ecl,write under the condition,317,55,0,1,,0,0,0
+ecl,versions of listed rows,317,55,0,1,,0,0,0
+ecl,run again every 10 minutes,317,55,0,1,,0,0,0
+ecl,run again every hour,317,55,0,1,,0,0,0
+ecl,commit only,317,55,0,1,,0,0,0
+ecl,watcher,318,39,0,1,,0,0,0
+ecl,any write to the table,318,39,0,1,,100,0,100
+ecl,write under the condition,318,39,0,1,,0,0,0
+ecl,versions of listed rows,318,39,0,1,,0,0,0
+ecl,run again every 10 minutes,318,39,0,1,,0,0,0
+ecl,run again every hour,318,39,0,1,,0,0,0
+ecl,commit only,318,39,0,1,,0,0,0
+ecl,watcher,327,33,0,1,,0,0,0
+ecl,any write to the table,327,33,0,1,,100,0,100
+ecl,write under the condition,327,33,0,1,,0,0,0
+ecl,versions of listed rows,327,33,0,1,,0,0,0
+ecl,run again every 10 minutes,327,33,0,1,,0,0,0
+ecl,run again every hour,327,33,0,1,,0,0,0
+ecl,commit only,327,33,0,1,,0,0,0
+ecl,watcher,328,39,0,1,,0,0,0
+ecl,any write to the table,328,39,0,1,,100,0,100
+ecl,write under the condition,328,39,0,1,,0,0,0
+ecl,versions of listed rows,328,39,0,1,,0,0,0
+ecl,run again every 10 minutes,328,39,0,1,,0,0,0
+ecl,run again every hour,328,39,0,1,,0,0,0
+ecl,commit only,328,39,0,1,,0,0,0
+ecl,watcher,335,21,0,1,,0,0,0
+ecl,any write to the table,335,21,0,1,,100,0,100
+ecl,write under the condition,335,21,0,1,,0,0,0
+ecl,versions of listed rows,335,21,0,1,,0,0,0
+ecl,run again every 10 minutes,335,21,0,1,,0,0,0
+ecl,run again every hour,335,21,0,1,,0,0,0
+ecl,commit only,335,21,0,1,,0,0,0
+ecl,watcher,345,16,0,1,,0,0,0
+ecl,any write to the table,345,16,0,1,,100,0,100
+ecl,write under the condition,345,16,0,1,,0,0,0
+ecl,versions of listed rows,345,16,0,1,,0,0,0
+ecl,run again every 10 minutes,345,16,0,1,,0,0,0
+ecl,run again every hour,345,16,0,1,,0,0,0
+ecl,commit only,345,16,0,1,,0,0,0
+ecl,watcher,347,18,0,1,,0,0,0
+ecl,any write to the table,347,18,0,1,,100,0,100
+ecl,write under the condition,347,18,0,1,,0,0,0
+ecl,versions of listed rows,347,18,0,1,,0,0,0
+ecl,run again every 10 minutes,347,18,0,1,,0,0,0
+ecl,run again every hour,347,18,0,1,,0,0,0
+ecl,commit only,347,18,0,1,,0,0,0
+ecl,watcher,363,58,1,0,0,,0,0
+ecl,any write to the table,363,58,1,0,0,,0,0
+ecl,write under the condition,363,58,1,0,0,,0,0
+ecl,versions of listed rows,363,58,1,0,100,,100,0
+ecl,run again every 10 minutes,363,58,1,0,0,,0,0
+ecl,run again every hour,363,58,1,0,0,,0,0
+ecl,commit only,363,58,1,0,100,,100,0
+ecl,watcher,366,55,0,1,,0,0,0
+ecl,any write to the table,366,55,0,1,,100,0,100
+ecl,write under the condition,366,55,0,1,,0,0,0
+ecl,versions of listed rows,366,55,0,1,,0,0,0
+ecl,run again every 10 minutes,366,55,0,1,,0,0,0
+ecl,run again every hour,366,55,0,1,,0,0,0
+ecl,commit only,366,55,0,1,,0,0,0
+ecl,watcher,368,5,0,1,,0,0,0
+ecl,any write to the table,368,5,0,1,,100,0,100
+ecl,write under the condition,368,5,0,1,,0,0,0
+ecl,versions of listed rows,368,5,0,1,,0,0,0
+ecl,run again every 10 minutes,368,5,0,1,,0,0,0
+ecl,run again every hour,368,5,0,1,,0,0,0
+ecl,commit only,368,5,0,1,,0,0,0
+ecl,watcher,369,55,0,1,,0,0,0
+ecl,any write to the table,369,55,0,1,,100,0,100
+ecl,write under the condition,369,55,0,1,,100,0,100
+ecl,versions of listed rows,369,55,0,1,,0,0,0
+ecl,run again every 10 minutes,369,55,0,1,,0,0,0
+ecl,run again every hour,369,55,0,1,,100,0,100
+ecl,commit only,369,55,0,1,,0,0,0
+ecl,watcher,370,25,0,1,,0,0,0
+ecl,any write to the table,370,25,0,1,,100,0,100
+ecl,write under the condition,370,25,0,1,,0,0,0
+ecl,versions of listed rows,370,25,0,1,,0,0,0
+ecl,run again every 10 minutes,370,25,0,1,,0,0,0
+ecl,run again every hour,370,25,0,1,,0,0,0
+ecl,commit only,370,25,0,1,,0,0,0
+ecl,watcher,371,69,1,0,0,,0,0
+ecl,any write to the table,371,69,1,0,0,,0,0
+ecl,write under the condition,371,69,1,0,0,,0,0
+ecl,versions of listed rows,371,69,1,0,0,,0,0
+ecl,run again every 10 minutes,371,69,1,0,0,,0,0
+ecl,run again every hour,371,69,1,0,0,,0,0
+ecl,commit only,371,69,1,0,100,,100,0
+ecl,watcher,372,8,0,1,,0,0,0
+ecl,any write to the table,372,8,0,1,,100,0,100
+ecl,write under the condition,372,8,0,1,,0,0,0
+ecl,versions of listed rows,372,8,0,1,,0,0,0
+ecl,run again every 10 minutes,372,8,0,1,,0,0,0
+ecl,run again every hour,372,8,0,1,,0,0,0
+ecl,commit only,372,8,0,1,,0,0,0
+ecl,watcher,376,61,0,1,,0,0,0
+ecl,any write to the table,376,61,0,1,,100,0,100
+ecl,write under the condition,376,61,0,1,,0,0,0
+ecl,versions of listed rows,376,61,0,1,,0,0,0
+ecl,run again every 10 minutes,376,61,0,1,,0,0,0
+ecl,run again every hour,376,61,0,1,,0,0,0
+ecl,commit only,376,61,0,1,,0,0,0
+ecl,watcher,381,44,0,1,,0,0,0
+ecl,any write to the table,381,44,0,1,,100,0,100
+ecl,write under the condition,381,44,0,1,,0,0,0
+ecl,versions of listed rows,381,44,0,1,,0,0,0
+ecl,run again every 10 minutes,381,44,0,1,,0,0,0
+ecl,run again every hour,381,44,0,1,,0,0,0
+ecl,commit only,381,44,0,1,,0,0,0
+ecl,watcher,385,44,0,1,,0,0,0
+ecl,any write to the table,385,44,0,1,,100,0,100
+ecl,write under the condition,385,44,0,1,,0,0,0
+ecl,versions of listed rows,385,44,0,1,,0,0,0
+ecl,run again every 10 minutes,385,44,0,1,,0,0,0
+ecl,run again every hour,385,44,0,1,,0,0,0
+ecl,commit only,385,44,0,1,,0,0,0
+ecl,watcher,389,44,1,0,0,,0,0
+ecl,any write to the table,389,44,1,0,0,,0,0
+ecl,write under the condition,389,44,1,0,0,,0,0
+ecl,versions of listed rows,389,44,1,0,0,,0,0
+ecl,run again every 10 minutes,389,44,1,0,0,,0,0
+ecl,run again every hour,389,44,1,0,0,,0,0
+ecl,commit only,389,44,1,0,100,,100,0
+ecl,watcher,390,44,0,1,,0,0,0
+ecl,any write to the table,390,44,0,1,,100,0,100
+ecl,write under the condition,390,44,0,1,,0,0,0
+ecl,versions of listed rows,390,44,0,1,,0,0,0
+ecl,run again every 10 minutes,390,44,0,1,,0,0,0
+ecl,run again every hour,390,44,0,1,,0,0,0
+ecl,commit only,390,44,0,1,,0,0,0
+ecl,watcher,392,44,1,0,0,,0,0
+ecl,any write to the table,392,44,1,0,0,,0,0
+ecl,write under the condition,392,44,1,0,0,,0,0
+ecl,versions of listed rows,392,44,1,0,0,,0,0
+ecl,run again every 10 minutes,392,44,1,0,0,,0,0
+ecl,run again every hour,392,44,1,0,0,,0,0
+ecl,commit only,392,44,1,0,100,,100,0
+ecl,watcher,406,44,0,1,,0,0,0
+ecl,any write to the table,406,44,0,1,,100,0,100
+ecl,write under the condition,406,44,0,1,,0,0,0
+ecl,versions of listed rows,406,44,0,1,,0,0,0
+ecl,run again every 10 minutes,406,44,0,1,,0,0,0
+ecl,run again every hour,406,44,0,1,,0,0,0
+ecl,commit only,406,44,0,1,,0,0,0
+ecl,watcher,412,44,0,1,,0,0,0
+ecl,any write to the table,412,44,0,1,,100,0,100
+ecl,write under the condition,412,44,0,1,,0,0,0
+ecl,versions of listed rows,412,44,0,1,,0,0,0
+ecl,run again every 10 minutes,412,44,0,1,,0,0,0
+ecl,run again every hour,412,44,0,1,,0,0,0
+ecl,commit only,412,44,0,1,,0,0,0
+ecl,watcher,413,44,0,1,,0,0,0
+ecl,any write to the table,413,44,0,1,,100,0,100
+ecl,write under the condition,413,44,0,1,,0,0,0
+ecl,versions of listed rows,413,44,0,1,,0,0,0
+ecl,run again every 10 minutes,413,44,0,1,,0,0,0
+ecl,run again every hour,413,44,0,1,,0,0,0
+ecl,commit only,413,44,0,1,,0,0,0
+ecl,watcher,419,18,0,1,,0,0,0
+ecl,any write to the table,419,18,0,1,,100,0,100
+ecl,write under the condition,419,18,0,1,,0,0,0
+ecl,versions of listed rows,419,18,0,1,,0,0,0
+ecl,run again every 10 minutes,419,18,0,1,,0,0,0
+ecl,run again every hour,419,18,0,1,,0,0,0
+ecl,commit only,419,18,0,1,,0,0,0
+ecl,watcher,427,62,0,1,,0,0,0
+ecl,any write to the table,427,62,0,1,,100,0,100
+ecl,write under the condition,427,62,0,1,,0,0,0
+ecl,versions of listed rows,427,62,0,1,,0,0,0
+ecl,run again every 10 minutes,427,62,0,1,,0,0,0
+ecl,run again every hour,427,62,0,1,,0,0,0
+ecl,commit only,427,62,0,1,,0,0,0
+ecl,watcher,429,68,0,1,,0,0,0
+ecl,any write to the table,429,68,0,1,,100,0,100
+ecl,write under the condition,429,68,0,1,,0,0,0
+ecl,versions of listed rows,429,68,0,1,,0,0,0
+ecl,run again every 10 minutes,429,68,0,1,,0,0,0
+ecl,run again every hour,429,68,0,1,,0,0,0
+ecl,commit only,429,68,0,1,,0,0,0
+ecl,watcher,430,68,0,1,,0,0,0
+ecl,any write to the table,430,68,0,1,,100,0,100
+ecl,write under the condition,430,68,0,1,,0,0,0
+ecl,versions of listed rows,430,68,0,1,,0,0,0
+ecl,run again every 10 minutes,430,68,0,1,,0,0,0
+ecl,run again every hour,430,68,0,1,,0,0,0
+ecl,commit only,430,68,0,1,,0,0,0
+ecl,watcher,431,68,0,1,,0,0,0
+ecl,any write to the table,431,68,0,1,,100,0,100
+ecl,write under the condition,431,68,0,1,,0,0,0
+ecl,versions of listed rows,431,68,0,1,,0,0,0
+ecl,run again every 10 minutes,431,68,0,1,,0,0,0
+ecl,run again every hour,431,68,0,1,,0,0,0
+ecl,commit only,431,68,0,1,,0,0,0
+ecl,watcher,433,18,0,1,,0,0,0
+ecl,any write to the table,433,18,0,1,,100,0,100
+ecl,write under the condition,433,18,0,1,,0,0,0
+ecl,versions of listed rows,433,18,0,1,,0,0,0
+ecl,run again every 10 minutes,433,18,0,1,,0,0,0
+ecl,run again every hour,433,18,0,1,,0,0,0
+ecl,commit only,433,18,0,1,,0,0,0
+ecl,watcher,434,18,0,1,,0,0,0
+ecl,any write to the table,434,18,0,1,,100,0,100
+ecl,write under the condition,434,18,0,1,,0,0,0
+ecl,versions of listed rows,434,18,0,1,,0,0,0
+ecl,run again every 10 minutes,434,18,0,1,,0,0,0
+ecl,run again every hour,434,18,0,1,,0,0,0
+ecl,commit only,434,18,0,1,,0,0,0
+ecl,watcher,468,65,0,1,,0,0,0
+ecl,any write to the table,468,65,0,1,,100,0,100
+ecl,write under the condition,468,65,0,1,,0,0,0
+ecl,versions of listed rows,468,65,0,1,,0,0,0
+ecl,run again every 10 minutes,468,65,0,1,,0,0,0
+ecl,run again every hour,468,65,0,1,,0,0,0
+ecl,commit only,468,65,0,1,,0,0,0
+ecl,watcher,470,21,0,1,,0,0,0
+ecl,any write to the table,470,21,0,1,,100,0,100
+ecl,write under the condition,470,21,0,1,,0,0,0
+ecl,versions of listed rows,470,21,0,1,,0,0,0
+ecl,run again every 10 minutes,470,21,0,1,,0,0,0
+ecl,run again every hour,470,21,0,1,,0,0,0
+ecl,commit only,470,21,0,1,,0,0,0
+ecl,watcher,478,63,0,1,,0,0,0
+ecl,any write to the table,478,63,0,1,,100,0,100
+ecl,write under the condition,478,63,0,1,,0,0,0
+ecl,versions of listed rows,478,63,0,1,,0,0,0
+ecl,run again every 10 minutes,478,63,0,1,,0,0,0
+ecl,run again every hour,478,63,0,1,,0,0,0
+ecl,commit only,478,63,0,1,,0,0,0
+ecl,watcher,480,58,1,0,0,,0,0
+ecl,any write to the table,480,58,1,0,0,,0,0
+ecl,write under the condition,480,58,1,0,0,,0,0
+ecl,versions of listed rows,480,58,1,0,0,,0,0
+ecl,run again every 10 minutes,480,58,1,0,0,,0,0
+ecl,run again every hour,480,58,1,0,100,,100,0
+ecl,commit only,480,58,1,0,100,,100,0
+ecl,watcher,481,58,1,0,0,,0,0
+ecl,any write to the table,481,58,1,0,0,,0,0
+ecl,write under the condition,481,58,1,0,0,,0,0
+ecl,versions of listed rows,481,58,1,0,0,,0,0
+ecl,run again every 10 minutes,481,58,1,0,0,,0,0
+ecl,run again every hour,481,58,1,0,100,,100,0
+ecl,commit only,481,58,1,0,100,,100,0
+ecl,watcher,482,55,0,1,,0,0,0
+ecl,any write to the table,482,55,0,1,,100,0,100
+ecl,write under the condition,482,55,0,1,,0,0,0
+ecl,versions of listed rows,482,55,0,1,,0,0,0
+ecl,run again every 10 minutes,482,55,0,1,,0,0,0
+ecl,run again every hour,482,55,0,1,,0,0,0
+ecl,commit only,482,55,0,1,,0,0,0
+ecl,watcher,484,58,1,0,0,,0,0
+ecl,any write to the table,484,58,1,0,0,,0,0
+ecl,write under the condition,484,58,1,0,0,,0,0
+ecl,versions of listed rows,484,58,1,0,100,,100,0
+ecl,run again every 10 minutes,484,58,1,0,0,,0,0
+ecl,run again every hour,484,58,1,0,0,,0,0
+ecl,commit only,484,58,1,0,100,,100,0
+ecl,watcher,485,5,0,1,,0,0,0
+ecl,any write to the table,485,5,0,1,,100,0,100
+ecl,write under the condition,485,5,0,1,,0,0,0
+ecl,versions of listed rows,485,5,0,1,,0,0,0
+ecl,run again every 10 minutes,485,5,0,1,,0,0,0
+ecl,run again every hour,485,5,0,1,,0,0,0
+ecl,commit only,485,5,0,1,,0,0,0
+ecl,watcher,502,60,0,1,,0,0,0
+ecl,any write to the table,502,60,0,1,,100,0,100
+ecl,write under the condition,502,60,0,1,,0,0,0
+ecl,versions of listed rows,502,60,0,1,,0,0,0
+ecl,run again every 10 minutes,502,60,0,1,,0,0,0
+ecl,run again every hour,502,60,0,1,,0,0,0
+ecl,commit only,502,60,0,1,,0,0,0
+ecl,watcher,505,59,0,1,,0,0,0
+ecl,any write to the table,505,59,0,1,,100,0,100
+ecl,write under the condition,505,59,0,1,,0,0,0
+ecl,versions of listed rows,505,59,0,1,,0,0,0
+ecl,run again every 10 minutes,505,59,0,1,,0,0,0
+ecl,run again every hour,505,59,0,1,,0,0,0
+ecl,commit only,505,59,0,1,,0,0,0
+ecl,watcher,506,64,0,1,,0,0,0
+ecl,any write to the table,506,64,0,1,,100,0,100
+ecl,write under the condition,506,64,0,1,,0,0,0
+ecl,versions of listed rows,506,64,0,1,,0,0,0
+ecl,run again every 10 minutes,506,64,0,1,,0,0,0
+ecl,run again every hour,506,64,0,1,,0,0,0
+ecl,commit only,506,64,0,1,,0,0,0
+ecl,watcher,507,5,0,1,,0,0,0
+ecl,any write to the table,507,5,0,1,,100,0,100
+ecl,write under the condition,507,5,0,1,,0,0,0
+ecl,versions of listed rows,507,5,0,1,,0,0,0
+ecl,run again every 10 minutes,507,5,0,1,,0,0,0
+ecl,run again every hour,507,5,0,1,,0,0,0
+ecl,commit only,507,5,0,1,,0,0,0
+ecl,watcher,509,5,0,1,,0,0,0
+ecl,any write to the table,509,5,0,1,,100,0,100
+ecl,write under the condition,509,5,0,1,,0,0,0
+ecl,versions of listed rows,509,5,0,1,,0,0,0
+ecl,run again every 10 minutes,509,5,0,1,,0,0,0
+ecl,run again every hour,509,5,0,1,,0,0,0
+ecl,commit only,509,5,0,1,,0,0,0
+moz,watcher,9,24,1,0,0,,0,0
+moz,any write to the table,9,24,1,0,0,,0,0
+moz,write under the condition,9,24,1,0,0,,0,0
+moz,versions of listed rows,9,24,1,0,0,,0,0
+moz,run again every 10 minutes,9,24,1,0,0,,0,0
+moz,run again every hour,9,24,1,0,0,,0,0
+moz,commit only,9,24,1,0,100,,100,0
+moz,watcher,21,24,0,1,,0,0,0
+moz,any write to the table,21,24,0,1,,100,0,100
+moz,write under the condition,21,24,0,1,,0,0,0
+moz,versions of listed rows,21,24,0,1,,0,0,0
+moz,run again every 10 minutes,21,24,0,1,,0,0,0
+moz,run again every hour,21,24,0,1,,0,0,0
+moz,commit only,21,24,0,1,,0,0,0
+moz,watcher,22,24,0,1,,0,0,0
+moz,any write to the table,22,24,0,1,,100,0,100
+moz,write under the condition,22,24,0,1,,100,0,100
+moz,versions of listed rows,22,24,0,1,,100,0,100
+moz,run again every 10 minutes,22,24,0,1,,0,0,0
+moz,run again every hour,22,24,0,1,,0,0,0
+moz,commit only,22,24,0,1,,0,0,0
+moz,watcher,23,24,0,1,,0,0,0
+moz,any write to the table,23,24,0,1,,100,0,100
+moz,write under the condition,23,24,0,1,,0,0,0
+moz,versions of listed rows,23,24,0,1,,0,0,0
+moz,run again every 10 minutes,23,24,0,1,,0,0,0
+moz,run again every hour,23,24,0,1,,0,0,0
+moz,commit only,23,24,0,1,,0,0,0
+moz,watcher,26,24,1,0,0,,0,0
+moz,any write to the table,26,24,1,0,0,,0,0
+moz,write under the condition,26,24,1,0,0,,0,0
+moz,versions of listed rows,26,24,1,0,100,,100,0
+moz,run again every 10 minutes,26,24,1,0,0,,0,0
+moz,run again every hour,26,24,1,0,100,,100,0
+moz,commit only,26,24,1,0,100,,100,0
+moz,watcher,31,21,0,1,,0,0,0
+moz,any write to the table,31,21,0,1,,100,0,100
+moz,write under the condition,31,21,0,1,,0,0,0
+moz,versions of listed rows,31,21,0,1,,0,0,0
+moz,run again every 10 minutes,31,21,0,1,,0,0,0
+moz,run again every hour,31,21,0,1,,0,0,0
+moz,commit only,31,21,0,1,,0,0,0
+moz,watcher,35,55,1,0,0,,0,0
+moz,any write to the table,35,55,1,0,0,,0,0
+moz,write under the condition,35,55,1,0,0,,0,0
+moz,versions of listed rows,35,55,1,0,100,,100,0
+moz,run again every 10 minutes,35,55,1,0,0,,0,0
+moz,run again every hour,35,55,1,0,0,,0,0
+moz,commit only,35,55,1,0,100,,100,0
+moz,watcher,42,17,0,1,,0,0,0
+moz,any write to the table,42,17,0,1,,100,0,100
+moz,write under the condition,42,17,0,1,,100,0,100
+moz,versions of listed rows,42,17,0,1,,0,0,0
+moz,run again every 10 minutes,42,17,0,1,,100,0,100
+moz,run again every hour,42,17,0,1,,100,0,100
+moz,commit only,42,17,0,1,,0,0,0
+moz,watcher,45,62,0,1,,0,0,0
+moz,any write to the table,45,62,0,1,,100,0,100
+moz,write under the condition,45,62,0,1,,0,0,0
+moz,versions of listed rows,45,62,0,1,,0,0,0
+moz,run again every 10 minutes,45,62,0,1,,0,0,0
+moz,run again every hour,45,62,0,1,,0,0,0
+moz,commit only,45,62,0,1,,0,0,0
+moz,watcher,46,46,0,1,,0,0,0
+moz,any write to the table,46,46,0,1,,100,0,100
+moz,write under the condition,46,46,0,1,,0,0,0
+moz,versions of listed rows,46,46,0,1,,0,0,0
+moz,run again every 10 minutes,46,46,0,1,,0,0,0
+moz,run again every hour,46,46,0,1,,0,0,0
+moz,commit only,46,46,0,1,,0,0,0
+moz,watcher,56,24,1,0,0,,0,0
+moz,any write to the table,56,24,1,0,0,,0,0
+moz,write under the condition,56,24,1,0,0,,0,0
+moz,versions of listed rows,56,24,1,0,0,,0,0
+moz,run again every 10 minutes,56,24,1,0,0,,0,0
+moz,run again every hour,56,24,1,0,0,,0,0
+moz,commit only,56,24,1,0,100,,100,0
+moz,watcher,58,38,0,1,,0,0,0
+moz,any write to the table,58,38,0,1,,100,0,100
+moz,write under the condition,58,38,0,1,,0,0,0
+moz,versions of listed rows,58,38,0,1,,0,0,0
+moz,run again every 10 minutes,58,38,0,1,,0,0,0
+moz,run again every hour,58,38,0,1,,0,0,0
+moz,commit only,58,38,0,1,,0,0,0
+moz,watcher,70,22,1,0,0,,0,0
+moz,any write to the table,70,22,1,0,0,,0,0
+moz,write under the condition,70,22,1,0,0,,0,0
+moz,versions of listed rows,70,22,1,0,100,,100,0
+moz,run again every 10 minutes,70,22,1,0,0,,0,0
+moz,run again every hour,70,22,1,0,0,,0,0
+moz,commit only,70,22,1,0,100,,100,0
+moz,watcher,77,9,0,1,,0,0,0
+moz,any write to the table,77,9,0,1,,100,0,100
+moz,write under the condition,77,9,0,1,,0,0,0
+moz,versions of listed rows,77,9,0,1,,0,0,0
+moz,run again every 10 minutes,77,9,0,1,,0,0,0
+moz,run again every hour,77,9,0,1,,0,0,0
+moz,commit only,77,9,0,1,,0,0,0
+moz,watcher,78,42,1,0,0,,0,0
+moz,any write to the table,78,42,1,0,0,,0,0
+moz,write under the condition,78,42,1,0,0,,0,0
+moz,versions of listed rows,78,42,1,0,0,,0,0
+moz,run again every 10 minutes,78,42,1,0,0,,0,0
+moz,run again every hour,78,42,1,0,0,,0,0
+moz,commit only,78,42,1,0,100,,100,0
+moz,watcher,86,39,0,1,,0,0,0
+moz,any write to the table,86,39,0,1,,100,0,100
+moz,write under the condition,86,39,0,1,,0,0,0
+moz,versions of listed rows,86,39,0,1,,0,0,0
+moz,run again every 10 minutes,86,39,0,1,,0,0,0
+moz,run again every hour,86,39,0,1,,0,0,0
+moz,commit only,86,39,0,1,,0,0,0
+moz,watcher,89,26,0,1,,0,0,0
+moz,any write to the table,89,26,0,1,,100,0,100
+moz,write under the condition,89,26,0,1,,0,0,0
+moz,versions of listed rows,89,26,0,1,,0,0,0
+moz,run again every 10 minutes,89,26,0,1,,0,0,0
+moz,run again every hour,89,26,0,1,,0,0,0
+moz,commit only,89,26,0,1,,0,0,0
+moz,watcher,90,14,1,0,0,,0,0
+moz,any write to the table,90,14,1,0,0,,0,0
+moz,write under the condition,90,14,1,0,0,,0,0
+moz,versions of listed rows,90,14,1,0,100,,100,0
+moz,run again every 10 minutes,90,14,1,0,0,,0,0
+moz,run again every hour,90,14,1,0,0,,0,0
+moz,commit only,90,14,1,0,100,,100,0
+moz,watcher,100,27,0,1,,0,0,0
+moz,any write to the table,100,27,0,1,,100,0,100
+moz,write under the condition,100,27,0,1,,0,0,0
+moz,versions of listed rows,100,27,0,1,,0,0,0
+moz,run again every 10 minutes,100,27,0,1,,0,0,0
+moz,run again every hour,100,27,0,1,,0,0,0
+moz,commit only,100,27,0,1,,0,0,0
+moz,watcher,102,35,1,0,0,,0,0
+moz,any write to the table,102,35,1,0,0,,0,0
+moz,write under the condition,102,35,1,0,0,,0,0
+moz,versions of listed rows,102,35,1,0,0,,0,0
+moz,run again every 10 minutes,102,35,1,0,0,,0,0
+moz,run again every hour,102,35,1,0,0,,0,0
+moz,commit only,102,35,1,0,100,,100,0
+moz,watcher,116,14,0,1,,0,0,0
+moz,any write to the table,116,14,0,1,,100,0,100
+moz,write under the condition,116,14,0,1,,0,0,0
+moz,versions of listed rows,116,14,0,1,,0,0,0
+moz,run again every 10 minutes,116,14,0,1,,0,0,0
+moz,run again every hour,116,14,0,1,,0,0,0
+moz,commit only,116,14,0,1,,0,0,0
+moz,watcher,124,26,0,1,,0,0,0
+moz,any write to the table,124,26,0,1,,100,0,100
+moz,write under the condition,124,26,0,1,,0,0,0
+moz,versions of listed rows,124,26,0,1,,100,0,100
+moz,run again every 10 minutes,124,26,0,1,,0,0,0
+moz,run again every hour,124,26,0,1,,0,0,0
+moz,commit only,124,26,0,1,,0,0,0
+moz,watcher,125,44,0,1,,0,0,0
+moz,any write to the table,125,44,0,1,,100,0,100
+moz,write under the condition,125,44,0,1,,0,0,0
+moz,versions of listed rows,125,44,0,1,,0,0,0
+moz,run again every 10 minutes,125,44,0,1,,0,0,0
+moz,run again every hour,125,44,0,1,,0,0,0
+moz,commit only,125,44,0,1,,0,0,0
+moz,watcher,126,11,0,1,,0,0,0
+moz,any write to the table,126,11,0,1,,100,0,100
+moz,write under the condition,126,11,0,1,,0,0,0
+moz,versions of listed rows,126,11,0,1,,0,0,0
+moz,run again every 10 minutes,126,11,0,1,,0,0,0
+moz,run again every hour,126,11,0,1,,0,0,0
+moz,commit only,126,11,0,1,,0,0,0
+moz,watcher,127,50,0,1,,0,0,0
+moz,any write to the table,127,50,0,1,,100,0,100
+moz,write under the condition,127,50,0,1,,0,0,0
+moz,versions of listed rows,127,50,0,1,,0,0,0
+moz,run again every 10 minutes,127,50,0,1,,0,0,0
+moz,run again every hour,127,50,0,1,,0,0,0
+moz,commit only,127,50,0,1,,0,0,0
+moz,watcher,136,30,0,1,,0,0,0
+moz,any write to the table,136,30,0,1,,100,0,100
+moz,write under the condition,136,30,0,1,,0,0,0
+moz,versions of listed rows,136,30,0,1,,0,0,0
+moz,run again every 10 minutes,136,30,0,1,,0,0,0
+moz,run again every hour,136,30,0,1,,0,0,0
+moz,commit only,136,30,0,1,,0,0,0
+moz,watcher,137,56,0,1,,0,0,0
+moz,any write to the table,137,56,0,1,,100,0,100
+moz,write under the condition,137,56,0,1,,0,0,0
+moz,versions of listed rows,137,56,0,1,,0,0,0
+moz,run again every 10 minutes,137,56,0,1,,0,0,0
+moz,run again every hour,137,56,0,1,,0,0,0
+moz,commit only,137,56,0,1,,0,0,0
+moz,watcher,138,56,0,1,,0,0,0
+moz,any write to the table,138,56,0,1,,100,0,100
+moz,write under the condition,138,56,0,1,,0,0,0
+moz,versions of listed rows,138,56,0,1,,0,0,0
+moz,run again every 10 minutes,138,56,0,1,,0,0,0
+moz,run again every hour,138,56,0,1,,0,0,0
+moz,commit only,138,56,0,1,,0,0,0
+moz,watcher,140,43,1,0,0,,0,0
+moz,any write to the table,140,43,1,0,0,,0,0
+moz,write under the condition,140,43,1,0,0,,0,0
+moz,versions of listed rows,140,43,1,0,0,,0,0
+moz,run again every 10 minutes,140,43,1,0,0,,0,0
+moz,run again every hour,140,43,1,0,0,,0,0
+moz,commit only,140,43,1,0,100,,100,0
+moz,watcher,173,69,1,0,0,,0,0
+moz,any write to the table,173,69,1,0,0,,0,0
+moz,write under the condition,173,69,1,0,0,,0,0
+moz,versions of listed rows,173,69,1,0,0,,0,0
+moz,run again every 10 minutes,173,69,1,0,100,,100,0
+moz,run again every hour,173,69,1,0,100,,100,0
+moz,commit only,173,69,1,0,100,,100,0
+moz,watcher,184,115,1,0,0,,0,0
+moz,any write to the table,184,115,1,0,0,,0,0
+moz,write under the condition,184,115,1,0,0,,0,0
+moz,versions of listed rows,184,115,1,0,0,,0,0
+moz,run again every 10 minutes,184,115,1,0,0,,0,0
+moz,run again every hour,184,115,1,0,0,,0,0
+moz,commit only,184,115,1,0,100,,100,0
+moz,watcher,186,22,0,1,,0,0,0
+moz,any write to the table,186,22,0,1,,100,0,100
+moz,write under the condition,186,22,0,1,,0,0,0
+moz,versions of listed rows,186,22,0,1,,0,0,0
+moz,run again every 10 minutes,186,22,0,1,,0,0,0
+moz,run again every hour,186,22,0,1,,0,0,0
+moz,commit only,186,22,0,1,,0,0,0
+moz,watcher,193,22,0,1,,0,0,0
+moz,any write to the table,193,22,0,1,,100,0,100
+moz,write under the condition,193,22,0,1,,0,0,0
+moz,versions of listed rows,193,22,0,1,,0,0,0
+moz,run again every 10 minutes,193,22,0,1,,0,0,0
+moz,run again every hour,193,22,0,1,,0,0,0
+moz,commit only,193,22,0,1,,0,0,0
+moz,watcher,209,14,0,1,,0,0,0
+moz,any write to the table,209,14,0,1,,100,0,100
+moz,write under the condition,209,14,0,1,,0,0,0
+moz,versions of listed rows,209,14,0,1,,0,0,0
+moz,run again every 10 minutes,209,14,0,1,,0,0,0
+moz,run again every hour,209,14,0,1,,0,0,0
+moz,commit only,209,14,0,1,,0,0,0
+moz,watcher,240,56,0,1,,0,0,0
+moz,any write to the table,240,56,0,1,,100,0,100
+moz,write under the condition,240,56,0,1,,0,0,0
+moz,versions of listed rows,240,56,0,1,,0,0,0
+moz,run again every 10 minutes,240,56,0,1,,0,0,0
+moz,run again every hour,240,56,0,1,,0,0,0
+moz,commit only,240,56,0,1,,0,0,0
+moz,watcher,259,27,0,1,,0,0,0
+moz,any write to the table,259,27,0,1,,100,0,100
+moz,write under the condition,259,27,0,1,,0,0,0
+moz,versions of listed rows,259,27,0,1,,0,0,0
+moz,run again every 10 minutes,259,27,0,1,,0,0,0
+moz,run again every hour,259,27,0,1,,0,0,0
+moz,commit only,259,27,0,1,,0,0,0
+moz,watcher,264,77,0,1,,0,0,0
+moz,any write to the table,264,77,0,1,,100,0,100
+moz,write under the condition,264,77,0,1,,0,0,0
+moz,versions of listed rows,264,77,0,1,,0,0,0
+moz,run again every 10 minutes,264,77,0,1,,0,0,0
+moz,run again every hour,264,77,0,1,,0,0,0
+moz,commit only,264,77,0,1,,0,0,0
+moz,watcher,285,41,0,1,,0,0,0
+moz,any write to the table,285,41,0,1,,100,0,100
+moz,write under the condition,285,41,0,1,,0,0,0
+moz,versions of listed rows,285,41,0,1,,0,0,0
+moz,run again every 10 minutes,285,41,0,1,,0,0,0
+moz,run again every hour,285,41,0,1,,0,0,0
+moz,commit only,285,41,0,1,,0,0,0
+moz,watcher,287,74,0,1,,0,0,0
+moz,any write to the table,287,74,0,1,,100,0,100
+moz,write under the condition,287,74,0,1,,0,0,0
+moz,versions of listed rows,287,74,0,1,,0,0,0
+moz,run again every 10 minutes,287,74,0,1,,0,0,0
+moz,run again every hour,287,74,0,1,,0,0,0
+moz,commit only,287,74,0,1,,0,0,0
+moz,watcher,372,88,1,0,0,,0,0
+moz,any write to the table,372,88,1,0,0,,0,0
+moz,write under the condition,372,88,1,0,0,,0,0
+moz,versions of listed rows,372,88,1,0,0,,0,0
+moz,run again every 10 minutes,372,88,1,0,0,,0,0
+moz,run again every hour,372,88,1,0,0,,0,0
+moz,commit only,372,88,1,0,100,,100,0
+moz,watcher,420,103,1,0,0,,0,0
+moz,any write to the table,420,103,1,0,0,,0,0
+moz,write under the condition,420,103,1,0,0,,0,0
+moz,versions of listed rows,420,103,1,0,100,,100,0
+moz,run again every 10 minutes,420,103,1,0,0,,0,0
+moz,run again every hour,420,103,1,0,100,,100,0
+moz,commit only,420,103,1,0,100,,100,0
+moz,watcher,429,101,1,0,0,,0,0
+moz,any write to the table,429,101,1,0,0,,0,0
+moz,write under the condition,429,101,1,0,0,,0,0
+moz,versions of listed rows,429,101,1,0,0,,0,0
+moz,run again every 10 minutes,429,101,1,0,0,,0,0
+moz,run again every hour,429,101,1,0,0,,0,0
+moz,commit only,429,101,1,0,100,,100,0
+moz,watcher,446,90,0,1,,0,0,0
+moz,any write to the table,446,90,0,1,,100,0,100
+moz,write under the condition,446,90,0,1,,0,0,0
+moz,versions of listed rows,446,90,0,1,,0,0,0
+moz,run again every 10 minutes,446,90,0,1,,0,0,0
+moz,run again every hour,446,90,0,1,,0,0,0
+moz,commit only,446,90,0,1,,0,0,0
+moz,watcher,448,56,1,0,0,,0,0
+moz,any write to the table,448,56,1,0,0,,0,0
+moz,write under the condition,448,56,1,0,0,,0,0
+moz,versions of listed rows,448,56,1,0,0,,0,0
+moz,run again every 10 minutes,448,56,1,0,0,,0,0
+moz,run again every hour,448,56,1,0,0,,0,0
+moz,commit only,448,56,1,0,100,,100,0
+moz,watcher,473,102,0,1,,0,0,0
+moz,any write to the table,473,102,0,1,,100,0,100
+moz,write under the condition,473,102,0,1,,0,0,0
+moz,versions of listed rows,473,102,0,1,,0,0,0
+moz,run again every 10 minutes,473,102,0,1,,0,0,0
+moz,run again every hour,473,102,0,1,,0,0,0
+moz,commit only,473,102,0,1,,0,0,0
+moz,watcher,489,93,0,1,,0,0,0
+moz,any write to the table,489,93,0,1,,100,0,100
+moz,write under the condition,489,93,0,1,,0,0,0
+moz,versions of listed rows,489,93,0,1,,0,0,0
+moz,run again every 10 minutes,489,93,0,1,,0,0,0
+moz,run again every hour,489,93,0,1,,0,0,0
+moz,commit only,489,93,0,1,,0,0,0
+moz,watcher,490,96,0,1,,0,0,0
+moz,any write to the table,490,96,0,1,,100,0,100
+moz,write under the condition,490,96,0,1,,0,0,0
+moz,versions of listed rows,490,96,0,1,,0,0,0
+moz,run again every 10 minutes,490,96,0,1,,0,0,0
+moz,run again every hour,490,96,0,1,,0,0,0
+moz,commit only,490,96,0,1,,0,0,0
+moz,watcher,491,96,1,0,0,,0,0
+moz,any write to the table,491,96,1,0,0,,0,0
+moz,write under the condition,491,96,1,0,0,,0,0
+moz,versions of listed rows,491,96,1,0,100,,100,0
+moz,run again every 10 minutes,491,96,1,0,0,,0,0
+moz,run again every hour,491,96,1,0,0,,0,0
+moz,commit only,491,96,1,0,100,,100,0
+moz,watcher,494,85,0,1,,0,0,0
+moz,any write to the table,494,85,0,1,,100,0,100
+moz,write under the condition,494,85,0,1,,0,0,0
+moz,versions of listed rows,494,85,0,1,,0,0,0
+moz,run again every 10 minutes,494,85,0,1,,0,0,0
+moz,run again every hour,494,85,0,1,,0,0,0
+moz,commit only,494,85,0,1,,0,0,0
+moz,watcher,502,63,0,1,,0,0,0
+moz,any write to the table,502,63,0,1,,100,0,100
+moz,write under the condition,502,63,0,1,,0,0,0
+moz,versions of listed rows,502,63,0,1,,0,0,0
+moz,run again every 10 minutes,502,63,0,1,,0,0,0
+moz,run again every hour,502,63,0,1,,0,0,0
+moz,commit only,502,63,0,1,,0,0,0
+moz,watcher,503,63,0,1,,0,0,0
+moz,any write to the table,503,63,0,1,,100,0,100
+moz,write under the condition,503,63,0,1,,100,0,100
+moz,versions of listed rows,503,63,0,1,,100,0,100
+moz,run again every 10 minutes,503,63,0,1,,0,0,0
+moz,run again every hour,503,63,0,1,,0,0,0
+moz,commit only,503,63,0,1,,0,0,0
+moz,watcher,505,63,0,1,,0,0,0
+moz,any write to the table,505,63,0,1,,100,0,100
+moz,write under the condition,505,63,0,1,,0,0,0
+moz,versions of listed rows,505,63,0,1,,0,0,0
+moz,run again every 10 minutes,505,63,0,1,,0,0,0
+moz,run again every hour,505,63,0,1,,0,0,0
+moz,commit only,505,63,0,1,,0,0,0
+moz,watcher,510,63,0,1,,0,0,0
+moz,any write to the table,510,63,0,1,,100,0,100
+moz,write under the condition,510,63,0,1,,0,0,0
+moz,versions of listed rows,510,63,0,1,,0,0,0
+moz,run again every 10 minutes,510,63,0,1,,0,0,0
+moz,run again every hour,510,63,0,1,,0,0,0
+moz,commit only,510,63,0,1,,0,0,0
+moz,watcher,512,63,1,0,0,,0,0
+moz,any write to the table,512,63,1,0,0,,0,0
+moz,write under the condition,512,63,1,0,0,,0,0
+moz,versions of listed rows,512,63,1,0,100,,100,0
+moz,run again every 10 minutes,512,63,1,0,0,,0,0
+moz,run again every hour,512,63,1,0,0,,0,0
+moz,commit only,512,63,1,0,100,,100,0
+moz,watcher,513,63,0,1,,0,0,0
+moz,any write to the table,513,63,0,1,,100,0,100
+moz,write under the condition,513,63,0,1,,0,0,0
+moz,versions of listed rows,513,63,0,1,,0,0,0
+moz,run again every 10 minutes,513,63,0,1,,0,0,0
+moz,run again every hour,513,63,0,1,,0,0,0
+moz,commit only,513,63,0,1,,0,0,0
+moz,watcher,514,63,1,0,0,,0,0
+moz,any write to the table,514,63,1,0,0,,0,0
+moz,write under the condition,514,63,1,0,0,,0,0
+moz,versions of listed rows,514,63,1,0,100,,100,0
+moz,run again every 10 minutes,514,63,1,0,0,,0,0
+moz,run again every hour,514,63,1,0,0,,0,0
+moz,commit only,514,63,1,0,100,,100,0
+moz,watcher,527,7,1,0,0,,0,0
+moz,any write to the table,527,7,1,0,0,,0,0
+moz,write under the condition,527,7,1,0,0,,0,0
+moz,versions of listed rows,527,7,1,0,0,,0,0
+moz,run again every 10 minutes,527,7,1,0,0,,0,0
+moz,run again every hour,527,7,1,0,0,,0,0
+moz,commit only,527,7,1,0,100,,100,0
+moz,watcher,546,0,1,0,0,,0,0
+moz,any write to the table,546,0,1,0,0,,0,0
+moz,write under the condition,546,0,1,0,0,,0,0
+moz,versions of listed rows,546,0,1,0,100,,100,0
+moz,run again every 10 minutes,546,0,1,0,0,,0,0
+moz,run again every hour,546,0,1,0,0,,0,0
+moz,commit only,546,0,1,0,100,,100,0
+moz,watcher,549,109,0,1,,0,0,0
+moz,any write to the table,549,109,0,1,,100,0,100
+moz,write under the condition,549,109,0,1,,0,0,0
+moz,versions of listed rows,549,109,0,1,,0,0,0
+moz,run again every 10 minutes,549,109,0,1,,0,0,0
+moz,run again every hour,549,109,0,1,,0,0,0
+moz,commit only,549,109,0,1,,0,0,0
+moz,watcher,551,63,0,1,,0,0,0
+moz,any write to the table,551,63,0,1,,100,0,100
+moz,write under the condition,551,63,0,1,,0,0,0
+moz,versions of listed rows,551,63,0,1,,0,0,0
+moz,run again every 10 minutes,551,63,0,1,,0,0,0
+moz,run again every hour,551,63,0,1,,0,0,0
+moz,commit only,551,63,0,1,,0,0,0
+moz,watcher,559,99,0,1,,0,0,0
+moz,any write to the table,559,99,0,1,,100,0,100
+moz,write under the condition,559,99,0,1,,0,0,0
+moz,versions of listed rows,559,99,0,1,,0,0,0
+moz,run again every 10 minutes,559,99,0,1,,0,0,0
+moz,run again every hour,559,99,0,1,,0,0,0
+moz,commit only,559,99,0,1,,0,0,0
+moz,watcher,570,99,1,0,0,,0,0
+moz,any write to the table,570,99,1,0,0,,0,0
+moz,write under the condition,570,99,1,0,0,,0,0
+moz,versions of listed rows,570,99,1,0,0,,0,0
+moz,run again every 10 minutes,570,99,1,0,0,,0,0
+moz,run again every hour,570,99,1,0,0,,0,0
+moz,commit only,570,99,1,0,100,,100,0
+moz,watcher,587,99,0,1,,0,0,0
+moz,any write to the table,587,99,0,1,,100,0,100
+moz,write under the condition,587,99,0,1,,0,0,0
+moz,versions of listed rows,587,99,0,1,,0,0,0
+moz,run again every 10 minutes,587,99,0,1,,0,0,0
+moz,run again every hour,587,99,0,1,,0,0,0
+moz,commit only,587,99,0,1,,0,0,0
+moz,watcher,588,99,0,1,,0,0,0
+moz,any write to the table,588,99,0,1,,100,0,100
+moz,write under the condition,588,99,0,1,,0,0,0
+moz,versions of listed rows,588,99,0,1,,0,0,0
+moz,run again every 10 minutes,588,99,0,1,,0,0,0
+moz,run again every hour,588,99,0,1,,0,0,0
+moz,commit only,588,99,0,1,,0,0,0
+moz,watcher,599,99,0,1,,0,0,0
+moz,any write to the table,599,99,0,1,,100,0,100
+moz,write under the condition,599,99,0,1,,0,0,0
+moz,versions of listed rows,599,99,0,1,,0,0,0
+moz,run again every 10 minutes,599,99,0,1,,0,0,0
+moz,run again every hour,599,99,0,1,,0,0,0
+moz,commit only,599,99,0,1,,0,0,0
+moz,watcher,600,99,0,1,,0,0,0
+moz,any write to the table,600,99,0,1,,100,0,100
+moz,write under the condition,600,99,0,1,,0,0,0
+moz,versions of listed rows,600,99,0,1,,0,0,0
+moz,run again every 10 minutes,600,99,0,1,,0,0,0
+moz,run again every hour,600,99,0,1,,0,0,0
+moz,commit only,600,99,0,1,,0,0,0
+moz,watcher,601,99,0,1,,0,0,0
+moz,any write to the table,601,99,0,1,,100,0,100
+moz,write under the condition,601,99,0,1,,0,0,0
+moz,versions of listed rows,601,99,0,1,,0,0,0
+moz,run again every 10 minutes,601,99,0,1,,0,0,0
+moz,run again every hour,601,99,0,1,,0,0,0
+moz,commit only,601,99,0,1,,0,0,0
+moz,watcher,602,99,0,1,,0,0,0
+moz,any write to the table,602,99,0,1,,100,0,100
+moz,write under the condition,602,99,0,1,,0,0,0
+moz,versions of listed rows,602,99,0,1,,0,0,0
+moz,run again every 10 minutes,602,99,0,1,,0,0,0
+moz,run again every hour,602,99,0,1,,0,0,0
+moz,commit only,602,99,0,1,,0,0,0
+moz,watcher,604,99,0,1,,0,0,0
+moz,any write to the table,604,99,0,1,,100,0,100
+moz,write under the condition,604,99,0,1,,0,0,0
+moz,versions of listed rows,604,99,0,1,,0,0,0
+moz,run again every 10 minutes,604,99,0,1,,0,0,0
+moz,run again every hour,604,99,0,1,,0,0,0
+moz,commit only,604,99,0,1,,0,0,0
+moz,watcher,606,99,0,1,,0,0,0
+moz,any write to the table,606,99,0,1,,100,0,100
+moz,write under the condition,606,99,0,1,,0,0,0
+moz,versions of listed rows,606,99,0,1,,0,0,0
+moz,run again every 10 minutes,606,99,0,1,,0,0,0
+moz,run again every hour,606,99,0,1,,0,0,0
+moz,commit only,606,99,0,1,,0,0,0
+moz,watcher,607,99,0,1,,0,0,0
+moz,any write to the table,607,99,0,1,,100,0,100
+moz,write under the condition,607,99,0,1,,0,0,0
+moz,versions of listed rows,607,99,0,1,,0,0,0
+moz,run again every 10 minutes,607,99,0,1,,0,0,0
+moz,run again every hour,607,99,0,1,,0,0,0
+moz,commit only,607,99,0,1,,0,0,0
+moz,watcher,612,99,0,1,,0,0,0
+moz,any write to the table,612,99,0,1,,100,0,100
+moz,write under the condition,612,99,0,1,,0,0,0
+moz,versions of listed rows,612,99,0,1,,0,0,0
+moz,run again every 10 minutes,612,99,0,1,,0,0,0
+moz,run again every hour,612,99,0,1,,0,0,0
+moz,commit only,612,99,0,1,,0,0,0
+moz,watcher,613,99,0,1,,0,0,0
+moz,any write to the table,613,99,0,1,,100,0,100
+moz,write under the condition,613,99,0,1,,0,0,0
+moz,versions of listed rows,613,99,0,1,,0,0,0
+moz,run again every 10 minutes,613,99,0,1,,0,0,0
+moz,run again every hour,613,99,0,1,,0,0,0
+moz,commit only,613,99,0,1,,0,0,0
+moz,watcher,615,99,0,1,,0,0,0
+moz,any write to the table,615,99,0,1,,100,0,100
+moz,write under the condition,615,99,0,1,,0,0,0
+moz,versions of listed rows,615,99,0,1,,0,0,0
+moz,run again every 10 minutes,615,99,0,1,,0,0,0
+moz,run again every hour,615,99,0,1,,0,0,0
+moz,commit only,615,99,0,1,,0,0,0
+moz,watcher,616,99,0,1,,0,0,0
+moz,any write to the table,616,99,0,1,,100,0,100
+moz,write under the condition,616,99,0,1,,0,0,0
+moz,versions of listed rows,616,99,0,1,,0,0,0
+moz,run again every 10 minutes,616,99,0,1,,0,0,0
+moz,run again every hour,616,99,0,1,,0,0,0
+moz,commit only,616,99,0,1,,0,0,0
+moz,watcher,617,99,0,1,,0,0,0
+moz,any write to the table,617,99,0,1,,100,0,100
+moz,write under the condition,617,99,0,1,,0,0,0
+moz,versions of listed rows,617,99,0,1,,0,0,0
+moz,run again every 10 minutes,617,99,0,1,,0,0,0
+moz,run again every hour,617,99,0,1,,0,0,0
+moz,commit only,617,99,0,1,,0,0,0
+moz,watcher,618,99,0,1,,0,0,0
+moz,any write to the table,618,99,0,1,,100,0,100
+moz,write under the condition,618,99,0,1,,0,0,0
+moz,versions of listed rows,618,99,0,1,,0,0,0
+moz,run again every 10 minutes,618,99,0,1,,0,0,0
+moz,run again every hour,618,99,0,1,,0,0,0
+moz,commit only,618,99,0,1,,0,0,0
+moz,watcher,619,99,0,1,,0,0,0
+moz,any write to the table,619,99,0,1,,100,0,100
+moz,write under the condition,619,99,0,1,,0,0,0
+moz,versions of listed rows,619,99,0,1,,0,0,0
+moz,run again every 10 minutes,619,99,0,1,,0,0,0
+moz,run again every hour,619,99,0,1,,0,0,0
+moz,commit only,619,99,0,1,,0,0,0
+moz,watcher,623,99,0,1,,0,0,0
+moz,any write to the table,623,99,0,1,,100,0,100
+moz,write under the condition,623,99,0,1,,0,0,0
+moz,versions of listed rows,623,99,0,1,,0,0,0
+moz,run again every 10 minutes,623,99,0,1,,0,0,0
+moz,run again every hour,623,99,0,1,,0,0,0
+moz,commit only,623,99,0,1,,0,0,0
+moz,watcher,624,99,0,1,,0,0,0
+moz,any write to the table,624,99,0,1,,100,0,100
+moz,write under the condition,624,99,0,1,,0,0,0
+moz,versions of listed rows,624,99,0,1,,0,0,0
+moz,run again every 10 minutes,624,99,0,1,,0,0,0
+moz,run again every hour,624,99,0,1,,0,0,0
+moz,commit only,624,99,0,1,,0,0,0
+moz,watcher,625,99,0,1,,0,0,0
+moz,any write to the table,625,99,0,1,,100,0,100
+moz,write under the condition,625,99,0,1,,0,0,0
+moz,versions of listed rows,625,99,0,1,,0,0,0
+moz,run again every 10 minutes,625,99,0,1,,0,0,0
+moz,run again every hour,625,99,0,1,,0,0,0
+moz,commit only,625,99,0,1,,0,0,0
+moz,watcher,627,99,0,1,,0,0,0
+moz,any write to the table,627,99,0,1,,100,0,100
+moz,write under the condition,627,99,0,1,,0,0,0
+moz,versions of listed rows,627,99,0,1,,0,0,0
+moz,run again every 10 minutes,627,99,0,1,,0,0,0
+moz,run again every hour,627,99,0,1,,0,0,0
+moz,commit only,627,99,0,1,,0,0,0
+moz,watcher,637,51,0,1,,0,0,0
+moz,any write to the table,637,51,0,1,,100,0,100
+moz,write under the condition,637,51,0,1,,0,0,0
+moz,versions of listed rows,637,51,0,1,,0,0,0
+moz,run again every 10 minutes,637,51,0,1,,0,0,0
+moz,run again every hour,637,51,0,1,,0,0,0
+moz,commit only,637,51,0,1,,0,0,0
+moz,watcher,690,54,0,1,,0,0,0
+moz,any write to the table,690,54,0,1,,100,0,100
+moz,write under the condition,690,54,0,1,,100,0,100
+moz,versions of listed rows,690,54,0,1,,0,0,0
+moz,run again every 10 minutes,690,54,0,1,,100,0,100
+moz,run again every hour,690,54,0,1,,100,0,100
+moz,commit only,690,54,0,1,,0,0,0
+moz,watcher,692,58,0,1,,0,0,0
+moz,any write to the table,692,58,0,1,,100,0,100
+moz,write under the condition,692,58,0,1,,0,0,0
+moz,versions of listed rows,692,58,0,1,,0,0,0
+moz,run again every 10 minutes,692,58,0,1,,0,0,0
+moz,run again every hour,692,58,0,1,,0,0,0
+moz,commit only,692,58,0,1,,0,0,0
+moz,watcher,694,120,1,0,0,,0,0
+moz,any write to the table,694,120,1,0,0,,0,0
+moz,write under the condition,694,120,1,0,0,,0,0
+moz,versions of listed rows,694,120,1,0,100,,100,0
+moz,run again every 10 minutes,694,120,1,0,0,,0,0
+moz,run again every hour,694,120,1,0,0,,0,0
+moz,commit only,694,120,1,0,100,,100,0
+moz,watcher,698,96,0,1,,0,0,0
+moz,any write to the table,698,96,0,1,,100,0,100
+moz,write under the condition,698,96,0,1,,0,0,0
+moz,versions of listed rows,698,96,0,1,,0,0,0
+moz,run again every 10 minutes,698,96,0,1,,0,0,0
+moz,run again every hour,698,96,0,1,,0,0,0
+moz,commit only,698,96,0,1,,0,0,0
+moz,watcher,702,79,0,1,,0,0,0
+moz,any write to the table,702,79,0,1,,100,0,100
+moz,write under the condition,702,79,0,1,,0,0,0
+moz,versions of listed rows,702,79,0,1,,0,0,0
+moz,run again every 10 minutes,702,79,0,1,,0,0,0
+moz,run again every hour,702,79,0,1,,0,0,0
+moz,commit only,702,79,0,1,,0,0,0
+moz,watcher,715,118,0,1,,0,0,0
+moz,any write to the table,715,118,0,1,,100,0,100
+moz,write under the condition,715,118,0,1,,0,0,0
+moz,versions of listed rows,715,118,0,1,,0,0,0
+moz,run again every 10 minutes,715,118,0,1,,0,0,0
+moz,run again every hour,715,118,0,1,,0,0,0
+moz,commit only,715,118,0,1,,0,0,0
+moz,watcher,742,83,0,1,,0,0,0
+moz,any write to the table,742,83,0,1,,100,0,100
+moz,write under the condition,742,83,0,1,,0,0,0
+moz,versions of listed rows,742,83,0,1,,0,0,0
+moz,run again every 10 minutes,742,83,0,1,,0,0,0
+moz,run again every hour,742,83,0,1,,0,0,0
+moz,commit only,742,83,0,1,,0,0,0
+moz,watcher,747,108,1,0,0,,0,0
+moz,any write to the table,747,108,1,0,0,,0,0
+moz,write under the condition,747,108,1,0,0,,0,0
+moz,versions of listed rows,747,108,1,0,0,,0,0
+moz,run again every 10 minutes,747,108,1,0,0,,0,0
+moz,run again every hour,747,108,1,0,0,,0,0
+moz,commit only,747,108,1,0,100,,100,0
+moz,watcher,755,122,1,0,0,,0,0
+moz,any write to the table,755,122,1,0,0,,0,0
+moz,write under the condition,755,122,1,0,0,,0,0
+moz,versions of listed rows,755,122,1,0,0,,0,0
+moz,run again every 10 minutes,755,122,1,0,0,,0,0
+moz,run again every hour,755,122,1,0,0,,0,0
+moz,commit only,755,122,1,0,100,,100,0
+moz,watcher,789,91,0,1,,0,0,0
+moz,any write to the table,789,91,0,1,,100,0,100
+moz,write under the condition,789,91,0,1,,0,0,0
+moz,versions of listed rows,789,91,0,1,,0,0,0
+moz,run again every 10 minutes,789,91,0,1,,0,0,0
+moz,run again every hour,789,91,0,1,,0,0,0
+moz,commit only,789,91,0,1,,0,0,0
+moz,watcher,794,127,0,1,,0,0,0
+moz,any write to the table,794,127,0,1,,100,0,100
+moz,write under the condition,794,127,0,1,,0,0,0
+moz,versions of listed rows,794,127,0,1,,0,0,0
+moz,run again every 10 minutes,794,127,0,1,,0,0,0
+moz,run again every hour,794,127,0,1,,0,0,0
+moz,commit only,794,127,0,1,,0,0,0
+moz,watcher,803,114,0,1,,0,0,0
+moz,any write to the table,803,114,0,1,,100,0,100
+moz,write under the condition,803,114,0,1,,0,0,0
+moz,versions of listed rows,803,114,0,1,,0,0,0
+moz,run again every 10 minutes,803,114,0,1,,0,0,0
+moz,run again every hour,803,114,0,1,,0,0,0
+moz,commit only,803,114,0,1,,0,0,0
+moz,watcher,807,106,0,1,,0,0,0
+moz,any write to the table,807,106,0,1,,100,0,100
+moz,write under the condition,807,106,0,1,,0,0,0
+moz,versions of listed rows,807,106,0,1,,0,0,0
+moz,run again every 10 minutes,807,106,0,1,,0,0,0
+moz,run again every hour,807,106,0,1,,0,0,0
+moz,commit only,807,106,0,1,,0,0,0
+moz,watcher,827,0,0,1,,0,0,0
+moz,any write to the table,827,0,0,1,,100,0,100
+moz,write under the condition,827,0,0,1,,0,0,0
+moz,versions of listed rows,827,0,0,1,,0,0,0
+moz,run again every 10 minutes,827,0,0,1,,0,0,0
+moz,run again every hour,827,0,0,1,,0,0,0
+moz,commit only,827,0,0,1,,0,0,0
+moz,watcher,840,121,0,1,,0,0,0
+moz,any write to the table,840,121,0,1,,100,0,100
+moz,write under the condition,840,121,0,1,,0,0,0
+moz,versions of listed rows,840,121,0,1,,0,0,0
+moz,run again every 10 minutes,840,121,0,1,,0,0,0
+moz,run again every hour,840,121,0,1,,0,0,0
+moz,commit only,840,121,0,1,,0,0,0
+moz,watcher,850,0,1,0,0,,0,0
+moz,any write to the table,850,0,1,0,0,,0,0
+moz,write under the condition,850,0,1,0,0,,0,0
+moz,versions of listed rows,850,0,1,0,0,,0,0
+moz,run again every 10 minutes,850,0,1,0,0,,0,0
+moz,run again every hour,850,0,1,0,0,,0,0
+moz,commit only,850,0,1,0,100,,100,0
+moz,watcher,855,65,0,1,,0,0,0
+moz,any write to the table,855,65,0,1,,100,0,100
+moz,write under the condition,855,65,0,1,,0,0,0
+moz,versions of listed rows,855,65,0,1,,0,0,0
+moz,run again every 10 minutes,855,65,0,1,,0,0,0
+moz,run again every hour,855,65,0,1,,0,0,0
+moz,commit only,855,65,0,1,,0,0,0
+moz,watcher,864,113,0,1,,0,0,0
+moz,any write to the table,864,113,0,1,,100,0,100
+moz,write under the condition,864,113,0,1,,0,0,0
+moz,versions of listed rows,864,113,0,1,,0,0,0
+moz,run again every 10 minutes,864,113,0,1,,0,0,0
+moz,run again every hour,864,113,0,1,,0,0,0
+moz,commit only,864,113,0,1,,0,0,0

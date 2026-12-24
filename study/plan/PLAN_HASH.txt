@@ -25,3 +25,66 @@ cba700a72024b16391c1d24cc2ba136029034f7e05bf8fef8949ed56f5fd5bdf  PLAN_ADDENDUM_
 da088a1f382ea726a5f88d052f9952260cbf986d19925be8d72414ce3cf78551  jobs/CODE_HASH_CP5-S3.txt
 bae8e462abae8770791005fe03fe1058e002e4a8b0e883e0a3309774bc283708  jobs/CODE_HASH_CP5-S4.txt
 addendum S (short set) and its four jobs hashed 2026-12-24T08:44:38Z, before CP5-S1 to CP5-S4 were placed (PLAN.md and the amendments unchanged)
+
+CP5-S4b, fixed at 2026-12-24T13:39:50Z: CP5-S4 ended after 45 s in its own tests (tests/test_watch.py), before any statement of the corpus was read. Cause: the image of Colab holds sqlglot 25.20.2, which cannot read DELETE ... ORDER BY ... LIMIT, and the job installed the pinned version only if none was there. Changed: job.sh installs sqlglot 30.41.0 and duckdb 2.0.1 into its own folder. Programs, numbers and seeds unchanged.
+391864009f2d5aa96bd38a128a3568331026dcad14104696580c341dfb74ad13  jobs/CP5-S4b/job.sh
+88e1a9235b4ce085c3efe1c42acbbebbc679d4f85177450b214a1b6f26058ada  jobs/CP5-S4b/exp/join504.py
+aa192e83f95756f996c6ba6b4aef30232b2e47197917095db209ecc9289691a7  jobs/CP5-S4b/exp/reach.py
+ce54c5ef63a925827faf36eee7703c56686c15d9f6ac8e6b2d189cdb4d2dc9e7  jobs/CP5-S4b/exp/run_exact.py
+0bb1c9e061f0976c0d447fe9687c3dddeadd476f2ed1d88583cc61e683539f1e  jobs/CP5-S4b/watch/__init__.py
+8b1a6976b4f8094059fbb7df3ebf7f1d2f902eb10cc8ad2cca70d689dc1e42f8  jobs/CP5-S4b/watch/hosts.py
+939a9c95d21e5c14c70f4897a60872b988a4aab492d09ca5c5752a3a11073c74  jobs/CP5-S4b/watch/plan.py
+86b0fd2026d9405e5b1a0fd70895f147ee3e7b45593e07417e89521f8578608c  jobs/CP5-S4b/watch/service.py
+29758b17cde95625be13268170d48e5e688ce33d0300fb5ae9ce34a4e9c5d78d  jobs/CP5-S4b/watch/watcher.py
+d360bfd4e150e03735b766be69ee8358759a07f4d1034420b5e27253a8f0acb0  jobs/CP5-S4b/theory/check_criteria.py
+8cd79e747d1978f5b49647b3300f7337bf4e38b978a897f08ba2bdd640964f40  jobs/CP5-S4b/theory/check_sql_previews.py
+4232c7e13f05c8e81b921f9b35075df09b6d528fbcdc8ce899495fb9c576e63f  jobs/CP5-S4b/tests/sample_rows.json
+7e933ba212f40e44346689c0a219a2b3c3260e6f3d2b8e1388827f5a65b078ec  jobs/CP5-S4b/tests/test_watch.py
+
+Cost experiment, two measurements, 2026-12-24T14:38:01Z: CP5-S3_cost ran with sqlglot 25.20.2, which the image of the machine held (the job installed the pinned version only if none was there); its times do not contain the parser. Whoever starts the run repeated the same job with the version of the plan, sqlglot 30.41.0, as CP5-S3r_cost, on the same machine, alone (13:39Z and 14:22Z to 14:36Z). We decided at 13:40Z, before the second one had run, that the manuscript prints the second one (a note of ours). Its times are 3 to 23 percent longer; the order of all results and both limits of when watching pays are the same (3,515 and 3,564 changes per second in SQLite, 1.35 and 1.33 in DuckDB). Both results are kept: results/CP5-S3 (the second) and results/old_CP5-S3_parser_25.20.2.
+Correction (2026-12-24T14:38:23Z): its times are up to 23 percent longer (the smallest difference is below one percent, for the delay of the notice).
+
+2026-12-24T14:59:33Z, after the runs: code/exp/bugs.py, line 44, looks for "data/v02/" instead of "/data/v02/" in the names of the archive (the audit tool takes the leading stroke for a path of one machine). The same files are unpacked; the readers' notebook repeats the whole Eclipse analysis with this line and compares every number. code/recompute.py (second program) also gives the cells of Tables III and V.
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  code/exp/bugs.py
+35bc979dfc0a80e183c8992eff1fcc706b42db366980775e947fb594eb2ab539  code/recompute.py
+
+Addendum R (after the blind review), fixed at 2026-12-24T15:23:10Z, before the job CP5-R was started; what was known stands in it.
+6a90dbcc356cea3469cd3b3af656d60b066eaaf9a281439fb58481598ea1dd9e  PLAN_ADDENDUM_R.md
+74b0451c5ffaa3e851aac23e846ffaed142885ab762bc980fb5f1a7e40a22e9d  jobs/CP5-R/job.sh
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  jobs/CP5-R/exp/bugs.py
+d69326fe169876bf41c295d61db184e14d6f1c40c8545d44fe3e2109cd3501fe  jobs/CP5-R/exp/reach.py
+0818375dfff9ebd01c483d41e87903cecb348def688274b391a9696106ad11a8  jobs/CP5-R/exp/run_cost.py
+b0ee8587d0fcdedc9669bff95a44963b322195bf31bafe019974949fd8ed4c21  jobs/CP5-R/exp/run_exact.py
+2e84f746323ce269e72322ecf623e024b8b90679917ba6b16c8228b04ead6aa7  jobs/CP5-R/exp/run_rival.py
+4628e7258c797f6b41a69c596acb478f4cb37db298b19acceb2e48aaa7074120  jobs/CP5-R/exp/toy.py
+0bb1c9e061f0976c0d447fe9687c3dddeadd476f2ed1d88583cc61e683539f1e  jobs/CP5-R/watch/__init__.py
+8b1a6976b4f8094059fbb7df3ebf7f1d2f902eb10cc8ad2cca70d689dc1e42f8  jobs/CP5-R/watch/hosts.py
+96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079  jobs/CP5-R/watch/plan.py
+d21e89b0c2aab586a3e5ad7a9ae38c2c857aaab653ce8a538ec85940ce0a364f  jobs/CP5-R/watch/service.py
+29758b17cde95625be13268170d48e5e688ce33d0300fb5ae9ce34a4e9c5d78d  jobs/CP5-R/watch/watcher.py
+ffc39bf4870a5e92725b14e3397ac6c23298821628bcedd3d7c8288092c13ac5  jobs/CP5-R/tests/test_property.py
+194ab78abe092ac7f824798c3023f03c23dfd1b6bc137edca64c520bc2947e97  jobs/CP5-R/tests/test_watch.py
+d360bfd4e150e03735b766be69ee8358759a07f4d1034420b5e27253a8f0acb0  jobs/CP5-R/theory/check_criteria.py
+7efc71274607dae34f939dce396a95991892ebf0816388ba2912d8375070f374  jobs/CP5-R/theory/check_sql_previews.py
+
+## 2026-12-24T15:36:58Z  the design step: addendum R3 (recovered conditions at random moments), before the job was started
+9161f70f114421fdc3becf8ddd1c1d7c37c639e2989fa737eba24b3fd6c281db  PLAN_ADDENDUM_R3.md
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  jobs/CP5-R3/exp/bugs.py
+b166fe01ed75eed47d7572084921f92f53ad2c0a44b606556e249ad4d3334d35  jobs/CP5-R3/exp/run_bugs.py
+798478225854da6991f2b99521bf0fd5ce1a8c80ada92c2b3fba0d90700082af  jobs/CP5-R3/exp/run_moments.py
+4628e7258c797f6b41a69c596acb478f4cb37db298b19acceb2e48aaa7074120  jobs/CP5-R3/exp/toy.py
+e3a7104f4b0d1a0b49346f9276a987c27dc722aaee100c709f8e647fc3544cd7  jobs/CP5-R3/job.sh
+11d45601f35082e401f89681df79124cc8e586ae8cbeb93ba49e446b6452420c  jobs/CP5-R3/tests/test_bugs.py
+e460e39735f8209c50dcbf13342d32dc2aae3be661c43f949d4801210a2ee4f0  jobs/CP5-R3/tests/test_moments.py
+05efe9052ea81121745777644faf3de5a1f2471b353bee8f22724dcbf6b4c94b  jobs/CP5-R3/windows.json
+
+## 2026-12-24T15:38:11Z  the design step: CP5-R1 is back (return code 0, 497.7 s, machine D alone, AMD EPYC 7B12), read off by PLAN_ADDENDUM_R.md
+Settings in which the two ways gave different notices: 0. Wrong answers of the watchers in 380,592 comparisons: 0. All three repetitions complete.
+R1, mean time per change, watcher against rival (without indexes, faster than with): SQLite 1 / 10 / 100 / 1,000 previews 25 / 34 / 105 / 826 against 26 / 91 / 599 / 8,980 microseconds; DuckDB 3.0 / 5.4 / 29.6 / 292.7 against 3.0 / 5.4 / 29.8 / 289.7 milliseconds.
+Outcome at 100 previews: factor 5.7 in SQLite, 1.0 in DuckDB. The table of the plan has no line for this pair (more than 3 in one engine, below 1.25 in the other). Taken as its third line, the more careful of the neighbors: the factors stand in the section on cost with "the same time in DuckDB"; abstract and introduction claim no speed against this rival.
+R4: 266 of the 448 statements of the last class have the form (e), 182 stay; share for which the new rows suffice 92.7 percent, with the inner rows recorded 97.0 percent. Mixing test: 0 counterexamples in 941 statements of the exact classes (239 of them of form (e)), 74 in 167 of the last class.
+The watcher itself took 29.6 milliseconds per change with 100 previews in DuckDB here and 40.6 (median) in CP5-S3r; the supplement prints both.
+
+## 2026-12-24T15:41:03Z  the design step: CP5-R3 is back (return code 0, 69.7 s), read off by PLAN_ADDENDUM_R3.md
+Controls: 120 looks compared with the rebuilt table, 0 wrong. No condition without a time in which it selects ten bugs.
+First reading, wait of one day, changes by others: Eclipse 20.9 percent [15.7, 26.5], Mozilla 18.6 [14.1, 25.2]. Main count: 18.9 [9.7, 29.3] and 24.8 [15.7, 37.1]. Both shares lie inside the intervals of the main count: first line of the table, the sentence in Section VII gets the two shares.

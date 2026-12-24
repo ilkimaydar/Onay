@@ -54,8 +54,15 @@ def test_looked_up_value():
     db.execute("UPDATE person SET name = 'cy' WHERE id = 7"); assert w.step() == {1: False}
 
 
+def test_rows_found_by_inner_selections():
+    db, h = fresh(); w, rows = open_(db, h, "DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE gone = 1)"); assert rows == [] and w.open[1][0].cls == "chain" and w.open[1][0].exact
+    db.execute("UPDATE bug SET n = 5 WHERE id = 1"); assert w.step() == {}                                     # a column that the statement does not read
+    db.execute("UPDATE person SET gone = 1 WHERE id = 7"); assert w.step() == {1: False}; assert {k for _, k in w.open[1][2].diff} == {7}      # the recorded list has changed; the notice names the person
+    db.execute("UPDATE person SET gone = 0 WHERE id = 7"); assert w.step() == {1: True}
+
+
 def test_reads_never_miss():
-    db, h = fresh(); w, rows = open_(db, h, "DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE gone = 1)"); assert rows == [] and not w.open[1][0].exact
+    db, h = fresh(); w, rows = open_(db, h, "DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE gone = 1 GROUP BY name)"); assert rows == [] and not w.open[1][0].exact
     db.execute("UPDATE bug SET n = 5 WHERE id = 1"); assert w.step() == {}                                     # a column that the statement does not read
     db.execute("UPDATE person SET gone = 1 WHERE id = 7"); assert w.step() == {1: False}
 
@@ -67,7 +74,10 @@ def test_refused(sql, why):
 
 @pytest.mark.parametrize("sql,cls", [("DELETE FROM bug WHERE prio = (SELECT MAX(prio) FROM bug WHERE owner = 'ann') AND owner = 'ann'", "extreme"), ("DELETE FROM bug WHERE prio = (SELECT MAX(prio) FROM bug WHERE owner = 'ann')", "reads"),
                                      ("DELETE FROM bug WHERE prio = (SELECT MAX(prio) FROM bug) AND owner = 'ann'", "reads"), ("DELETE FROM bug WHERE prio > (SELECT MAX(prio) FROM bug)", "reads"), ("DELETE FROM bug LIMIT 2", "first"),
-                                     ("UPDATE bug SET n = (SELECT COUNT(*) FROM person)", "reads"), ("DELETE FROM bug WHERE owner = (SELECT name FROM person WHERE id = 7)", "lookup"), ("DELETE FROM bug WHERE owner = (SELECT name FROM person WHERE gone = 0)", "reads")])
+                                     ("UPDATE bug SET n = (SELECT COUNT(*) FROM person)", "reads"), ("DELETE FROM bug WHERE owner = (SELECT name FROM person WHERE id = 7)", "lookup"), ("DELETE FROM bug WHERE owner = (SELECT name FROM person WHERE gone = 0)", "chain"),
+                                     ("DELETE FROM bug WHERE NOT EXISTS (SELECT 1 FROM person p WHERE p.name = bug.owner AND p.gone = 0)", "chain"), ("DELETE FROM bug WHERE id IN (SELECT b.id FROM bug b JOIN person p ON p.name = b.owner WHERE p.gone = 1)", "chain"),
+                                     ("DELETE FROM bug WHERE EXISTS (SELECT 1 FROM person p WHERE p.name = bug.owner AND p.id > bug.n)", "reads"), ("DELETE FROM bug WHERE id IN (SELECT b.id FROM bug b LEFT JOIN person p ON p.name = b.owner)", "reads"),
+                                     ("DELETE FROM bug WHERE owner IN (SELECT name FROM person GROUP BY name)", "reads"), ("DELETE FROM bug WHERE n IN (SELECT COUNT(*) FROM person)", "reads"), ("DELETE FROM bug WHERE owner IN (SELECT name FROM person ORDER BY id LIMIT 1)", "reads")])
 def test_classes(sql, cls): assert Plan(sql, S).cls == cls
 
 
@@ -114,7 +124,7 @@ def test_service_settles_possible_changes(tmp_path):
     from watch.service import Approvals
     f = str(tmp_path / "s.db"); o = q.connect(f, isolation_level=None); o.executescript("CREATE TABLE bug(id INTEGER PRIMARY KEY, owner TEXT, status TEXT, prio INT, n INT); CREATE TABLE person(id INTEGER PRIMARY KEY, name TEXT, gone INT);")
     o.executemany("INSERT INTO bug VALUES (?,?,?,?,?)", [(1, "ann", "open", 1, 0), (2, "ben", "open", 2, 1)]); o.executemany("INSERT INTO person VALUES (?,?,?)", [(7, "ann", 1), (8, "ben", 0), (9, "cy", 0)])
-    a = Approvals(f, S); p, _ = a.propose("DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE gone = 1)"); assert a.look(p)["rows"] == 1 and not a.look(p)["log_decides"]
+    a = Approvals(f, S); p, _ = a.propose("DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE gone = 1 GROUP BY name)"); assert a.look(p)["rows"] == 1 and not a.look(p)["log_decides"]
     o.execute("UPDATE person SET gone = 1 WHERE id = 9"); assert a.news() == {} and a.look(p)["holds"]                 # cy has no bug: read, changed, and the preview is as it was
     o.execute("UPDATE person SET gone = 1 WHERE id = 8"); assert a.news() == {p: False}; x = a.look(p); assert not x["holds"] and [d["row"] for d in x["differs"]] == [2]
     o.execute("UPDATE bug SET n = 5 WHERE id = 1"); assert a.news() == {}                                               # a column that the statement leaves out

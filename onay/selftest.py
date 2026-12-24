@@ -7,10 +7,12 @@ import tempfile
 
 from . import Approvals, Plan, Refused, SQLiteHost, Watch, __version__
 
-SCHEMA = {"bug": ("id", ["id", "owner", "status", "votes"])}
-CREATE = "CREATE TABLE bug(id INTEGER PRIMARY KEY, owner TEXT, status TEXT, votes INTEGER)"
+SCHEMA = {"bug": ("id", ["id", "owner", "status", "votes"]), "account": ("name", ["name", "closed"])}
+CREATE = "CREATE TABLE bug(id INTEGER PRIMARY KEY, owner TEXT, status TEXT, votes INTEGER); CREATE TABLE account(name TEXT PRIMARY KEY, closed INTEGER)"
 WRITES = ["UPDATE bug SET owner = 'Ben' WHERE owner = 'Ann' AND status = 'open'", "DELETE FROM bug WHERE status = 'closed' AND votes < 3", "UPDATE bug SET votes = votes + 1 WHERE id IN (3, 5, 8)",
-          "UPDATE bug SET status = 'closed' WHERE votes BETWEEN 2 AND 6"]
+          "UPDATE bug SET status = 'closed' WHERE votes BETWEEN 2 AND 6",
+          "UPDATE bug SET owner = 'Eda' WHERE status = 'open' AND owner IN (SELECT name FROM account WHERE closed = 1)",      # through another table: exact, because the preview records what was found there
+          "UPDATE bug SET votes = 0 WHERE votes > (SELECT AVG(votes) FROM bug)"]                                                # an average: the query is run again before a notice
 
 
 def one_write(g, db, start):
@@ -20,6 +22,9 @@ def one_write(g, db, start):
         db.execute("INSERT OR REPLACE INTO bug VALUES (?,?,?,?)", g.choice(start))
     for _ in range(g.randint(1, 3)):
         k = g.randint(1, 30)
+        if g.random() < 0.2:
+            db.execute("UPDATE account SET closed = 1 - closed WHERE name = ?", (g.choice(["Ann", "Ben", "Eda"]),))
+            continue
         g.choice([lambda: db.execute("UPDATE bug SET status = ? WHERE id = ?", (g.choice(["open", "closed"]), k)), lambda: db.execute("UPDATE bug SET owner = ? WHERE id = ?", (g.choice(["Ann", "Ben", "Eda"]), k)),
                   lambda: db.execute("DELETE FROM bug WHERE id = ?", (k,)), lambda: db.execute("INSERT OR REPLACE INTO bug VALUES (?,?,?,?)", (k, g.choice(["Ann", "Ben"]), "open", g.randint(0, 9)))])()
     db.execute("COMMIT")
@@ -36,7 +41,8 @@ def main():
         for seed in range(12):
             g, f = random.Random(seed), os.path.join(d, f"{seed}.db")
             other = sqlite3.connect(f, isolation_level=None)
-            other.execute(CREATE)
+            other.executescript(CREATE)
+            other.executemany("INSERT INTO account VALUES (?,?)", [("Ann", 0), ("Ben", 1), ("Eda", 0)])
             start = [(i, g.choice(["Ann", "Ben", "Eda"]), g.choice(["open", "closed"]), g.randint(0, 9)) for i in range(1, 25)]
             other.executemany("INSERT INTO bug VALUES (?,?,?,?)", start)
             desk, says = Approvals(f, SCHEMA), {}
@@ -55,7 +61,7 @@ def main():
         check(f"notice equals the preview computed again: {steps - wrong} of {steps} times; {broken} previews stopped being true, {back} became true again", wrong == 0 and broken > 20 and back > 0)
         f = os.path.join(d, "a.db")
         other = sqlite3.connect(f, isolation_level=None)
-        other.execute(CREATE)
+        other.executescript(CREATE)
         other.executemany("INSERT INTO bug VALUES (?,?,?,?)", [(12, "Ann", "open", 1), (17, "Ann", "open", 2), (40, "Ben", "open", 0)])
         desk = Approvals(f, SCHEMA)
         p, _ = desk.propose(WRITES[0])
@@ -71,10 +77,11 @@ def main():
         except Refused:
             check("a statement with chance in it is refused", True)
         db = sqlite3.connect(":memory:", isolation_level=None)
-        db.execute(CREATE)
+        db.executescript(CREATE)
         db.execute("INSERT INTO bug VALUES (1, 'Ann', 'open', 0)")
         host = SQLiteHost(db, SCHEMA)
-        host.govern("bug")
+        for table in SCHEMA:
+            host.govern(table)
         plan, w = Plan(WRITES[0], SCHEMA), Watch(host)
         w.add(1, plan, plan.preview(host.run)[1])
         db.execute("INSERT INTO bug VALUES (2, 'Ann', 'open', 0)")

@@ -1,0 +1,8 @@
+loaded {'repeats': 4983, 'unsorted': 2, 'first_not_at_opening': 0, 'bugs': 394878, 'transactions': 1418443, 'changes': 1675167, 'before_opening': 0, 'persons': 113233, 'first': 779086800, 'last': 1357030859} 25.7 s
+writes 869 {'condition': 107, 'list': 762} 31.2 s
+main 71.1 s
+control {'sqlite': '3.45.1', 'writes': 200, 'compared': 197, 'wrong': 0, 'window_s': 86400} 73.5 s
+without title 73.6 s
+all columns 73.7 s
+general condition 73.8 s
+written 73.8 s

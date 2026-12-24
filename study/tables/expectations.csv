@@ -1,0 +1,13 @@
+n,expected,result,held
+1,At least 0.5 percent of the voted edits are overtaken before the decision.,"1.26 percent, by other editors 0.43 percent",yes
+2,For half of them at least a quarter of the wait is still to come.,47 percent,no
+3,At least one overtaken edit in ten receives a further vote.,"not measured, the votes stand behind the part of the dump that was read",--
+4,The log alone finds at least 80 percent of the recorded failures and marks at most 0.5 percent of the applied edits.,77 and 0.17 percent,no
+5,"Mozilla, statements with a condition: below 1 percent overtaken after one minute, at least 5 percent after one day.",0.0 and 25 percent,yes
+6,"Mozilla, one day: a signal on any write is false for at least 90 percent of the valid previews, a signal for writes under the condition for at least 5 percent.",100 and 5.3 percent,yes
+7,"Mozilla, one day: row versions miss at least 20 percent of the outdated previews.",40 percent,yes
+8,With 100 open previews watching adds less than one millisecond per change in SQLite.,107 microseconds (median),yes
+9,"With 100 open previews watching is cheaper than running all previews every ten seconds, up to at least 100 changes per second in both engines.","3,564 and 1 changes per second",no
+10,95 percent of the notices arrive within 100 milliseconds.,14 milliseconds,yes
+11,At least 75 percent of the generated UPDATE and DELETE statements need only the new rows.,93 percent,yes
+12,No statement of these classes gives a counterexample.,0 counterexamples,yes
