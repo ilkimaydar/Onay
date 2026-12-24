@@ -5,6 +5,7 @@ paper is used). Usage: python3 -B recompute.py RESULTS [OUT.json]    RESULTS hol
   CP5-S2  proposals.csv                                counts of voted edits, grouped
   CP5-S3  result.json                                  every single replay of the cost experiment and of the service
   CP5-R1  result.json                                  every single replay with the strongest rival; counts per class, tests, comparisons
+  CP5-R4  result.json                                  SQLite once more, every single replay, the rival also with combined indexes (takes the place of SQLite in CP5-R1)
   CP5-R3  moments_eclipse.csv.gz, moments_mozilla.csv.gz   one row per statement, random moment and wait
   CP5-S4  result.json                                  an earlier count of the classes, without selections through other tables; no number of our experiments
 
@@ -99,6 +100,18 @@ def again(folder):
     return out
 
 
+def combined(folder):
+    """the rival in SQLite with four choices of indexes, the fastest counts"""
+    d, out, G = res(folder), {}, collections.defaultdict(list)
+    for x in d["runs"]:
+        if x["engine"] == "sqlite": G[x["previews"], x["way"]].append(x)
+    for m in (100, 1000):
+        mid = lambda way, key: st.median(x[key] for x in G[m, way]); ways = {w: mid(w, "watch_mean_us") for n, w in G if n == m}; w = ways.pop("watcher"); best = min(ways, key=ways.get); x = G[m, best][0]; k = f"rival.sqlite.{m}."
+        out.update({k + "watch_us": w, k + "watch_ms": w / 1e3, k + "rerun_us": ways[best], k + "rerun_ms": ways[best] / 1e3, k + "factor": ways[best] / w, k + "reruns": x["reruns"], k + "changes": x["transactions"], k + "notices": x["notices"], k + "changes_per_rerun": x["transactions"] / max(1, x["reruns"]),
+                    k + "indexes": x["indexes"], k + "types": d["types"][str(m)], k + "index_write_us": mid(best, "write_mean_us") - mid("watcher", "write_mean_us")})
+    return out
+
+
 def moments(folder):
     out = {}; T = res(folder)
     for k, name in (("ecl", "eclipse"), ("moz", "mozilla")):
@@ -146,7 +159,7 @@ def tables(folder):
 
 def main(folder):
     out = stored(folder)
-    for name, f in (("CP5-S1", trackers), ("CP5-S2", voted), ("CP5-S3", cost), ("CP5-R1", again), ("CP5-R3", moments)):
+    for name, f in (("CP5-S1", trackers), ("CP5-S2", voted), ("CP5-S3", cost), ("CP5-R1", again), ("CP5-R4", combined), ("CP5-R3", moments)):
         if os.path.isdir(os.path.join(folder, name)): out.update(f(os.path.join(folder, name)))
     return out
 

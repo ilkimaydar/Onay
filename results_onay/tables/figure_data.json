@@ -414,65 +414,65 @@
     "engine": "sqlite",
     "line": "touched previews again",
     "previews": 1,
-    "us": 26.067827614098206,
-    "lo": 25.97820730320502,
-    "hi": 27.437394195978573
+    "us": 25.458301857231827,
+    "lo": 25.24701520969288,
+    "hi": 25.77394106060171
    },
    {
     "engine": "sqlite",
     "line": "touched previews again",
     "previews": 10,
-    "us": 91.001065131901,
-    "lo": 89.98932936427163,
-    "hi": 91.23190185078286
+    "us": 35.33136478409019,
+    "lo": 35.099299649342015,
+    "hi": 35.908499546707205
    },
    {
     "engine": "sqlite",
     "line": "touched previews again",
     "previews": 100,
-    "us": 598.9543916191126,
-    "lo": 594.8190823008661,
-    "hi": 601.3638640409553
+    "us": 110.73164440573855,
+    "lo": 109.31098223489407,
+    "hi": 111.58139224870689
    },
    {
     "engine": "sqlite",
     "line": "touched previews again",
     "previews": 1000,
-    "us": 8979.85203865199,
-    "lo": 8941.851015127695,
-    "hi": 9016.27549410936
+    "us": 876.1508823318618,
+    "lo": 854.0707092497771,
+    "hi": 882.898615128099
    },
    {
     "engine": "sqlite",
     "line": "watching",
     "previews": 1,
-    "us": 25.287682640556707,
-    "lo": 25.150573987500366,
-    "hi": 25.309866431729983
+    "us": 26.0622192090823,
+    "lo": 25.812071330512882,
+    "hi": 26.221886745851993
    },
    {
     "engine": "sqlite",
     "line": "watching",
     "previews": 10,
-    "us": 33.889149574139175,
-    "lo": 33.25027573766889,
-    "hi": 35.8757717859517
+    "us": 34.37689034638544,
+    "lo": 33.51623591238647,
+    "hi": 34.76397419101464
    },
    {
     "engine": "sqlite",
     "line": "watching",
     "previews": 100,
-    "us": 105.40170081440169,
-    "lo": 104.20179612263608,
-    "hi": 106.88780137612096
+    "us": 106.71844065222743,
+    "lo": 106.06270781187992,
+    "hi": 107.90916747372478
    },
    {
     "engine": "sqlite",
     "line": "watching",
     "previews": 1000,
-    "us": 825.5699277316974,
-    "lo": 820.8002621821291,
-    "hi": 838.6011462235507
+    "us": 833.5026958018777,
+    "lo": 831.5827025039691,
+    "hi": 843.2329680766723
    }
   ],
   "write": {
@@ -485,57 +485,57 @@
    "engine": "sqlite",
    "line": "watching",
    "previews": 1,
-   "watch_mean_us": 25.287682640556707,
-   "watch_us": 23.71999994466023
+   "watch_mean_us": 26.0622192090823,
+   "watch_us": 24.440000743197743
   },
   {
    "engine": "sqlite",
    "line": "running touched previews again",
    "previews": 1,
-   "watch_mean_us": 26.067827614098206,
-   "watch_us": 21.990000050209346
+   "watch_mean_us": 25.458301857231827,
+   "watch_us": 23.640000108571257
   },
   {
    "engine": "sqlite",
    "line": "watching",
    "previews": 10,
-   "watch_mean_us": 33.889149574139175,
-   "watch_us": 31.370999977298197
+   "watch_mean_us": 34.37689034638544,
+   "watch_us": 32.06000019417843
   },
   {
    "engine": "sqlite",
    "line": "running touched previews again",
    "previews": 10,
-   "watch_mean_us": 91.001065131901,
-   "watch_us": 28.989999918849207
+   "watch_mean_us": 35.33136478409019,
+   "watch_us": 30.588999834435526
   },
   {
    "engine": "sqlite",
    "line": "watching",
    "previews": 100,
-   "watch_mean_us": 105.40170081440169,
-   "watch_us": 101.82000005443115
+   "watch_mean_us": 106.71844065222743,
+   "watch_us": 102.09999982180307
   },
   {
    "engine": "sqlite",
    "line": "running touched previews again",
    "previews": 100,
-   "watch_mean_us": 598.9543916191126,
-   "watch_us": 90.56000021701038
+   "watch_mean_us": 110.73164440573855,
+   "watch_us": 92.47999969375087
   },
   {
    "engine": "sqlite",
    "line": "watching",
    "previews": 1000,
-   "watch_mean_us": 825.5699277316974,
-   "watch_us": 813.0599999276455
+   "watch_mean_us": 833.5026958018777,
+   "watch_us": 820.0199999919278
   },
   {
    "engine": "sqlite",
    "line": "running touched previews again",
    "previews": 1000,
-   "watch_mean_us": 8979.85203865199,
-   "watch_us": 776.5199998175376
+   "watch_mean_us": 876.1508823318618,
+   "watch_us": 751.5899997088127
   },
   {
    "engine": "duckdb",

@@ -385,5 +385,40 @@
     ]
    }
   ]
+ },
+ {
+  "name": "indexes",
+  "source": "indexes.csv",
+  "columns": [
+   {
+    "field": "kind",
+    "head": "Way and indexes",
+    "align": "p"
+   },
+   {
+    "field": "n1",
+    "head": "1 preview"
+   },
+   {
+    "field": "n10",
+    "head": "10 previews"
+   },
+   {
+    "field": "n100",
+    "head": "100 previews"
+   },
+   {
+    "field": "n1000",
+    "head": "1,000 previews"
+   },
+   {
+    "field": "indexes",
+    "head": "Indexes for 100 previews"
+   },
+   {
+    "field": "write",
+    "head": "Write with 100 previews"
+   }
+  ]
  }
 ]

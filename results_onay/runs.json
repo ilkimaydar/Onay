@@ -35,6 +35,12 @@
    "minutes": 1.2
   },
   {
+   "name": "combined",
+   "what": "cost against the same service with four choices of indexes (the machine must be alone)",
+   "command": "cd code; bash jobs/CP5-R4.sh",
+   "minutes": 6.7
+  },
+  {
    "name": "statements",
    "what": "an earlier count of the statements, before selections through other tables could be watched",
    "command": "cd code; bash jobs/CP5-S4.sh",

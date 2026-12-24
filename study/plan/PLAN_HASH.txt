@@ -88,3 +88,26 @@ The watcher itself took 29.6 milliseconds per change with 100 previews in DuckDB
 ## 2026-12-24T15:41:03Z  the design step: CP5-R3 is back (return code 0, 69.7 s), read off by PLAN_ADDENDUM_R3.md
 Controls: 120 looks compared with the rebuilt table, 0 wrong. No condition without a time in which it selects ten bugs.
 First reading, wait of one day, changes by others: Eclipse 20.9 percent [15.7, 26.5], Mozilla 18.6 [14.1, 25.2]. Main count: 18.9 [9.7, 29.3] and 24.8 [15.7, 37.1]. Both shares lie inside the intervals of the main count: first line of the table, the sentence in Section VII gets the two shares.
+
+## 2026-12-24T17:00:34Z  the repair step: plan R4 (strongest rival with combined indexes), before the job was started
+ec9d2595d754a9f4b8bb2aeba3d79b5162efba854858da107a464d57b993bb81  PLAN_R4.md
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  jobs/CP5-R4/exp/bugs.py
+5df53f746124659d419e55cdf1a8abf1431925f56ca97a1714f24a9d17eaa3d3  jobs/CP5-R4/exp/run_combined.py
+0818375dfff9ebd01c483d41e87903cecb348def688274b391a9696106ad11a8  jobs/CP5-R4/exp/run_cost.py
+2e84f746323ce269e72322ecf623e024b8b90679917ba6b16c8228b04ead6aa7  jobs/CP5-R4/exp/run_rival.py
+4628e7258c797f6b41a69c596acb478f4cb37db298b19acceb2e48aaa7074120  jobs/CP5-R4/exp/toy.py
+7a57d95949293670f1ed0fc947ada6b112eb8d3d5b4db6e085adb0922da6206e  jobs/CP5-R4/job.sh
+a2cc0eae62c7607a7e3789881d0024b17710b28e4590373b8990b929bb8883ac  jobs/CP5-R4/tests/test_combined.py
+0bb1c9e061f0976c0d447fe9687c3dddeadd476f2ed1d88583cc61e683539f1e  jobs/CP5-R4/watch/__init__.py
+8b1a6976b4f8094059fbb7df3ebf7f1d2f902eb10cc8ad2cca70d689dc1e42f8  jobs/CP5-R4/watch/hosts.py
+96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079  jobs/CP5-R4/watch/plan.py
+d21e89b0c2aab586a3e5ad7a9ae38c2c857aaab653ce8a538ec85940ce0a364f  jobs/CP5-R4/watch/service.py
+29758b17cde95625be13268170d48e5e688ce33d0300fb5ae9ce34a4e9c5d78d  jobs/CP5-R4/watch/watcher.py
+## 2026-12-24T17:10:14Z  the repair step: amendment 1 of PLAN_R4.md, the result not yet seen
+3612f69f77c5962e48f5398482385e3605e9331fa86c52a990ffd3ff4550d924  PLAN_R4.md
+
+## 2026-12-24T17:14:49Z  the repair step: CP5-R4 is back (return code 0, 402 s, machine D alone, AMD EPYC 7B12), read off by PLAN_R4.md
+Settings in which the ways gave different notices: 0. All repetitions complete.
+SQLite, mean time per change, watcher against the fastest rival, 1 / 10 / 100 / 1,000 previews: 26 / 34 / 107 / 834 against 25 / 35 / 111 / 876 microseconds (one combined index up to 100 previews, twelve for 1,000). Without an index 27 / 91 / 602 / 8,957, as in CP5-R1.
+F = 1.04: second line of the table of the plan. The factors 5.7 and 10.9 leave the text; the combined indexes add 51 microseconds (one index, 100 previews) and 1,071 (twelve, 1,000 previews) to each write.
+DuckDB, 100 previews: rival 0.47 times the watcher by the medians, outside 0.8 to 1.25. Single repetitions, watcher 30, 67, 77 against 30, 39, 31 milliseconds; in CP5-R1 all lie between 29 and 31. The text says "in four of six repetitions, the watcher longer in two", the supplement gives the times.

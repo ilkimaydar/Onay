@@ -1,0 +1,6 @@
+kind,n1,n10,n100,n1000,indexes,write
+"watcher, no index",26,34,107,834,0,70
+no index,27,91,602,"8,957",0,71
+one on each column,35,117,899,"11,648",9,202
+one combined,25,35,111,"1,268",1,121
+one combined for each type,25,37,131,876,9,629

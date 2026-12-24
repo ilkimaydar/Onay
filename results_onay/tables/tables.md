@@ -108,7 +108,7 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | 7 | Mozilla, one day: row versions miss at least 20 percent of the outdated previews. | 40 percent | yes |
 | 8 | With 100 open previews watching adds less than one millisecond per change in SQLite. | 107 microseconds (median) | yes |
 | 9 | With 100 open previews watching is cheaper than running all previews every ten seconds, up to at least 100 changes per second in both engines. | 3,564 and 1 changes per second | no |
-| 10 | 95 percent of the notices arrive within 100 milliseconds. | 14 milliseconds | yes |
+| 10 | 95 percent of the notices arrive within 100 milliseconds. | 14.5 milliseconds | yes |
 | 11 | At least 75 percent of the generated UPDATE and DELETE statements need only the new rows. | 93 percent | yes |
 | 12 | No statement of these classes gives a counterexample. | 0 counterexamples | yes |
 
@@ -142,11 +142,21 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 
 | Engine | Open previews | Watcher: mean | Watcher: median | Watcher: 99th percentile | Touched previews again: mean | Touched previews again: median | Touched previews again: 99th percentile | Changes | Touching a preview |
 |---|---|---|---|---|---|---|---|---|---|
-| SQLite | 1 | 25 | 24 | 52 | 26 | 22 | 47 | 10,000 | 1 |
-|  | 10 | 34 | 31 | 67 | 91 | 29 | 60 | 10,000 | 18 |
-|  | 100 | 105 | 102 | 166 | 599 | 91 | 32,494 | 8,000 | 118 |
-|  | 1,000 | 826 | 813 | 1,084 | 8,980 | 777 | 76,076 | 600 | 120 |
+| SQLite | 1 | 26 | 24 | 47 | 25 | 24 | 49 | 10,000 | 1 |
+|  | 10 | 34 | 32 | 65 | 35 | 31 | 66 | 10,000 | 18 |
+|  | 100 | 107 | 102 | 175 | 111 | 92 | 485 | 8,000 | 118 |
+|  | 1,000 | 834 | 820 | 1,115 | 876 | 752 | 2,181 | 600 | 120 |
 | DuckDB | 1 | 2,973 | 2,856 | 4,461 | 2,957 | 2,883 | 4,273 | 200 | 0 |
 |  | 10 | 5,376 | 5,252 | 7,248 | 5,365 | 5,237 | 6,903 | 200 | 0 |
 |  | 100 | 29,640 | 29,347 | 39,395 | 29,813 | 29,405 | 37,252 | 100 | 3 |
 |  | 1,000 | 292,709 | 295,582 | 318,206 | 289,710 | 292,265 | 312,543 | 16 | 3 |
+
+**indexes** (`indexes.csv`)
+
+| Way and indexes | 1 preview | 10 previews | 100 previews | 1,000 previews | Indexes for 100 previews | Write with 100 previews |
+|---|---|---|---|---|---|---|
+| watcher, no index | 26 | 34 | 107 | 834 | 0 | 70 |
+| no index | 27 | 91 | 602 | 8,957 | 0 | 71 |
+| one on each column | 35 | 117 | 899 | 11,648 | 9 | 202 |
+| one combined | 25 | 35 | 111 | 1,268 | 1 | 121 |
+| one combined for each type | 25 | 37 | 131 | 876 | 9 | 629 |

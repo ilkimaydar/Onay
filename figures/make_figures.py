@@ -62,8 +62,9 @@ def service():
     c.arrow((2.0, 0.48), (2.0, 1.08), kind=0, lw=1.4); c.text(2.06, 0.6, "4 changed rows", size=7.5, ha="left")
     c.arrow((1.65, 1.66), (1.65, 1.38), kind=0, lw=1.4)
     c.route([(2.13, 1.23), (2.98, 1.23), (2.98, 1.65)], kind=0, lw=1.4); c.text(2.58, 1.32, "5 notice", size=7.5)
-    c.route([(3.28, 1.65), (3.28, 0.78), (1.35, 0.78), (1.35, 0.5)]); c.text(2.74, 0.87, "6 check and write", size=7.5)
-    c.save(out("service"), data={"steps": {"write": 1, "preview": 2, "writes of others": 3, "changed rows": 4, "notice": 5, "check and write": 6}, "note": "drawing"}, alt="Agent, approval service with open previews and a watcher, approver, other users, tables and change log. Numbered arrows: 1 the agent proposes a write, 2 the preview goes to the approver, 3 other users write, 4 the watcher reads the changed rows from the log, 5 a notice goes to the approver, 6 the approval leads to the check and the write in one transaction.")
+    c.route([(3.28, 1.65), (3.28, 1.04), (2.22, 1.04)]); c.text(2.74, 0.94, "6 approval", size=7.5)
+    c.arrow((1.35, 0.98), (1.35, 0.48)); c.text(1.29, 0.72, "7 check and write", size=7.5, ha="right")
+    c.save(out("service"), data={"steps": {"write": 1, "preview": 2, "writes of others": 3, "changed rows": 4, "notice": 5, "approval": 6, "check and write": 7}, "note": "drawing"}, alt="Agent, approval service with open previews and a watcher, approver, other users, tables and change log. Numbered arrows: 1 the agent proposes a write, 2 the preview goes to the approver, 3 other users write, 4 the watcher reads the changed rows from the log, 5 a notice goes to the approver, 6 the approval goes to the service, 7 the service checks the preview and writes in one transaction.")
 
 
 def open_panel(ax, text="open until\nthe run is back"):

@@ -36,11 +36,15 @@ def main():
     check("every module of the package can be loaded", all(importlib.import_module(n) for n in names), f"{len(names)} modules")
     same = [f for f in ("plan.py", "watcher.py", "hosts.py") if text("onay", f) == text("study", "code", "watch", f)]
     check("sources equal those of the experiments", len(same) == 3, ", ".join(same) + "; service.py differs in the line that says how to start it")
-    r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", cwd=os.path.join(ROOT, "study", "code"))
+    r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", "tests/test_combined.py", cwd=os.path.join(ROOT, "study", "code"))
     check("unit tests of the experiments (the part on DuckDB only if duckdb is installed)", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
         r = run("recompute.py", os.path.join(ROOT, "study", "results"), os.path.join(d, "again.json"), cwd=os.path.join(ROOT, "study", "code"))
         new, old = json.loads(text(d, "again.json")) if r.returncode == 0 else {}, json.loads(text("study", "results", "numbers.json"))["numbers"]
+        for name, runs in (("again", json.loads(text("study", "results", "CP5-R4", "result.json"))["runs"]), ("first", json.loads(text("study", "results", "CP5-R1", "result.json"))["rival"]["runs"])) if new else ():      # the single repetitions in DuckDB with 100 open previews
+            rows = [x for x in runs if x["engine"] == "duckdb" and x["previews"] == 100]
+            new.update({f"rival.duckdb.again.{k}{x['rep'] + 1}": x["watch_mean_us"] / 1e3 for x in rows for k, way in (("w", "watcher"), ("r", "rival, none")) if x["way"] == way} if name == "again" else
+                       {f"rival.duckdb.first.{k}": f(x["watch_mean_us"] for x in rows) / 1e3 for k, f in (("lo", min), ("hi", max))})
         both = [k for k in old if k in new and isinstance(old[k]["value"], (int, float))]
         far = [k for k in both if abs(new[k] - old[k]["value"]) > (4 if k.endswith((".lo", ".hi")) else 1e-6 * max(1, abs(old[k]["value"])))]      # ends of intervals come from new random draws: four points
         check("our numbers again from the raw rows, by a second program", len(both) > 100 and not far, f"{len(both) - len(far)} of {len(both)} agree " + " ".join(far[:5]) + r.stderr[-400:])

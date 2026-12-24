@@ -77,7 +77,7 @@ python -m onay.service tracker.db '{"bug": ["id", ["id", "title", "owner", "stat
 | part | machine | time |
 |---|---|---|
 | package, verification, tables, figures | any computer with Python | minutes |
-| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13 | 53 minutes together |
+| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13 | 60 minutes together |
 
 No graphics processor was used.
 
@@ -101,6 +101,7 @@ python verify_onay_harness.py      # sources, unit tests, our numbers again from
 | cost | cost of the notice in SQLite and DuckDB, the service (the machine must be alone) | 13.4 |
 | rival | cost against a service that runs the touched previews again, classes of the statements of a public corpus, random test of the watchers | 8.3 |
 | moments | the conditions of the bulk writes at random moments | 1.2 |
+| combined | cost against the same service with four choices of indexes (the machine must be alone) | 6.7 |
 | statements | an earlier count of the statements, before selections through other tables could be watched | 7.5 |
 
 ### 3. Tables and figures from the stored results
@@ -124,7 +125,8 @@ How long do approvals wait, and how often does the data change under them? We to
 * **Votes.** Of 2,456,840 edits, 1.3 percent were overtaken before the vote was over. In 47 percent of these cases a quarter of the wait or more was still ahead.
 * **Not only when somebody writes in bulk.** The same conditions, asked at random moments, are out of date after a day in 21 (Eclipse) and 19 percent (Mozilla) of the cases.
 * **Other signals miss or cry wolf.** The versions of the listed rows miss 39 percent (Eclipse) and 40 percent (Mozilla) of the previews that are outdated after a day, because a row that enters the selection was never listed. A notice at any write to the table is wrong for every preview that still holds. The watcher made no error in 348,144 comparisons with a new run of the preview.
-* **Cost.** With 100 open previews on a table of 388,806 bugs, a change costs 105 microseconds more in SQLite and 29.6 milliseconds more in DuckDB. A service that tests the same conditions and then runs the touched previews again needs 5.7 times as long in SQLite, and the same time in DuckDB. Half of the notices reach a client of the service within 8 milliseconds.
+* **Cost.** With 100 open previews on a table of 388,806 bugs, a change costs 107 microseconds more in SQLite and 29.6 milliseconds more in DuckDB. Half of the notices reach a client of the service within 8 milliseconds.
+* **Not faster than a rival with the right indexes.** The strongest rival tests the same conditions and then runs the touched previews again. With combined indexes made for the open statements it takes 111 microseconds in SQLite (1.04 times ours), and with 1,000 open previews 876 against 834 (1.05 times). Without an index it takes 602. What the watcher saves are the indexes, which make every write 51 microseconds longer with 100 open previews and 1,071 with 1,000, and it reads no table. In DuckDB both took about 30 milliseconds in our first run. In the second the watcher was slower in two of three repetitions (67 and 77 milliseconds against 39 and 31); we do not know why.
 * **Reach.** The new values in the log are enough for 93 percent of 6,102 generated UPDATE and DELETE statements, and for 97 percent if the preview records the rows that were found in other tables.
 * **Three of twelve expectations failed, and one could not be measured.** `results_onay/tables/expectations.csv` lists all of them.
 
@@ -138,6 +140,7 @@ How long do approvals wait, and how often does the data change under them? We to
 ## Where it does not help
 
 * **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice, and half of the answers to plans of agents came within 100 seconds. It pays where a proposal waits for hours or days.
+* **As a way to save time where combined indexes are cheap.** If somebody knows the open statements beforehand and can afford the indexes for them, running the touched previews again is as fast (see above).
 * **Previews that the log cannot decide.** A condition on an average, a group or a join is outside. The package then watches what the statement reads, and asks the database once for every change that may matter.
 * **A column that the preview leaves out.** If its value changes, nobody is told: the comparison covers what the person sees, no more.
 * **Many changes per second in DuckDB.** There a step of the watcher takes tens of milliseconds, for ten changes hardly longer than for one (1.1 times). Let it read the log once per second, not after every change.
