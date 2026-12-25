@@ -1,11 +1,12 @@
 """recompute.py: the printed numbers of our experiments once more, from the raw rows of the runs, by a way of its own (nothing of the program that filled the
-paper is used). Usage: python3 -B recompute.py RESULTS [OUT.json]    RESULTS holds CP5-S1 to CP5-S4, CP5-R1 and CP5-R3, as in the archive.
+paper is used). Usage: python3 -B recompute.py RESULTS [OUT.json]    RESULTS holds CP5-S1 to CP5-S4, CP5-R1 and CP5-R3 to CP5-R5, as in the archive.
 
   CP5-S1  pairs_eclipse.csv.gz, pairs_mozilla.csv.gz   one row per bulk write, window and reading
   CP5-S2  proposals.csv                                counts of voted edits, grouped
   CP5-S3  result.json                                  every single replay of the cost experiment and of the service
   CP5-R1  result.json                                  every single replay with the strongest rival; counts per class, tests, comparisons
   CP5-R4  result.json                                  SQLite once more, every single replay, the rival also with combined indexes (takes the place of SQLite in CP5-R1)
+  CP5-R5  result.json                                  all times of the section on cost in one run, every single repetition (takes the place of the times of CP5-S3, CP5-R1 and CP5-R4)
   CP5-R3  moments_eclipse.csv.gz, moments_mozilla.csv.gz   one row per statement, random moment and wait
   CP5-S4  result.json                                  an earlier count of the classes, without selections through other tables; no number of our experiments
 
@@ -50,7 +51,7 @@ def trackers(folder):
         for key, g in (("cond.1min", ("condition", "1 min")), ("cond.1d", ("condition", "1 day")), ("cond.7d", ("condition", "7 days")), ("list.1d", ("list", "1 day"))): out[f"{k}.{key}"] = pc(bad[g], n[g])
         m, f_ = (lambda w: pc(say[w][1], say[w][0])), (lambda w: pc(say[w][3], say[w][2]))
         out.update({f"{k}.rerun_unseen": pc(unseen, writes), f"{k}.versions.missed": m("versions of listed rows"), f"{k}.predicate.missed": m("change under the condition"), f"{k}.predicate.false": f_("change under the condition"), f"{k}.anywrite.false": f_("any write to the table"), f"{k}.hourly.missed": m("run again every hour")})
-        d = ("condition", "1 day"); out.update({f"{k}.writes": len(kinds["condition"]) + len(kinds["list"]), f"{k}.persons": len(persons), f"{k}.cond": len(kinds["condition"]), f"{k}.list": len(kinds["list"]), f"{k}.1d.n": n[d], f"{k}.1d.outdated": bad[d], f"{k}.1d.valid": n[d] - bad[d], f"{k}.1d.persons": len(day)})
+        d = ("condition", "1 day"); out.update({f"{k}.writes": len(kinds["condition"]) + len(kinds["list"]), f"{k}.persons": len(persons), f"{k}.cond": len(kinds["condition"]), f"{k}.list": len(kinds["list"]), f"{k}.1d.n": n[d], f"{k}.1d.outdated": bad[d], f"{k}.1d.valid": n[d] - bad[d], f"{k}.1d.zero_bound": 100 * (1 - 0.05 ** (1 / bad[d])) if bad[d] else None, f"{k}.1d.persons": len(day)})
         for (tag, side), p in who.items():
             a, b = sum(x for x, _ in p.values()), sum(y for _, y in p.values())
             if 0 < a < b: lo, hi = interval(p); out.update({f"{k}.sig.{tag}.{side}": 100 * a / b, f"{k}.sig.{tag}.{side}.lo": lo, f"{k}.sig.{tag}.{side}.hi": hi})
@@ -72,7 +73,7 @@ def voted(folder):
                 over += c; quarter += c * (r["left20"] >= 5); after += c * (r["votes_after"] > 0)
                 if r["by_other"]: q_other += c * (r["left20"] >= 5)
                 else: own += c; q_own += c * (r["left20"] >= 5); last += c * (r["left20"] == 0)
-    v = res(folder)["meta"].get("votes_complete", True); d = {"mb.decided": dec, "mb.overtaken": over, "mb.overtaken_pct": 100 * over / dec, "mb.quarter_pct": 100 * quarter / over, "mb.by_other_pct": 100 * other / dec, "mb.failed": fail, "mb.applied": appl, "mb.found_pct": 100 * found / fail, "mb.marked_pct": 100 * marked / appl, "mb.other_share": 100 * other / over, "mb.quarter_other": 100 * q_other / other, "mb.quarter_own": 100 * q_own / own, "mb.last_own": 100 * last / own}
+    v = res(folder)["meta"].get("votes_complete", True); d = {"mb.decided": dec, "mb.overtaken": over, "mb.overtaken_pct": 100 * over / dec, "mb.quarter_pct": 100 * quarter / over, "mb.by_other_pct": 100 * other / dec, "mb.failed": fail, "mb.applied": appl, "mb.found_pct": 100 * found / fail, "mb.overtaken_other": over - own, "mb.overtaken_own": own, "mb.marked_pct": 100 * marked / appl, "mb.other_share": 100 * other / over, "mb.quarter_other": 100 * q_other / other, "mb.quarter_own": 100 * q_own / own, "mb.last_own": 100 * last / own}
     return dict(d, **({"mb.voteafter_pct": 100 * after / over} if v else {}))
 
 
@@ -83,6 +84,7 @@ def cost(folder):
         w = med("one query for all", 100); one = min(c[f"{e} rerun ms per preview, no index"], c[f"{e} rerun ms per preview, indexes"]); wr = med("writes only", 0, 1, "write_us")
         out.update({f"cost.{e}.watch100": w, f"cost.{e}.watch1": med("one query for all", 1), f"cost.{e}.watch1000": med("one query for all", 1000), f"cost.{e}.batch100": med("one query for all", 100, 10), f"cost.{e}.rerun100": min(med("run again", 100), med("run again, indexes", 100)), f"cost.{e}.breakeven": 100 * one * 1e3 / 10 / w, f"cost.{e}.write": wr, f"cost.{e}.log": med("log only", 0, 1, "write_us") - wr})
         out.update({f"cost.{e}.step1_ms": w / 1e3, f"cost.{e}.step10_ms": 10 * out[f"cost.{e}.batch100"] / 1e3, f"cost.{e}.step_ratio": 10 * out[f"cost.{e}.batch100"] / w, f"cost.{e}.rerun100_s": out[f"cost.{e}.rerun100"] / 1e6, f"cost.{e}.times": out[f"cost.{e}.rerun100"] / w, f"cost.{e}.watch100_ms": w / 1e3, f"cost.{e}.breakeven_sig2": 100 * one * 1e3 / 10 / w, f"cost.{e}.finger100_ms": med("fingerprint", 100) / 1e3, f"cost.{e}.all100_s": min(med(m, 100, 1, "watch_mean_us") for m in ("run again", "run again, indexes")) / 1e6})
+    out["cost.sqlite.finger100_mean_ms"] = st.median(x["watch_mean_us"] for x in c["runs"] if (x["engine"], x["mode"], x["previews"]) == ("sqlite", "fingerprint", 100)) / 1e3; out["cost.sqlite.write_mean"] = st.median(x["write_mean_us"] for x in c["runs"] if (x["engine"], x["mode"]) == ("sqlite", "writes only"))
     q = [x for x in d["service"]["runs"] if x["open"] == 100]; out["service.median_ms"], out["service.p95_ms"] = st.median(x["delay_median_ms"] for x in q), st.median(x["delay_p95_ms"] for x in q); return out
 
 
@@ -97,6 +99,7 @@ def again(folder):
         for m in (100, 1000):
             t = {w: st.median(x["watch_mean_us"] for x in G[e, m, w]) for w in ("watcher", "rival", "rival, indexes")}; w = t.pop("watcher"); best = min(t, key=t.get); x = G[e, m, best][0]; k = f"rival.{e}.{m}."
             out.update({k + "watch_us": w, k + "watch_ms": w / 1e3, k + "rerun_us": t[best], k + "rerun_ms": t[best] / 1e3, k + "factor": t[best] / w, k + "reruns": x["reruns"], k + "changes": x["transactions"], k + "notices": x["notices"], k + "changes_per_rerun": x["transactions"] / max(1, x["reruns"])})
+    q = [x["watch_mean_us"] / 1e3 for x in v["runs"] if (x["engine"], x["previews"]) == ("duckdb", 100) and x["way"] in ("watcher", "rival")]; out.update({"rival.duckdb.first.lo": min(q), "rival.duckdb.first.hi": max(q), "rival.duckdb.first.one_ms": st.median(x["watch_mean_us"] for x in G["duckdb", 1, "watcher"]) / 1e3, "rival.duckdb.first.ten_ms": st.median(x["watch_mean_us"] for x in G["duckdb", 10, "watcher"]) / 1e3})
     return out
 
 
@@ -109,7 +112,69 @@ def combined(folder):
         mid = lambda way, key: st.median(x[key] for x in G[m, way]); ways = {w: mid(w, "watch_mean_us") for n, w in G if n == m}; w = ways.pop("watcher"); best = min(ways, key=ways.get); x = G[m, best][0]; k = f"rival.sqlite.{m}."
         out.update({k + "watch_us": w, k + "watch_ms": w / 1e3, k + "rerun_us": ways[best], k + "rerun_ms": ways[best] / 1e3, k + "factor": ways[best] / w, k + "reruns": x["reruns"], k + "changes": x["transactions"], k + "notices": x["notices"], k + "changes_per_rerun": x["transactions"] / max(1, x["reruns"]),
                     k + "indexes": x["indexes"], k + "types": d["types"][str(m)], k + "index_write_us": mid(best, "write_mean_us") - mid("watcher", "write_mean_us")})
+    D = {(x["way"], x["rep"]): x for x in d["runs"] if x["engine"] == "duckdb"}                       # DuckDB with one hundred previews, repetition by repetition
+    for i in (0, 1, 2):
+        w, v = D["watcher", i], D["rival, none", i]; j = i + 1; out.update({f"rival.duckdb.again.w{j}": w["watch_mean_us"] / 1e3, f"rival.duckdb.again.r{j}": v["watch_mean_us"] / 1e3, f"rival.duckdb.again.write{j}": w["write_us"] / 1e3})
+        if i: out[f"rival.duckdb.again.factor{j}"] = w["watch_mean_us"] / v["watch_mean_us"]
+        if i < 2: out[f"rival.duckdb.again.r{j}_p95"] = v["watch_p95_us"] / 1e3
     return out
+
+
+def repeat(folder):
+    """all times of the section on cost: the mean of each repetition, the middle one of the repetitions, the fastest kind of index for each way"""
+    d, out, G = res(folder), {}, collections.defaultdict(list)
+    for x in d["runs"]: G[x["engine"], x["block"], x["previews"], x["way"]].append(x)
+    mid = lambda e, b, n, w, key="mean_us": st.median(x[key] for x in G[e, b, n, w]); write = lambda e, k: mid(e, "writes", 0, "nothing, " + k, "write_mean_us")
+    for e in ("sqlite", "duckdb"):
+        for m in (100, 1000):
+            k = f"time.{e}.{m}."; w = mid(e, "size", m, "watcher"); out.update({k + "watch_us": w, k + "watch_ms": w / 1e3})
+            for name, how in (("rival", "touched"), ("all", "all")):
+                ways = {way: mid(e, "size", m, way) for (e_, b, n, way) in G if (e_, b, n) == (e, "size", m) and way.startswith(how + ",")}; best = min(ways, key=ways.get); t = ways[best]; x = G[e, "size", m, best][0]; out.update({k + name + "_us": t, k + name + "_ms": t / 1e3})
+                if how == "touched": out.update({k + "factor": t / w, k + "indexes": x["indexes"], k + "reruns": x["reruns"], k + "changes": x["changes"], k + "changes_per_rerun": x["changes"] / max(1, x["reruns"])})
+                else: out.update({k + "all_s": t / 1e6, k + "all_indexes": x["indexes"], k + "breakeven": t / (10 * w), k + "breakeven_sig2": t / (10 * w)})
+        none = mid(e, "size", 100, "all, none"); out[f"time.{e}.100.all_none_s"] = none / 1e6; out[f"time.{e}.100.breakeven_none_sig2"] = none / (10 * out[f"time.{e}.100.watch_us"]); log = write(e, "none") - write(e, "no log"); out.update({f"time.{e}.write_us": write(e, "no log"), f"time.{e}.write_log_us": write(e, "none"), f"time.{e}.log_us": log, f"time.{e}.log_ms": log / 1e3})
+    for k, n in (("one 100", "one"), ("types 100", "types100"), ("types 1000", "types1000"), ("column", "column")): out[f"time.sqlite.index.{n}_us"] = write("sqlite", k) - write("sqlite", "none")
+    for m in (100, 1000): out[f"time.sqlite.{m}.types"] = d["types"][str(m)]
+    W, V = ([sum(x["each"]["step_us"][d["warm"]:]) / len(x["each"]["step_us"][d["warm"]:]) for x in G["duckdb", "size", 100, way]] for way in ("watcher", "touched, none"))      # from the times of the single changes, which are stored for this setting
+    ten = st.median(sum(x["each"]["step_us"]) / (len(x["each"]["step_us"]) // 10) for x in G["duckdb", "size", 100, "watcher, ten"]); out["time.duckdb.step_ratio"] = ten / st.median(W); out["time.sqlite.finger100_ms"] = mid("sqlite", "fingerprint", 100, "fingerprint") / 1e3; out["time.rounds"] = len({x["round"] for x in d["runs"]})
+    for name, v in (("watch", W), ("rival", V)): out.update({f"time.duckdb.pairs.{name}": st.median(v) / 1e3, f"time.duckdb.pairs.{name}.lo": min(v) / 1e3, f"time.duckdb.pairs.{name}.hi": max(v) / 1e3})
+    out.update({"time.duckdb.pairs.n": len(W), "time.duckdb.pairs.ratio": st.median(W) / st.median(V)})
+    for m, n in ((1, "one"), (10, "ten")): out[f"time.duckdb.{n}_ms"] = mid("duckdb", "size", m, "watcher") / 1e3
+    alone = {("column", 100): "column", ("column", 1000): "column", ("one", 100): "one 100", ("one", 1000): "one 100", ("types", 100): "types 100", ("types", 1000): "types 1000"}      # the single index is the same one for 100 and 1,000 previews
+    beside = lambda k, m: mid("sqlite", "size", m, "touched, " + k, "write_mean_us") - mid("sqlite", "size", m, "touched, none", "write_mean_us")
+    upkeep = lambda k, m: 0.0 if k == "none" else write("sqlite", alone[k, m]) - write("sqlite", "none") if (k, m) in alone else beside(k, m)
+    for m in (1, 10, 100, 1000):                                                                                           # the rival with the choice of indexes that costs least together with its upkeep
+        s = min(mid("sqlite", "size", m, "touched, " + k) + upkeep(k, m) for k in ("none", "column", "one", "types")); out.update({f"time.sqlite.{m}.rival_sum_us": s, f"time.sqlite.{m}.sum_factor": s / mid("sqlite", "size", m, "watcher")})
+    out["time.sqlite.sum_factor"] = min(out["time.sqlite.100.sum_factor"], out["time.sqlite.1000.sum_factor"]); own = out["time.sqlite.100.watch_us"] + out["time.sqlite.log_us"]
+    dear = lambda r: min(mid("sqlite", "size", 100, "all, " + k) / 10 + r * upkeep(k, 100) for k in ("none", "one", "types")) > r * own; lo, hi = 1.0, 1e5      # r changes per second: the run of all previews every ten seconds still costs more; the limit is found by halving
+    for _ in range(60): x = (lo + hi) / 2; lo, hi = (x, hi) if dear(x) else (lo, x)
+    out["time.sqlite.100.breakeven_sum_sig2"] = hi; out["time.sqlite.100.all_one_ms"] = mid("sqlite", "size", 100, "all, one") / 1e3; n = [x["counted"] for x in d["runs"] if x["way"].startswith("all, ")]; out.update({"time.all.counted.lo": min(n), "time.all.counted.hi": max(n)}); return out
+
+
+TIMES = ("write without the log", "write with the log", "watcher", "all previews again, no index", "watcher, log read after ten changes", "watcher with fingerprints", "touched previews again, no index", "touched previews again, one on each column", "touched previews again, one combined",
+         "touched previews again, one combined for each type", "upkeep of the indexes, one on each column", "upkeep of the indexes, one combined", "upkeep of the indexes, one combined for each type")
+
+
+def earlier(folder):
+    """every time that an earlier run and CP5-R5 both hold, in the order of the table of the supplement: [engine, time, previews, run, earlier, here]"""
+    has = {"CP5-S3": {"writes only": 0, "log only": 1, "one query for all": 2, "run again": 3, "fingerprint": 5}, "CP5-R1": {"watcher": 2, "rival": 6, "rival, indexes": 7}, "CP5-R4": {"watcher": 2, "rival, none": 6, "rival, column": 7, "rival, one": 8, "rival, types": 9},
+           "CP5-R5": {"nothing, no log": 0, "nothing, none": 1, "watcher": 2, "all, none": 3, "watcher, ten": 4, "fingerprint": 5, "touched, none": 6, "touched, column": 7, "touched, one": 8, "touched, types": 9, "nothing, column": 10, "nothing, one 100": 11, "nothing, types 100": 12, "nothing, types 1000": 12}}
+    V = collections.defaultdict(lambda: collections.defaultdict(list)); W = collections.defaultdict(list)
+    for run, names in has.items():
+        d = res(os.path.join(folder, run)); d = d["cost"] if run == "CP5-S3" else d["rival"] if run == "CP5-R1" else d
+        for x in d["runs"]:
+            way = x.get("way", x.get("mode")); t = names.get(way)
+            if t is None: continue
+            if x.get("batch", 1) == 10: t = 4
+            if t < 2: V[run][x["engine"], t, 0].append(x["write_mean_us"])
+            elif t >= 10: V[run][x["engine"], t, 1000 if way.endswith("1000") else 100].append(x["write_mean_us"])
+            else: V[run][x["engine"], t, x["previews"]].append(x.get("mean_us", x.get("watch_mean_us")))
+            if run == "CP5-R4": W[x["engine"], t, x["previews"]].append(x["write_mean_us"])
+    M = {run: {k: st.median(v) for k, v in q.items()} for run, q in V.items()}; new = M["CP5-R5"]
+    for k in [k for k in new if k[1] >= 10]: new[k] -= new["sqlite", 1, 0]
+    for t, m in ((10, 100), (11, 100), (12, 100), (12, 1000)): M["CP5-R4"]["sqlite", t, m] = st.median(W["sqlite", t - 3, m]) - st.median(W["sqlite", 2, m])
+    rows = [(e, t >= 10, m, r, t, name, M[run][e, t, m], new[e, t, m]) for r, (run, name) in enumerate((("CP5-S3", "of the plan"), ("CP5-R1", "first comparison"), ("CP5-R4", "second comparison"))) for e, t, m in M[run] if (e, t, m) in new]
+    return [[{"sqlite": "SQLite", "duckdb": "DuckDB"}[e], TIMES[t], m, name, a, b] for e, _, m, _, t, name, a, b in sorted(rows, key=lambda x: (x[0] != "sqlite",) + x[1:5])]
 
 
 def moments(folder):
@@ -153,14 +218,30 @@ def tables(folder):
     for i, w in enumerate(("ours", "any write to the table", "change under the condition", "versions of listed rows", "run again every 10 minutes", "run again every hour", None), 1):
         for k in ("ecl", "moz"):
             for side in ("missed", "false"): out[f"results/signals.csv#row {i}, {k}_{side}"] = f"{(100 if side == 'missed' else 0) if w is None else t[f'{k}.table.{w}.{side}']:.0f}"
-    for i, c in enumerate((("row",), ("first",), ("extreme",), ("lookup", "chain"), ("reads",)), 1): n = sum(q["update_delete"].get(x, 0) for x in c); out[f"results/reach.csv#row {i}, number"] = str(n); out[f"results/reach.csv#row {i}, share"] = f"{100 * n / q['update_delete_read']:.1f}"
+    for i, c in enumerate((("row",), ("first",), ("extreme",), ("lookup", "chain"), ("reads",)), 1): n = sum(q["update_delete"].get(x, 0) for x in c); out[f"results/reach.csv#row {i}, number"] = str(n); v = 100 * n / q["update_delete_read"]; out[f"results/reach.csv#row {i}, share"] = "<0.1" if 0 < v < 0.05 else f"{v:.1f}"
+    if os.path.isdir(os.path.join(folder, "CP5-R5")):                                                    # the two tables of the supplement on time
+        G = collections.defaultdict(list); big = lambda x: f"{x:,.0f}"
+        for x in res(os.path.join(folder, "CP5-R5"))["runs"]: G[x["engine"], x["block"], x["previews"], x["way"]].append(x)
+        mid = lambda k, key="mean_us": st.median(x[key] for x in G[k]); ways = lambda e, m, how: [k for k in G if k[:3] == (e, "size", m) and k[3].startswith(how + ",")]; i = 0
+        for e in ("sqlite", "duckdb"):
+            for m in (1, 10, 100, 1000):
+                i += 1; w, g = (e, "size", m, "watcher"), min(ways(e, m, "touched"), key=mid); cells = [big(mid(k, key)) for k in (w, g) for key in ("mean_us", "median_us", "p99_us")] + [big(G[g][0]["changes"]), str(G[g][0]["changes_with_rerun"])]
+                out.update({f"results/rival.csv#row {i}, {c}": v for c, v in zip(("w_mean", "w_median", "w_p99", "r_mean", "r_median", "r_p99", "changes", "touched"), cells)})
+        rows = [("watcher", "none")] + [("touched, " + k, k) for k in ("none", "column", "one", "types")] + [("all, " + k, k) for k in ("none", "one", "types")]
+        for i, (way, k) in enumerate(rows, 1):
+            for m in (1, 10, 100, 1000): out[f"results/indexes.csv#row {i}, n{m}"] = big(mid(("sqlite", "size", m, way))) if ("sqlite", "size", m, way) in G else "not run"
+            for m, end in ((100, ""), (1000, "1000")):
+                out[f"results/indexes.csv#row {i}, indexes{end}"] = str(G["sqlite", "size", m, "touched, " + k][0]["indexes"]); kind = {"none": "none", "column": "column", "one": "one 100", "types": f"types {m}"}[k]                  # the single combined index is the same for 100 and 1,000 previews
+                out[f"results/indexes.csv#row {i}, write{end}"] = big(mid(("sqlite", "writes", 0, "nothing, " + kind), "write_mean_us"))
+        for i, (e, t, m, run, a, b) in enumerate([x for x in earlier(folder) if not 0.8 <= x[4] / x[5] <= 1.25], 1): out.update({f"results/earlier.csv#row {i}, {c}": v for c, v in zip(("engine", "time", "previews", "run", "earlier", "here", "ratio"), (e, t, big(m) if m else "", run, big(a), big(b), f"{a / b:.2f}"))})
     return out
 
 
 def main(folder):
     out = stored(folder)
-    for name, f in (("CP5-S1", trackers), ("CP5-S2", voted), ("CP5-S3", cost), ("CP5-R1", again), ("CP5-R4", combined), ("CP5-R3", moments)):
+    for name, f in (("CP5-S1", trackers), ("CP5-S2", voted), ("CP5-S3", cost), ("CP5-R1", again), ("CP5-R4", combined), ("CP5-R5", repeat), ("CP5-R3", moments)):
         if os.path.isdir(os.path.join(folder, name)): out.update(f(os.path.join(folder, name)))
+    if all(os.path.isdir(os.path.join(folder, n)) for n in ("CP5-S3", "CP5-R1", "CP5-R4", "CP5-R5")): q = earlier(folder); out.update({"time.earlier.pairs": len(q), "time.earlier.far": sum(not 0.8 <= x[4] / x[5] <= 1.25 for x in q)})
     return out
 
 

@@ -1,9 +1,9 @@
 # Our tables
-Written by `export_onay_tables.py` from the files in this folder. "open": this run was not finished when the version was made.
+Written by `export_onay_tables.py` from the files in this folder.
 
-**previews** (`previews.csv`)
+**does the log alone tell whether the preview still holds?** (`previews.csv`)
 
-| Preview | new | both |
+| Preview | new rows | old and new |
 |---|---|---|
 | selected rows, condition on the row alone | yes | yes |
 | insertion of rows with given keys | yes | yes |
@@ -21,7 +21,7 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | rows found or missing in another table | no | no |
 | all duplicates but the first | no | no |
 
-**signals** (`signals.csv`)
+**how often a signal misses a changed preview or raises a false alarm, percent** (`signals.csv`)
 
 | Signal | Eclipse: missed | Eclipse: false | Mozilla: missed | Mozilla: false |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | run again every hour | 11 [0, 27] | 3 [0, 7] | 12 [0, 24] | 3 [0, 9] |
 | commit only | 100 | 0 | 100 | 0 |
 
-**held** (`held.csv`)
+**what SQLite and DuckDB do while a person reads the preview** (`held.csv`)
 
 | Engine | While the person reads | Other writers | A listed bug is closed | A matching bug is filed | A change is undone |
 |---|---|---|---|---|---|
@@ -44,40 +44,40 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 |  | snapshot stays open, write after the approval | go on | commits the outdated view | commits the outdated view | commits what was shown |
 |  | nothing stays open, check at the commit | go on | refused | refused | commits what was shown |
 
-**reach** (`reach.csv`)
+**conditions of real change statements, and how many of them our watcher covers** (`reach.csv`)
 
-| Class | Example | Number | Percent | Exact |
+| Class | Example | Number | Percent | Suffice |
 |---|---|---|---|---|
 | condition on the row | status = 'open' | 5,625 | 92.2 | yes |
-| first n rows in an order | ORDER BY price LIMIT 5 | 1 | 0.0 | yes |
+| first n rows in an order | ORDER BY price LIMIT 5 | 1 | <0.1 | yes |
 | largest or smallest value | year = (SELECT MIN(year) ...) | 28 | 0.5 | yes |
 | rows or value of an inner selection, recorded | customer IN (SELECT id ...) | 266 | 4.4 | yes |
 | totals, groups, other joins | price > (SELECT AVG(price) ...) | 182 | 3.0 | no |
 
-**counterexamples print** (`counterexamples_print.csv`)
+**one log, two starts: in one the preview still holds, in the other it does not** (`counterexamples_print.csv`)
 
-| Preview | Log | Start in which the preview stays valid | Start in which it becomes outdated | Same write in both |
+| Preview | Rows in the log | Start in which the preview stays valid | Start in which it becomes outdated | Same write in both |
 |---|---|---|---|---|
-| first row of an order, ordering value not shown | old and new rows | t: 3(0,0) | t: 3(0,1) | t1 becomes (NULL,1) |
-| rows with the largest value, value not shown | old and new rows | t: 3(0,1) | t: 3(0,0) | t1 becomes (NULL,0) |
-| rows above the average | old and new rows | t: empty | t: 2(0,0) | t1 becomes (NULL,1) |
-| condition on the number of rows | old and new rows | t: empty | t: 2(0,0) | t1 becomes (NULL,0) |
-| all duplicates but the first | old and new rows | t: empty | t: 2(0,0) | t1 becomes (0,0) |
-| number of selected rows | new rows | t: 1(1,0) 2(0,0) | t: 1(0,0) | delete t1 |
-| number and sum | new rows | t: 1(1,0) 2(0,0) | t: 1(0,0) | delete t1 |
-| sum | new rows | t: 1(0,0) 2(0,1) | t: 1(0,1) | delete t1 |
-| first row and number of all | new rows | t: 1(0,0) 2(1,0) 3(0,0) | t: 1(0,0) 2(0,0) | delete t2 |
-| average | old and new rows | t: 1(0,0) 2(0,0) | t: 1(0,0) | delete t1 |
-| largest value alone | old and new rows | t: 1(0,0) 2(0,0) | t: 1(0,0) | delete t1 |
-| number of different values | old and new rows | t: 2(0,0) | t: 2(0,1) | t1 becomes (0,0) |
-| whether a row is selected | old and new rows | t: 1(0,0) 2(0,0) | t: 1(0,0) | delete t1 |
-| rows found in another table | old and new rows | t: empty; u: empty | t: empty; u: 0(1) | t1 becomes (0,0) |
-| rows missing in another table | old and new rows | t: empty; u: 0(0) | t: empty; u: empty | t1 becomes (0,0) |
-| looked-up value not shown | old and new rows | t: empty; u: empty | t: empty; u: 0(0) | t1 becomes (0,0) |
+| first row of an order, ordering value not shown | old, new | t: 3(0,0) | t: 3(0,1) | t1 becomes (NULL,1) |
+| rows with the largest value, value not shown | old, new | t: 3(0,1) | t: 3(0,0) | t1 becomes (NULL,0) |
+| rows above the average | old, new | t: empty | t: 2(0,0) | t1 becomes (NULL,1) |
+| condition on the number of rows | old, new | t: empty | t: 2(0,0) | t1 becomes (NULL,0) |
+| all duplicates but the first | old, new | t: empty | t: 2(0,0) | t1 becomes (0,0) |
+| number of selected rows | new | t: 1(1,0) 2(0,0) | t: 1(0,0) | delete t1 |
+| number and sum | new | t: 1(1,0) 2(0,0) | t: 1(0,0) | delete t1 |
+| sum | new | t: 1(0,0) 2(0,1) | t: 1(0,1) | delete t1 |
+| first row and number of all | new | t: 1(0,0) 2(1,0) 3(0,0) | t: 1(0,0) 2(0,0) | delete t2 |
+| average | old, new | t: 1(0,0) 2(0,0) | t: 1(0,0) | delete t1 |
+| largest value alone | old, new | t: 1(0,0) 2(0,0) | t: 1(0,0) | delete t1 |
+| number of different values | old, new | t: 2(0,0) | t: 2(0,1) | t1 becomes (0,0) |
+| whether a row is selected | old, new | t: 1(0,0) 2(0,0) | t: 1(0,0) | delete t1 |
+| rows found in another table | old, new | t: empty; u: empty | t: empty; u: 0(1) | t1 becomes (0,0) |
+| rows missing in another table | old, new | t: empty; u: 0(0) | t: empty; u: empty | t1 becomes (0,0) |
+| looked-up value not shown | old, new | t: empty; u: empty | t: empty; u: 0(0) | t1 becomes (0,0) |
 
-**previews** (`previews.csv`)
+**is the log alone enough to bring the preview up to date?** (`previews.csv`)
 
-| Preview | new | both |
+| Preview | new rows | old and new |
 |---|---|---|
 | selected rows, condition on the row alone | yes | yes |
 | insertion of rows with given keys | yes | yes |
@@ -95,7 +95,7 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | rows found or missing in another table | no | no |
 | all duplicates but the first | no | no |
 
-**expectations** (`expectations.csv`)
+**what we expected, and what came** (`expectations.csv`)
 
 | No. | Expected | Result | Held |
 |---|---|---|---|
@@ -107,12 +107,12 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | 6 | Mozilla, one day: a signal on any write is false for at least 90 percent of the valid previews, a signal for writes under the condition for at least 5 percent. | 100 and 5.3 percent | yes |
 | 7 | Mozilla, one day: row versions miss at least 20 percent of the outdated previews. | 40 percent | yes |
 | 8 | With 100 open previews watching adds less than one millisecond per change in SQLite. | 107 microseconds (median) | yes |
-| 9 | With 100 open previews watching is cheaper than running all previews every ten seconds, up to at least 100 changes per second in both engines. | 3,564 and 1 changes per second | no |
+| 9 | With 100 open previews watching is cheaper than running all previews every ten seconds, up to at least 100 changes per second in both engines. | 3,564 and 1 changes per second, without combined indexes | no |
 | 10 | 95 percent of the notices arrive within 100 milliseconds. | 14.5 milliseconds | yes |
 | 11 | At least 75 percent of the generated UPDATE and DELETE statements need only the new rows. | 93 percent | yes |
 | 12 | No statement of these classes gives a counterexample. | 0 counterexamples | yes |
 
-**variants** (`variants.csv`)
+**share of previews that are out of date after a waiting time, for four ways to count, percent** (`variants.csv`)
 
 | Waiting time | Eclipse: our main count | Eclipse: without title | Eclipse: all columns | Eclipse: general condition | Mozilla: our main count | Mozilla: without title | Mozilla: all columns | Mozilla: general condition |
 |---|---|---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | 7 days | 39 | 40 | 40 | 40 | 42 | 41 | 44 | 43 |
 | 30 days | 53 | 53 | 56 | 57 | 63 | 63 | 64 | 61 |
 
-**moments** (`moments.csv`)
+**the same over the whole history and in the 90 days around each write** (`moments.csv`)
 
 | Waiting time | Eclipse: whole history | Eclipse: 90 days around the write | Mozilla: whole history | Mozilla: 90 days around the write |
 |---|---|---|---|---|
@@ -138,25 +138,50 @@ Written by `export_onay_tables.py` from the files in this folder. "open": this r
 | 7 days | 42 [34, 49] | 34 [26, 43] | 48 [40, 59] | 38 [25, 52] |
 | 30 days | 57 [50, 64] | 45 [37, 54] | 68 [60, 76] | 48 [36, 64] |
 
-**rival** (`rival.csv`)
+**microseconds after a commit: our watcher, and asking only the touched previews again** (`rival.csv`)
 
 | Engine | Open previews | Watcher: mean | Watcher: median | Watcher: 99th percentile | Touched previews again: mean | Touched previews again: median | Touched previews again: 99th percentile | Changes | Touching a preview |
 |---|---|---|---|---|---|---|---|---|---|
-| SQLite | 1 | 26 | 24 | 47 | 25 | 24 | 49 | 10,000 | 1 |
-|  | 10 | 34 | 32 | 65 | 35 | 31 | 66 | 10,000 | 18 |
-|  | 100 | 107 | 102 | 175 | 111 | 92 | 485 | 8,000 | 118 |
-|  | 1,000 | 834 | 820 | 1,115 | 876 | 752 | 2,181 | 600 | 120 |
-| DuckDB | 1 | 2,973 | 2,856 | 4,461 | 2,957 | 2,883 | 4,273 | 200 | 0 |
-|  | 10 | 5,376 | 5,252 | 7,248 | 5,365 | 5,237 | 6,903 | 200 | 0 |
-|  | 100 | 29,640 | 29,347 | 39,395 | 29,813 | 29,405 | 37,252 | 100 | 3 |
-|  | 1,000 | 292,709 | 295,582 | 318,206 | 289,710 | 292,265 | 312,543 | 16 | 3 |
+| SQLite | 1 | 28 | 25 | 67 | 28 | 24 | 92 | 10,000 | 1 |
+|  | 10 | 36 | 33 | 80 | 39 | 31 | 142 | 10,000 | 18 |
+|  | 100 | 113 | 106 | 242 | 119 | 96 | 585 | 8,000 | 118 |
+|  | 1,000 | 872 | 841 | 1,629 | 926 | 775 | 2,532 | 600 | 120 |
+| DuckDB | 1 | 4,347 | 4,266 | 5,679 | 4,174 | 4,167 | 5,500 | 200 | 0 |
+|  | 10 | 7,308 | 7,173 | 10,398 | 7,239 | 7,171 | 9,863 | 200 | 0 |
+|  | 100 | 34,033 | 33,764 | 41,784 | 34,215 | 33,952 | 43,082 | 100 | 3 |
+|  | 1,000 | 354,687 | 357,049 | 379,389 | 365,179 | 360,858 | 392,874 | 16 | 3 |
 
-**indexes** (`indexes.csv`)
+**the same with other indexes on the table** (`indexes.csv`)
 
-| Way and indexes | 1 preview | 10 previews | 100 previews | 1,000 previews | Indexes for 100 previews | Write with 100 previews |
+| Way | Indexes | After the commit, by open previews: 1 | After the commit, by open previews: 10 | After the commit, by open previews: 100 | After the commit, by open previews: 1,000 | 100 previews: indexes | 100 previews: write | 1,000 previews: indexes | 1,000 previews: write |
+|---|---|---|---|---|---|---|---|---|---|
+| watcher | no index | 28 | 36 | 113 | 872 | 0 | 80 | 0 | 80 |
+| touched previews again | no index | 29 | 99 | 652 | 9,568 | 0 | 80 | 0 | 80 |
+|  | one on each column | 38 | 127 | 946 | 12,336 | 9 | 242 | 9 | 242 |
+|  | one combined | 28 | 39 | 119 | 1,344 | 1 | 146 | 1 | 146 |
+|  | one combined for each type | 28 | 43 | 137 | 926 | 9 | 740 | 12 | 1,029 |
+| all previews again | no index | 29,975 | 361,298 | 3,611,751 | not run | 0 | 80 | 0 | 80 |
+|  | one combined | 47 | 23,704 | 237,222 | 2,028,521 | 1 | 146 | 1 | 146 |
+|  | one combined for each type | 48 | 2,369 | 16,136 | 151,109 | 9 | 740 | 12 | 1,029 |
+
+**the same measurements in an earlier run** (`earlier.csv`)
+
+| Engine | Time | Open previews | Earlier run | Earlier | Here | Ratio |
 |---|---|---|---|---|---|---|
-| watcher, no index | 26 | 34 | 107 | 834 | 0 | 70 |
-| no index | 27 | 91 | 602 | 8,957 | 0 | 71 |
-| one on each column | 35 | 117 | 899 | 11,648 | 9 | 202 |
-| one combined | 25 | 35 | 111 | 1,268 | 1 | 121 |
-| one combined for each type | 25 | 37 | 131 | 876 | 9 | 629 |
+| SQLite | write without the log | – | of the plan | 48 | 35 | 1.35 |
+|  | watcher with fingerprints | 100 | of the plan | 2,786 | 1,741 | 1.60 |
+|  | watcher | 1,000 | of the plan | 1,178 | 872 | 1.35 |
+|  | upkeep of the indexes, one combined | 100 | second comparison | 51 | 65 | 0.78 |
+| DuckDB | write without the log | – | of the plan | 9,357 | 6,631 | 1.41 |
+|  | write with the log | – | of the plan | 12,414 | 8,861 | 1.40 |
+|  | watcher | 1 | of the plan | 6,302 | 4,347 | 1.45 |
+|  | all previews again, no index | 1 | of the plan | 6,021 | 4,739 | 1.27 |
+|  | watcher | 1 | first comparison | 2,973 | 4,347 | 0.68 |
+|  | touched previews again, no index | 1 | first comparison | 2,957 | 4,174 | 0.71 |
+|  | watcher | 10 | of the plan | 9,136 | 7,308 | 1.25 |
+|  | all previews again, no index | 10 | of the plan | 63,845 | 49,155 | 1.30 |
+|  | watcher | 10 | first comparison | 5,376 | 7,308 | 0.74 |
+|  | touched previews again, no index | 10 | first comparison | 5,378 | 7,239 | 0.74 |
+|  | watcher | 100 | second comparison | 67,324 | 34,033 | 1.98 |
+|  | watcher | 1,000 | of the plan | 446,472 | 354,687 | 1.26 |
+|  | touched previews again, no index | 1,000 | first comparison | 291,119 | 365,179 | 0.80 |

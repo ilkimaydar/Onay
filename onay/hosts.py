@@ -47,11 +47,14 @@ class SQLiteHost(Host):
         k, cols = self.schema[table]; o = self.old
         # the log columns get the declared types of the table: SQLite converts by them when it compares
         ty = {r[1]: r[2] for r in self.db.execute(f"PRAGMA table_info({table})")}
-        if "COLLATE" in (self.db.execute("SELECT sql FROM sqlite_master WHERE name = ?", (table,)).fetchone()[0] or "").upper():
-            raise ValueError("columns with their own collation are not supported by this prototype")
+        made = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)).fetchone()
+        if made is None:
+            raise ValueError(f"the database has no table {table!r}")
+        if "COLLATE" in (made[0] or "").upper():
+            raise ValueError(f"table {table!r}: columns with their own collation are not supported")
         c, oc = ", ".join(cols), ", ".join("old_" + x for x in cols)
         self.db.execute(f"CREATE TABLE IF NOT EXISTS _log_{table}(seq INTEGER PRIMARY KEY AUTOINCREMENT, _key {ty[k]}, _new INT, " + ", ".join(f"{x} {ty[x]}" for x in cols)
-                        + (", _old INT, " + ", ".join(f"old_{x} {ty[x]}" for x in cols) if o else "") + (", _at REAL DEFAULT (unixepoch('subsec'))" if self.stamp else "") + ")")
+                        + (", _old INT, " + ", ".join(f"old_{x} {ty[x]}" for x in cols) if o else "") + (", _at REAL DEFAULT ((julianday('now') - 2440587.5) * 86400.0)" if self.stamp else "") + ")")
         new = ", ".join("NEW." + x for x in cols); old = ", ".join("OLD." + x for x in cols); nul = ", ".join("NULL" for _ in cols)
         ins = f"INSERT INTO _log_{table}(_key, _new, {c}" + (f", _old, {oc}" if o else "") + ") VALUES "
         f = lambda key, n, nv, ol, ov: ins + f"({key}, {n}, {nv}" + (f", {ol}, {ov}" if o else "") + ")"

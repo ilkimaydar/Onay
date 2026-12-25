@@ -1,0 +1,18 @@
+engine,time,previews,run,earlier,here,ratio
+SQLite,write without the log,,of the plan,48,35,1.35
+SQLite,watcher with fingerprints,100,of the plan,"2,786","1,741",1.60
+SQLite,watcher,"1,000",of the plan,"1,178",872,1.35
+SQLite,"upkeep of the indexes, one combined",100,second comparison,51,65,0.78
+DuckDB,write without the log,,of the plan,"9,357","6,631",1.41
+DuckDB,write with the log,,of the plan,"12,414","8,861",1.40
+DuckDB,watcher,1,of the plan,"6,302","4,347",1.45
+DuckDB,"all previews again, no index",1,of the plan,"6,021","4,739",1.27
+DuckDB,watcher,1,first comparison,"2,973","4,347",0.68
+DuckDB,"touched previews again, no index",1,first comparison,"2,957","4,174",0.71
+DuckDB,watcher,10,of the plan,"9,136","7,308",1.25
+DuckDB,"all previews again, no index",10,of the plan,"63,845","49,155",1.30
+DuckDB,watcher,10,first comparison,"5,376","7,308",0.74
+DuckDB,"touched previews again, no index",10,first comparison,"5,378","7,239",0.74
+DuckDB,watcher,100,second comparison,"67,324","34,033",1.98
+DuckDB,watcher,"1,000",of the plan,"446,472","354,687",1.26
+DuckDB,"touched previews again, no index","1,000",first comparison,"291,119","365,179",0.80

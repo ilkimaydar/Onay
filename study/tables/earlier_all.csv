@@ -1,0 +1,68 @@
+engine,time,previews,run,earlier,here,ratio
+SQLite,write without the log,,of the plan,48,35,1.35
+SQLite,write with the log,,of the plan,98,80,1.22
+SQLite,watcher,1,of the plan,32,28,1.12
+SQLite,"all previews again, no index",1,of the plan,"33,583","29,975",1.12
+SQLite,watcher,1,first comparison,25,28,0.90
+SQLite,"touched previews again, no index",1,first comparison,26,29,0.90
+SQLite,"touched previews again, one on each column",1,first comparison,34,38,0.89
+SQLite,watcher,1,second comparison,26,28,0.93
+SQLite,"touched previews again, no index",1,second comparison,27,29,0.93
+SQLite,"touched previews again, one on each column",1,second comparison,35,38,0.93
+SQLite,"touched previews again, one combined",1,second comparison,25,28,0.92
+SQLite,"touched previews again, one combined for each type",1,second comparison,25,28,0.91
+SQLite,watcher,10,of the plan,40,36,1.10
+SQLite,"all previews again, no index",10,of the plan,"392,266","361,298",1.09
+SQLite,watcher,10,first comparison,34,36,0.93
+SQLite,"touched previews again, no index",10,first comparison,91,99,0.91
+SQLite,"touched previews again, one on each column",10,first comparison,115,127,0.91
+SQLite,watcher,10,second comparison,34,36,0.95
+SQLite,"touched previews again, no index",10,second comparison,91,99,0.92
+SQLite,"touched previews again, one on each column",10,second comparison,117,127,0.92
+SQLite,"touched previews again, one combined",10,second comparison,35,39,0.91
+SQLite,"touched previews again, one combined for each type",10,second comparison,37,43,0.87
+SQLite,watcher,100,of the plan,123,113,1.09
+SQLite,"all previews again, no index",100,of the plan,"3,910,746","3,611,751",1.08
+SQLite,watcher with fingerprints,100,of the plan,"2,786","1,741",1.60
+SQLite,watcher,100,first comparison,105,113,0.94
+SQLite,"touched previews again, no index",100,first comparison,599,652,0.92
+SQLite,"touched previews again, one on each column",100,first comparison,893,946,0.94
+SQLite,watcher,100,second comparison,107,113,0.95
+SQLite,"touched previews again, no index",100,second comparison,602,652,0.92
+SQLite,"touched previews again, one on each column",100,second comparison,899,946,0.95
+SQLite,"touched previews again, one combined",100,second comparison,111,119,0.93
+SQLite,"touched previews again, one combined for each type",100,second comparison,131,137,0.96
+SQLite,watcher,"1,000",of the plan,"1,178",872,1.35
+SQLite,watcher,"1,000",first comparison,826,872,0.95
+SQLite,"touched previews again, no index","1,000",first comparison,"8,980","9,568",0.94
+SQLite,"touched previews again, one on each column","1,000",first comparison,"11,485","12,336",0.93
+SQLite,watcher,"1,000",second comparison,834,872,0.96
+SQLite,"touched previews again, no index","1,000",second comparison,"8,957","9,568",0.94
+SQLite,"touched previews again, one on each column","1,000",second comparison,"11,648","12,336",0.94
+SQLite,"touched previews again, one combined","1,000",second comparison,"1,268","1,344",0.94
+SQLite,"touched previews again, one combined for each type","1,000",second comparison,876,926,0.95
+SQLite,"upkeep of the indexes, one on each column",100,second comparison,132,161,0.82
+SQLite,"upkeep of the indexes, one combined",100,second comparison,51,65,0.78
+SQLite,"upkeep of the indexes, one combined for each type",100,second comparison,559,660,0.85
+SQLite,"upkeep of the indexes, one combined for each type","1,000",second comparison,"1,071",949,1.13
+DuckDB,write without the log,,of the plan,"9,357","6,631",1.41
+DuckDB,write with the log,,of the plan,"12,414","8,861",1.40
+DuckDB,watcher,1,of the plan,"6,302","4,347",1.45
+DuckDB,"all previews again, no index",1,of the plan,"6,021","4,739",1.27
+DuckDB,watcher,1,first comparison,"2,973","4,347",0.68
+DuckDB,"touched previews again, no index",1,first comparison,"2,957","4,174",0.71
+DuckDB,watcher,10,of the plan,"9,136","7,308",1.25
+DuckDB,"all previews again, no index",10,of the plan,"63,845","49,155",1.30
+DuckDB,watcher,10,first comparison,"5,376","7,308",0.74
+DuckDB,"touched previews again, no index",10,first comparison,"5,378","7,239",0.74
+DuckDB,watcher,100,of the plan,"41,337","34,033",1.21
+DuckDB,"all previews again, no index",100,of the plan,"513,908","430,447",1.19
+DuckDB,"watcher, log read after ten changes",100,of the plan,"4,584","3,767",1.22
+DuckDB,watcher,100,first comparison,"29,640","34,033",0.87
+DuckDB,"touched previews again, no index",100,first comparison,"29,837","34,215",0.87
+DuckDB,watcher,100,second comparison,"67,324","34,033",1.98
+DuckDB,"touched previews again, no index",100,second comparison,"31,337","34,215",0.92
+DuckDB,"touched previews again, one combined for each type",100,second comparison,"35,337","34,689",1.02
+DuckDB,watcher,"1,000",of the plan,"446,472","354,687",1.26
+DuckDB,watcher,"1,000",first comparison,"292,709","354,687",0.83
+DuckDB,"touched previews again, no index","1,000",first comparison,"291,119","365,179",0.80

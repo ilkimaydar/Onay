@@ -1,17 +1,17 @@
 preview,log,a,b,write
-"first row of an order, ordering value not shown",old and new rows,"t: 3(0,0)","t: 3(0,1)","t1 becomes (NULL,1)"
-"rows with the largest value, value not shown",old and new rows,"t: 3(0,1)","t: 3(0,0)","t1 becomes (NULL,0)"
-rows above the average,old and new rows,t: empty,"t: 2(0,0)","t1 becomes (NULL,1)"
-condition on the number of rows,old and new rows,t: empty,"t: 2(0,0)","t1 becomes (NULL,0)"
-all duplicates but the first,old and new rows,t: empty,"t: 2(0,0)","t1 becomes (0,0)"
-number of selected rows,new rows,"t: 1(1,0) 2(0,0)","t: 1(0,0)",delete t1
-number and sum,new rows,"t: 1(1,0) 2(0,0)","t: 1(0,0)",delete t1
-sum,new rows,"t: 1(0,0) 2(0,1)","t: 1(0,1)",delete t1
-first row and number of all,new rows,"t: 1(0,0) 2(1,0) 3(0,0)","t: 1(0,0) 2(0,0)",delete t2
-average,old and new rows,"t: 1(0,0) 2(0,0)","t: 1(0,0)",delete t1
-largest value alone,old and new rows,"t: 1(0,0) 2(0,0)","t: 1(0,0)",delete t1
-number of different values,old and new rows,"t: 2(0,0)","t: 2(0,1)","t1 becomes (0,0)"
-whether a row is selected,old and new rows,"t: 1(0,0) 2(0,0)","t: 1(0,0)",delete t1
-rows found in another table,old and new rows,t: empty; u: empty,t: empty; u: 0(1),"t1 becomes (0,0)"
-rows missing in another table,old and new rows,t: empty; u: 0(0),t: empty; u: empty,"t1 becomes (0,0)"
-looked-up value not shown,old and new rows,t: empty; u: empty,t: empty; u: 0(0),"t1 becomes (0,0)"
+"first row of an order, ordering value not shown","old, new","t: 3(0,0)","t: 3(0,1)","t1 becomes (NULL,1)"
+"rows with the largest value, value not shown","old, new","t: 3(0,1)","t: 3(0,0)","t1 becomes (NULL,0)"
+rows above the average,"old, new",t: empty,"t: 2(0,0)","t1 becomes (NULL,1)"
+condition on the number of rows,"old, new",t: empty,"t: 2(0,0)","t1 becomes (NULL,0)"
+all duplicates but the first,"old, new",t: empty,"t: 2(0,0)","t1 becomes (0,0)"
+number of selected rows,new,"t: 1(1,0) 2(0,0)","t: 1(0,0)",delete t1
+number and sum,new,"t: 1(1,0) 2(0,0)","t: 1(0,0)",delete t1
+sum,new,"t: 1(0,0) 2(0,1)","t: 1(0,1)",delete t1
+first row and number of all,new,"t: 1(0,0) 2(1,0) 3(0,0)","t: 1(0,0) 2(0,0)",delete t2
+average,"old, new","t: 1(0,0) 2(0,0)","t: 1(0,0)",delete t1
+largest value alone,"old, new","t: 1(0,0) 2(0,0)","t: 1(0,0)",delete t1
+number of different values,"old, new","t: 2(0,0)","t: 2(0,1)","t1 becomes (0,0)"
+whether a row is selected,"old, new","t: 1(0,0) 2(0,0)","t: 1(0,0)",delete t1
+rows found in another table,"old, new",t: empty; u: empty,t: empty; u: 0(1),"t1 becomes (0,0)"
+rows missing in another table,"old, new",t: empty; u: 0(0),t: empty; u: empty,"t1 becomes (0,0)"
+looked-up value not shown,"old, new",t: empty; u: empty,t: empty; u: 0(0),"t1 becomes (0,0)"

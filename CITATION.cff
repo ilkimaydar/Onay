@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Onay, please cite the software. A manuscript that describes the method is in preparation."
-title: "Onay: tells you when the preview of a database change that you are reading is no longer true"
+title: "Onay: tells a person at once when the preview of a database change by an AI agent is no longer true"
 type: software
 version: "0.1.0"
 license: MIT

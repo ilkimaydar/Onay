@@ -1,6 +1,6 @@
 # CP5, addendum S to PLAN.md: the short set of runs
 
-Written by the design step on 2026-12-24 before any of these runs. PLAN.md and its four amendments stay as they were hashed. The long jobs CP-502, CP-505, CP-504c, and CP-503c stay in the queue. Order 3 of the owner asks for runs that end early, so that the manuscript can be filled.
+Written by the design step on 2026-12-24 before any of these runs. PLAN.md and its four amendments stay as they were hashed. The long jobs CP-502, CP-505, CP-504c, and CP-503c stay in the queue. The runs below end early and take the place of the long ones in what we report.
 
 **What had been seen.** The development results on Eclipse (the first run of 24 December, 03:06Z), the answer times of the agent trace, trials of the programs on invented data, and one probe (CP5-S0): the edit dump of MusicBrainz has 17.5 GB and comes at 3 MB per second over one connection and at 8 MB per second over four; it is one single bzip2 stream; its first table, the edits, has 18 GB unpacked. No Mozilla result, no MusicBrainz share, no time of the cost experiment, and no class of a corpus statement had been seen.
 

@@ -26,11 +26,13 @@ def main():
     if not a.run:
         print(f"Our machine: {R['machine']}\n")
         for r in R["runs"]:
-            print(f"{r['name']:10s} {str(r['minutes']) + ' min':>10s}  {r['what']}\n{'':23s}{r['command']}")
+            print(f"{r['name']:10s} {str(r['minutes']) + ' min':>10s}  {r['what']}\n{'':23s}{'not started alone: ' * (r.get('alone') is False)}{r['command']}")
         return 0
     r = [r for r in R["runs"] if r["name"] == a.run]
     if not r:
-        raise SystemExit(f"unknown run {a.run}; see --list")
+        raise SystemExit(f"unknown run {a.run!r}; choose one of: {', '.join(r['name'] for r in R['runs'])}")
+    if r[0].get("alone") is False:                                       # a part of another run, or an earlier form of a program
+        raise SystemExit(f"{a.run} cannot be started alone: {r[0]['command']}")
     on = [v for v in R.get("made-up data if set", []) if os.environ.get(v)]
     if on:
         raise SystemExit(f"{', '.join(on)} is set: the run would use made-up data instead of the real ones. Unset it first.")

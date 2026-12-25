@@ -71,6 +71,22 @@ def main():
         check("an outdated approval writes nothing", desk.approve(p) is False and other.execute("SELECT owner FROM bug WHERE id = 12").fetchone() == ("Ann",))
         desk.refresh(p)
         check("the new preview can be approved, and only its rows are written", desk.approve(p) is True and other.execute("SELECT id, owner FROM bug ORDER BY id").fetchall() == [(12, "Ben"), (17, "Ann"), (40, "Ben")])
+        said = []
+        for bad in (lambda: Approvals(os.path.join(d, "none.db"), SCHEMA), lambda: Approvals(f, {"bugs": ("id", ["id"])}), lambda: Approvals(f, {"bug": ("id", ["id", "titel"])}), lambda: Approvals(f, {"bug": ["id", "votes"]}),
+                    lambda: desk.approve("7"), lambda: desk.propose("UPDATE bug SET WHERE"), lambda: desk.propose("DELETE FROM bug WHERE stat = 'open'")):
+            try:
+                bad()
+            except ValueError as e:
+                said.append(len(str(e)) > 20 and "\x1b" not in str(e))
+        check("a wrong file, table, column, schema, number and statement are refused in words", said == [True] * 7)
+        read = desk.tidy()
+        left, _ = desk.propose("DELETE FROM bug WHERE votes > 1")
+        other.execute("UPDATE bug SET votes = 0 WHERE id = 17")
+        check(f"after {read} rows of the log were removed the next notice comes all the same", read > 0 and desk.news() == {left: False})
+        desk.leave()
+        rest = [x[0] for x in other.execute("SELECT name FROM sqlite_master WHERE name NOT LIKE 'sqlite%'")]
+        other.execute("UPDATE bug SET votes = 9 WHERE id = 12")
+        check("leave() takes the log and the triggers out of the database", sorted(rest) == ["account", "bug"])
         try:
             Plan("UPDATE bug SET owner = 'x' WHERE RANDOM() > 0", SCHEMA)
             check("a statement with chance in it is refused", False)

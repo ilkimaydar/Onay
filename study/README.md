@@ -1,6 +1,6 @@
 # The experiments behind Onay: programs, plan, data sources, results
 
-Kept by Ilkim Aydar, University of the District of Columbia. A manuscript that describes the method is in preparation. Contact: ilkim.aydar@udc.edu
+Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript that describes the method is in preparation. Contact: ilkim.aydar@udc.edu
 
 This folder holds what is behind our measurements: the service and its watchers, the programs of all experiments with their seeds, the raw result of every run, the plan that was fixed before the runs, and programs that try to break the theorems.
 

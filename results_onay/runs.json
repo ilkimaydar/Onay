@@ -41,6 +41,12 @@
    "minutes": 6.7
   },
   {
+   "name": "repeat",
+   "what": "all times of the notice in one run, five rounds, twenty repetitions in DuckDB (the machine must be alone)",
+   "command": "cd code; bash jobs/CP5-R5.sh",
+   "minutes": 20.4
+  },
+  {
    "name": "statements",
    "what": "an earlier count of the statements, before selections through other tables could be watched",
    "command": "cd code; bash jobs/CP5-S4.sh",

@@ -29,13 +29,17 @@ def text(*p):
 def main():
     r = run("-m", "onay.selftest")
     check("self test", r.returncode == 0, r.stdout.strip().split("\n")[-1] + r.stderr[-400:])
+    r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests")
+    check("the notice against the statement itself, run on a copy of the database, on statements and writes that hypothesis draws", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] + r.stderr[-400:] if r.returncode else ""))
     r = run("sync_metadata.py", "--check")
     check("name, author, version and addresses are the same in all files", r.returncode == 0, r.stdout.strip())
     import onay as package
     names = [m.name for m in pkgutil.walk_packages(package.__path__, "onay.") if not m.name.endswith("selftest")]
     check("every module of the package can be loaded", all(importlib.import_module(n) for n in names), f"{len(names)} modules")
-    same = [f for f in ("plan.py", "watcher.py", "hosts.py") if text("onay", f) == text("study", "code", "watch", f)]
-    check("sources equal those of the experiments", len(same) == 3, ", ".join(same) + "; service.py differs in the line that says how to start it")
+    same = [f for f in ("plan.py", "watcher.py") if text("onay", f) == text("study", "code", "watch", f)]
+    a, b = text("onay", "hosts.py").split("\n"), text("study", "code", "watch", "hosts.py").split("\n")
+    new, old = [x for x in a if x not in b], [x for x in b if x not in a]      # a time stamp that every version of SQLite knows, and two messages in words
+    check("sources equal those of the experiments", len(same) == 2 and len(new) <= 7 and len(old) <= 3 and all("julianday" in x or "made" in x or "raise ValueError" in x for x in new), f"{', '.join(same)}; hosts.py but for {len(new)} lines (time stamp, messages); service.py has the same steps and more messages")
     r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", "tests/test_combined.py", cwd=os.path.join(ROOT, "study", "code"))
     check("unit tests of the experiments (the part on DuckDB only if duckdb is installed)", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
@@ -46,7 +50,7 @@ def main():
             new.update({f"rival.duckdb.again.{k}{x['rep'] + 1}": x["watch_mean_us"] / 1e3 for x in rows for k, way in (("w", "watcher"), ("r", "rival, none")) if x["way"] == way} if name == "again" else
                        {f"rival.duckdb.first.{k}": f(x["watch_mean_us"] for x in rows) / 1e3 for k, f in (("lo", min), ("hi", max))})
         both = [k for k in old if k in new and isinstance(old[k]["value"], (int, float))]
-        far = [k for k in both if abs(new[k] - old[k]["value"]) > (4 if k.endswith((".lo", ".hi")) else 1e-6 * max(1, abs(old[k]["value"])))]      # ends of intervals come from new random draws: four points
+        far = [k for k in both if abs(new[k] - old[k]["value"]) > (4 if k.endswith((".lo", ".hi")) else (1e-3 if k == "time.duckdb.step_ratio" else 1e-6) * max(1, abs(old[k]["value"])))]      # ends of intervals come from new random draws: four points; the ratio of two times: here from the single steps, there from their stored mean
         check("our numbers again from the raw rows, by a second program", len(both) > 100 and not far, f"{len(both) - len(far)} of {len(both)} agree " + " ".join(far[:5]) + r.stderr[-400:])
         r = run("export_onay_tables.py", "--out", d)
         check("tables", r.returncode == 0 and os.path.getsize(os.path.join(d, "tables.md")) > 300, r.stdout.strip())

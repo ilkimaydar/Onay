@@ -1,7 +1,7 @@
 """plan.py: from the SQL text of a write to the preview that is shown and to the test of a single changed row.
 
 A write is an UPDATE, DELETE or INSERT ... VALUES on one governed table with a primary key.
-classify() names its class (paper, Table II):
+classify() names its class (the table on the front page):
   row      condition and new values depend on the row alone
   first    the same with ORDER BY ... LIMIT n
   extreme  ... WHERE c = (SELECT MAX(c) FROM the same table [WHERE P]) [AND P]

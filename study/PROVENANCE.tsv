@@ -1,14 +1,16 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	38d89b1cf1c30d847a7c9a1c4795c5dd693130dfe158824983ff91c8176a56ef	changed: words
-README.md	0a4af8ec801272b03a2735ae156733e50294abc5c4254cd3a9669a04b6ccec42	front page of the experiments, written for the public repository
+README.md	c1aac814e04facb9254caca1d79fd8a67ab07e547730c164200987235c9593bd	front page of the experiments, written for the public repository
 code/exp/run_mb.py	f9c35938eda0643e3ad4e860d9e0df2cb6f448a456872ec130102fb0374a758b	words replaced in comments and texts, the program is the same
-code/recompute.py	e2047442382cf8c286d9683ade2256a4be8f1cf03a6f1b65dce2489485f8e7bd	words replaced in comments and texts, the program is the same
+code/recompute.py	1f02c0788d6b80b049d8e2f0442c66693f11cedab8ae48c3fb6a18df4cc7870e	words replaced in comments and texts, the program is the same
 code/verify_theory.py	4ca08d0c55a5527919eae79478a6bef6bbb321083c82eaf1353349a52bb5bd88	words replaced in comments and texts, the program is the same
+code/watch/plan.py	96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079	changed: words of a comment
 plan/PLAN.md	0b87aaba12a8be1115dcdd9002ed5261c18592a7dc97f9ab5c2f38bfa96e036a	words replaced in comments and texts, the program is the same
 plan/PLAN_ADDENDUM_R.md	6a90dbcc356cea3469cd3b3af656d60b066eaaf9a281439fb58481598ea1dd9e	words replaced in comments and texts, the program is the same
 plan/PLAN_ADDENDUM_R3.md	9161f70f114421fdc3becf8ddd1c1d7c37c639e2989fa737eba24b3fd6c281db	words replaced in comments and texts, the program is the same
 plan/PLAN_ADDENDUM_S.md	cba700a72024b16391c1d24cc2ba136029034f7e05bf8fef8949ed56f5fd5bdf	words replaced in comments and texts, the program is the same
-plan/PLAN_HASH.txt	b95631ca640af436f77babf00f4853c3d639477e277e4d52a97a84951631db9c	words replaced in comments and texts, the program is the same
+plan/PLAN_HASH.txt	cd30db929a5d8de06c4e7ea5f1016a88eb1d2763e6cd9e3a7df3c3e7cfbc4fa2	words replaced in comments and texts, the program is the same
 plan/PLAN_R4.md	3612f69f77c5962e48f5398482385e3605e9331fa86c52a990ffd3ff4550d924	words replaced in comments and texts, the program is the same
+plan/PLAN_R5.md	90280dda84cb326ccf838de201b26f8edc154a04c5a926e3ddb85f94f51c6b5a	words replaced in comments and texts, the program is the same
 plan/README.md	5c005d437a37cc82495d775adaa83abedf71c0b00b6b0350d8ca576160e27782	words replaced in comments and texts, the program is the same
-results/numbers.json	f9708da510c760b7fb73efaff013594b1553426ee37c09b577ac2411e8854174	changed: folder of this repository; the same; the same; the same; the same; the same; the same; the same
+results/numbers.json	3132bc80d230a5e7b2beda24312561d2dbba050ced2b31807d9595588257f83d	changed: folder of this repository; the same; the same; the same; the same; the same; the same; the same; the same

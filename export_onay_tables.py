@@ -109,7 +109,7 @@ def markdown(t):
     group = {c: g["head"] for g in t.get("groups") or [] for c in g["columns"]}
     heads = [f"{group[f]}: {h}" if f in group else h for h, f in zip(heads, fields)]
     esc = lambda s: str(s).replace("|", "\\|")                           # noqa: E731
-    out = [f"**{t['name']}** (`{t['source']}`)", "", "| " + " | ".join(map(esc, heads)) + " |", "|" + "---|" * len(heads)]
+    out = [f"**{t.get('title', t['name'])}** (`{t['source']}`)", "", "| " + " | ".join(map(esc, heads)) + " |", "|" + "---|" * len(heads)]
     out += ["| " + " | ".join(f"**{esc(v)}**" if b and v else esc(v) for v, b in row) + " |" for row in body]
     return "\n".join(out) + "\n"
 
@@ -122,8 +122,10 @@ def main():
     with open(os.path.join(SRC, "tables.json"), encoding="utf-8") as f:
         T = [t for t in json.load(f) if not a.only or t["name"] in a.only.split(",")]
     os.makedirs(a.out, exist_ok=True)
+    body = "\n".join(markdown(t) for t in T)
+    waits = " \"open\": this run was not finished when the version was made." if re.search(r"\| \**open\b", body) else ""
     with open(os.path.join(a.out, "tables.md"), "w", encoding="utf-8") as f:
-        f.write("# Our tables\nWritten by `export_onay_tables.py` from the files in this folder. \"open\": this run was not finished when the version was made.\n\n" + "\n".join(markdown(t) for t in T))
+        f.write(f"# Our tables\nWritten by `export_onay_tables.py` from the files in this folder.{waits}\n\n" + body)
     print(f"{len(T)} tables written to {os.path.relpath(a.out)}: tables.md")
 
 

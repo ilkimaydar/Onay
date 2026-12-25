@@ -21,6 +21,8 @@ def pyproject(p):
     if p["authors"]:
         L.append("authors = [" + ", ".join("{name = " + j(f"{a['given']} {a['family']}") + "}" for a in p["authors"]) + "]")
     L += [f"keywords = {j(p['keywords'])}", f"dependencies = {j(p['needs'])}", "", "[project.optional-dependencies]", f"dev = {j(p['dev'])}"]
+    if p.get("tested"):                                                  # exact versions, for a second run in the same surroundings; the package itself asks for lower bounds only, or nobody could install it beside other packages
+        L += ["tested = [" + ", ".join(j(f"{x}; python_version == '{v}'") for v, xs in p["tested"].items() for x in xs) + "]"]
     urls = [f"{k} = {j(at[a])}" for k, a in (("Homepage", "github"), ("Repository", "github"), ("Paper", "arxiv"), ("Demo", "space")) if at[a]]
     L += ["", "[project.urls]", *urls] if urls else []
     L += ["", "[tool.setuptools]", f"packages = {j(p['packages'])}"]

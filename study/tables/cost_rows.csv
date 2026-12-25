@@ -1,67 +1,171 @@
 engine,line,mode,previews,repetition,mean_us
-duckdb,touched previews again,rival,1,0,2942.195630782571
-duckdb,watching,watcher,1000,0,289256.83754546713
-duckdb,touched previews again,"rival, indexes",100,0,29874.29298946872
-duckdb,touched previews again,"rival, indexes",10,0,5422.309358965112
-duckdb,watching,watcher,10,0,5336.2490871770715
-duckdb,watching,watcher,1,0,2981.090420520652
-duckdb,touched previews again,"rival, indexes",1000,0,289710.3793636275
-duckdb,watching,watcher,100,0,28900.99989474852
-duckdb,touched previews again,"rival, indexes",1000,1,302592.95818185905
-duckdb,watching,watcher,1,1,2972.690241032092
-duckdb,touched previews again,"rival, indexes",100,1,29813.03436841029
-duckdb,touched previews again,"rival, indexes",10,1,5365.165266659506
-duckdb,watching,watcher,100,1,29639.56109474566
-duckdb,watching,watcher,10,1,5406.112882052091
-duckdb,touched previews again,rival,1,1,2957.406169237705
-duckdb,watching,watcher,1000,1,292709.17318186467
-duckdb,watching,watcher,1000,2,297444.0616363733
-duckdb,touched previews again,"rival, indexes",1000,2,285755.1643636808
-duckdb,watching,watcher,10,2,5375.733215385901
-duckdb,watching,watcher,100,2,30782.11402104037
-duckdb,touched previews again,"rival, indexes",100,2,29575.042789488896
-duckdb,touched previews again,"rival, indexes",10,2,5297.918302556308
-duckdb,touched previews again,rival,1,2,3091.651533323341
-duckdb,watching,watcher,1,2,2970.258923069662
-sqlite,watching,watcher,100,0,106.06270781187992
-sqlite,touched previews again,"rival, one",100,0,111.58139224870689
-sqlite,touched previews again,"rival, one",100,1,110.73164440573855
-sqlite,watching,watcher,100,1,106.71844065222743
-sqlite,watching,watcher,100,2,107.90916747372478
-sqlite,touched previews again,"rival, one",100,2,109.31098223489407
-sqlite,touched previews again,"rival, types",1000,0,876.1508823318618
-sqlite,watching,watcher,1000,0,831.5827025039691
-sqlite,touched previews again,"rival, types",1000,1,882.898615128099
-sqlite,watching,watcher,1000,1,843.2329680766723
-sqlite,touched previews again,"rival, types",1000,2,854.0707092497771
-sqlite,watching,watcher,1000,2,833.5026958018777
-sqlite,touched previews again,"rival, one",10,0,35.908499546707205
-sqlite,watching,watcher,10,0,34.76397419101464
-sqlite,touched previews again,"rival, one",10,1,35.099299649342015
-sqlite,watching,watcher,10,1,34.37689034638544
-sqlite,watching,watcher,10,2,33.51623591238647
-sqlite,touched previews again,"rival, one",10,2,35.33136478409019
-sqlite,touched previews again,"rival, types",1,0,25.77394106060171
-sqlite,watching,watcher,1,0,26.221886745851993
-sqlite,touched previews again,"rival, types",1,1,25.458301857231827
-sqlite,watching,watcher,1,1,25.812071330512882
-sqlite,watching,watcher,1,2,26.0622192090823
-sqlite,touched previews again,"rival, types",1,2,25.24701520969288
-sqlite,all previews again,run again,1,0,34417.28086799454
-sqlite,all previews again,run again,100,0,3781790.437999007
-sqlite,all previews again,run again,10,0,392265.7900014504
-duckdb,all previews again,"run again, indexes",10,0,56162.800538004376
-duckdb,all previews again,run again,100,0,534628.9277513279
-duckdb,all previews again,"run again, indexes",1,0,5504.994904156774
-sqlite,all previews again,run again,10,1,389775.73016503203
-sqlite,all previews again,run again,1,1,33582.58049067279
-sqlite,all previews again,run again,100,1,3986365.0879997294
-duckdb,all previews again,"run again, indexes",10,1,58245.14333380648
-duckdb,all previews again,"run again, indexes",1,1,6300.379617140241
-duckdb,all previews again,run again,100,1,513907.5095012231
-sqlite,all previews again,run again,1,2,31187.287724480546
-sqlite,all previews again,run again,10,2,415126.3870007824
-sqlite,all previews again,run again,100,2,3910746.4049957343
-duckdb,all previews again,"run again, indexes",1,2,5574.883541142851
-duckdb,all previews again,"run again, indexes",10,2,55869.808384159114
-duckdb,all previews again,run again,100,2,489422.39440075355
+duckdb,all previews again,"all, none",1,0,4182.466549985975
+duckdb,all previews again,"all, none",1,1,4503.143775008311
+duckdb,all previews again,"all, none",1,2,4739.015499990273
+duckdb,all previews again,"all, none",1,3,4811.004250018414
+duckdb,all previews again,"all, none",1,4,5030.3518250075285
+duckdb,all previews again,"all, none",10,0,47054.79519993787
+duckdb,all previews again,"all, none",10,1,47094.6036000214
+duckdb,all previews again,"all, none",10,2,50688.92400001914
+duckdb,all previews again,"all, none",10,3,49817.75710007241
+duckdb,all previews again,"all, none",10,4,49155.11049994166
+duckdb,all previews again,"all, none",100,0,415365.3767499463
+duckdb,all previews again,"all, none",100,1,418378.8337500118
+duckdb,all previews again,"all, none",100,2,430446.68774996354
+duckdb,all previews again,"all, none",100,3,431788.4802500771
+duckdb,all previews again,"all, none",100,4,456353.42324999324
+duckdb,all previews again,"all, none",1000,0,4300122.095000006
+duckdb,all previews again,"all, none",1000,1,4188038.364000022
+duckdb,all previews again,"all, none",1000,2,4158552.711000084
+duckdb,all previews again,"all, none",1000,3,4289791.422999997
+duckdb,all previews again,"all, none",1000,4,4344141.720999687
+duckdb,touched previews again,"touched, none",1,0,4174.1335589636155
+duckdb,touched previews again,"touched, none",1,1,4281.974779481364
+duckdb,touched previews again,"touched, none",1,2,4126.086635903611
+duckdb,touched previews again,"touched, none",1,3,4149.232482072525
+duckdb,touched previews again,"touched, none",1,4,4559.56056922822
+duckdb,touched previews again,"touched, none",10,0,7097.8908615357705
+duckdb,touched previews again,"touched, none",10,1,7158.636651287546
+duckdb,touched previews again,"touched, none",10,2,7239.266041031628
+duckdb,touched previews again,"touched, none",10,3,7909.922025623345
+duckdb,touched previews again,"touched, none",10,4,7607.639492303301
+duckdb,touched previews again,"touched, none",100,0,34453.36035789344
+duckdb,touched previews again,"touched, none",100,1,33610.16678947013
+duckdb,touched previews again,"touched, none",100,2,33278.81433683854
+duckdb,touched previews again,"touched, none",100,3,34189.59523159126
+duckdb,touched previews again,"touched, none",100,4,34240.70913682666
+duckdb,touched previews again,"touched, none",100,5,33925.347494732705
+duckdb,touched previews again,"touched, none",100,6,34486.243147361354
+duckdb,touched previews again,"touched, none",100,7,33728.41330527463
+duckdb,touched previews again,"touched, none",100,8,33099.84047368983
+duckdb,touched previews again,"touched, none",100,9,33850.64298946466
+duckdb,touched previews again,"touched, none",100,10,34542.469578960474
+duckdb,touched previews again,"touched, none",100,11,33994.96992630559
+duckdb,touched previews again,"touched, none",100,12,33860.493484225546
+duckdb,touched previews again,"touched, none",100,13,34570.556494731805
+duckdb,touched previews again,"touched, none",100,14,34976.0005894663
+duckdb,touched previews again,"touched, none",100,15,34561.833852642034
+duckdb,touched previews again,"touched, none",100,16,36001.29153685549
+duckdb,touched previews again,"touched, none",100,17,36125.169821030126
+duckdb,touched previews again,"touched, none",100,18,34058.71339998014
+duckdb,touched previews again,"touched, none",100,19,35459.11102104774
+duckdb,touched previews again,"touched, none",1000,0,366865.55654548353
+duckdb,touched previews again,"touched, none",1000,1,357582.81327269453
+duckdb,touched previews again,"touched, none",1000,2,358424.7867272552
+duckdb,touched previews again,"touched, none",1000,3,365178.82290908427
+duckdb,touched previews again,"touched, none",1000,4,365225.9059090697
+duckdb,watching,watcher,1,0,4212.879717944163
+duckdb,watching,watcher,1,1,4277.757112812162
+duckdb,watching,watcher,1,2,4360.756189744746
+duckdb,watching,watcher,1,3,4346.8833128267415
+duckdb,watching,watcher,1,4,4587.091061530839
+duckdb,watching,watcher,10,0,7307.768846152239
+duckdb,watching,watcher,10,1,7075.377661544152
+duckdb,watching,watcher,10,2,7246.994487180321
+duckdb,watching,watcher,10,3,7890.973374364526
+duckdb,watching,watcher,10,4,7576.689205134011
+duckdb,watching,watcher,100,0,33903.629094737356
+duckdb,watching,watcher,100,1,34053.514063160896
+duckdb,watching,watcher,100,2,33993.12687369705
+duckdb,watching,watcher,100,3,34175.583273700366
+duckdb,watching,watcher,100,4,33524.21893684167
+duckdb,watching,watcher,100,5,33717.739547371726
+duckdb,watching,watcher,100,6,33523.098431559396
+duckdb,watching,watcher,100,7,34219.85949472688
+duckdb,watching,watcher,100,8,34266.11930525915
+duckdb,watching,watcher,100,9,34488.42820001501
+duckdb,watching,watcher,100,10,33949.191536854225
+duckdb,watching,watcher,100,11,33482.52004211645
+duckdb,watching,watcher,100,12,34238.28641051075
+duckdb,watching,watcher,100,13,33722.74053684745
+duckdb,watching,watcher,100,14,34813.08141053169
+duckdb,watching,watcher,100,15,34013.28603158139
+duckdb,watching,watcher,100,16,35284.37550527375
+duckdb,watching,watcher,100,17,36024.802905271106
+duckdb,watching,watcher,100,18,35976.76356842528
+duckdb,watching,watcher,100,19,33538.02201054829
+duckdb,watching,watcher,1000,0,354686.5829090703
+duckdb,watching,watcher,1000,1,351125.100545439
+duckdb,watching,watcher,1000,2,354181.78954544355
+duckdb,watching,watcher,1000,3,361961.3163636421
+duckdb,watching,watcher,1000,4,399343.1400000108
+sqlite,all previews again,"all, one",1,0,47.24999997165469
+sqlite,all previews again,"all, one",1,1,49.93347498043477
+sqlite,all previews again,"all, one",1,2,45.329999989007774
+sqlite,all previews again,"all, one",1,3,47.25127500364579
+sqlite,all previews again,"all, one",1,4,52.47130002317135
+sqlite,all previews again,"all, types",10,0,2349.1956249813484
+sqlite,all previews again,"all, types",10,1,2449.4314749972546
+sqlite,all previews again,"all, types",10,2,2308.7715750136795
+sqlite,all previews again,"all, types",10,3,2396.416025032977
+sqlite,all previews again,"all, types",10,4,2369.069550002223
+sqlite,all previews again,"all, types",100,0,15531.557899998916
+sqlite,all previews again,"all, types",100,1,16135.673300004783
+sqlite,all previews again,"all, types",100,2,16019.900999958736
+sqlite,all previews again,"all, types",100,3,16460.178199940856
+sqlite,all previews again,"all, types",100,4,16779.092900014803
+sqlite,all previews again,"all, types",1000,0,150917.50350006807
+sqlite,all previews again,"all, types",1000,1,148360.25299996437
+sqlite,all previews again,"all, types",1000,2,155021.08000009684
+sqlite,all previews again,"all, types",1000,3,152375.74499985838
+sqlite,all previews again,"all, types",1000,4,151108.75899995334
+sqlite,touched previews again,"touched, one",1,0,27.607180792616234
+sqlite,touched previews again,"touched, one",1,1,27.778862231812248
+sqlite,touched previews again,"touched, one",1,2,27.784251725070487
+sqlite,touched previews again,"touched, one",1,3,27.674744571914996
+sqlite,touched previews again,"touched, one",1,4,27.706174189043868
+sqlite,touched previews again,"touched, one",10,0,38.11620310242132
+sqlite,touched previews again,"touched, one",10,1,38.6904197105447
+sqlite,touched previews again,"touched, one",10,2,38.781145470367456
+sqlite,touched previews again,"touched, one",10,3,38.23687613590722
+sqlite,touched previews again,"touched, one",10,4,38.72974037111762
+sqlite,touched previews again,"touched, one",100,0,115.0737736084776
+sqlite,touched previews again,"touched, one",100,1,127.02862201388974
+sqlite,touched previews again,"touched, one",100,2,118.43722789321313
+sqlite,touched previews again,"touched, one",100,3,118.79991794794626
+sqlite,touched previews again,"touched, one",100,4,120.23598599255133
+sqlite,touched previews again,"touched, types",1000,0,920.7505983199133
+sqlite,touched previews again,"touched, types",1000,1,997.8357596675105
+sqlite,touched previews again,"touched, types",1000,2,982.9808773102137
+sqlite,touched previews again,"touched, types",1000,3,898.0869394942885
+sqlite,touched previews again,"touched, types",1000,4,926.0630840394352
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",1,0,29.14081230454562
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",1,1,28.96393967078176
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",1,2,28.931448223434046
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",1,3,28.856269535862758
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",1,4,29.448265833025857
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",10,0,97.76018909569498
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",10,1,99.35840049934825
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",10,2,99.64680149931573
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",10,3,99.49577438353539
+sqlite,"touched previews again, with the upkeep of its indexes","touched, none",10,4,102.85557098722256
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",100,0,180.45676084998678
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",100,1,192.41160925539896
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",100,2,183.82021513472233
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",100,3,184.18290518945545
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",100,4,185.61897323406055
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",1000,0,1409.6589889203676
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",1000,1,1405.3582006909865
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",1000,2,1390.1847704366426
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",1000,3,1415.2417132863281
+sqlite,"touched previews again, with the upkeep of its indexes","touched, one",1000,4,1425.8111132837657
+sqlite,watching,watcher,1,0,28.407141670699644
+sqlite,watching,watcher,1,1,28.170060030496952
+sqlite,watching,watcher,1,2,27.70163211651856
+sqlite,watching,watcher,1,3,28.6112133062784
+sqlite,watching,watcher,1,4,27.48028284346263
+sqlite,watching,watcher,10,0,36.374061931038625
+sqlite,watching,watcher,10,1,36.089973886935155
+sqlite,watching,watcher,10,2,36.32485312723049
+sqlite,watching,watcher,10,3,37.79668904253126
+sqlite,watching,watcher,10,4,39.19919519681496
+sqlite,watching,watcher,100,0,110.63094233872633
+sqlite,watching,watcher,100,1,111.04454271484545
+sqlite,watching,watcher,100,2,112.53174546523778
+sqlite,watching,watcher,100,3,112.57722464007117
+sqlite,watching,watcher,100,4,113.29425803550652
+sqlite,watching,watcher,1000,0,862.502700846096
+sqlite,watching,watcher,1000,1,868.1654857156457
+sqlite,watching,watcher,1000,2,872.3218806615845
+sqlite,watching,watcher,1000,3,913.3426605009898
+sqlite,watching,watcher,1000,4,880.6029815190902

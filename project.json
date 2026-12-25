@@ -1,7 +1,7 @@
 {
  "name": "Onay",
  "package": "onay",
- "summary": "tells you when the preview of a database change that you are reading is no longer true",
+ "summary": "tells a person at once when the preview of a database change by an AI agent is no longer true",
  "version": "0.1.0",
  "year": 2026,
  "license": "MIT",
@@ -44,6 +44,22 @@
   "arxiv": "",
   "doi_preprint": "",
   "doi_software": "",
-  "space": "https://huggingface.co/spaces/ilkimaydar/Onay-demo"
+  "space": ""
+ },
+ "tested": {
+  "3.10": [
+   "sqlglot==30.41.0",
+   "matplotlib==3.10.9",
+   "pytest==9.2.0",
+   "hypothesis==6.168.5",
+   "numpy==2.2.6"
+  ],
+  "3.13": [
+   "sqlglot==30.41.0",
+   "matplotlib==3.11.2",
+   "pytest==9.1.1",
+   "hypothesis==6.170.17",
+   "numpy==2.5.3"
+  ]
  }
 }

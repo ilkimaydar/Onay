@@ -10,16 +10,17 @@
    },
    {
     "field": "watch_new",
-    "head": "new"
+    "head": "new rows"
    },
    {
     "field": "watch_both",
-    "head": "both"
+    "head": "old and new"
    }
   ],
   "rules_after": {
    "field": "block"
-  }
+  },
+  "title": "does the log alone tell whether the preview still holds?"
  },
  {
   "name": "signals",
@@ -65,7 +66,8 @@
   ],
   "rename": {
    "watcher": "**Watcher (ours)**"
-  }
+  },
+  "title": "how often a signal misses a changed preview or raises a false alarm, percent"
  },
  {
   "name": "held",
@@ -104,7 +106,8 @@
   ],
   "rules_after": {
    "field": "engine"
-  }
+  },
+  "title": "what SQLite and DuckDB do while a person reads the preview"
  },
  {
   "name": "reach",
@@ -132,9 +135,10 @@
    },
    {
     "field": "log",
-    "head": "Exact"
+    "head": "Suffice"
    }
-  ]
+  ],
+  "title": "conditions of real change statements, and how many of them our watcher covers"
  },
  {
   "name": "counterexamples print",
@@ -147,8 +151,8 @@
    },
    {
     "field": "log",
-    "head": "Log",
-    "align": "p"
+    "head": "Rows in the log",
+    "align": "l"
    },
    {
     "field": "a",
@@ -165,7 +169,8 @@
     "head": "Same write in both",
     "align": "p"
    }
-  ]
+  ],
+  "title": "one log, two starts: in one the preview still holds, in the other it does not"
  },
  {
   "name": "previews",
@@ -178,16 +183,17 @@
    },
    {
     "field": "keep_new",
-    "head": "new"
+    "head": "new rows"
    },
    {
     "field": "keep_both",
-    "head": "both"
+    "head": "old and new"
    }
   ],
   "rules_after": {
    "field": "block"
-  }
+  },
+  "title": "is the log alone enough to bring the preview up to date?"
  },
  {
   "name": "expectations",
@@ -211,7 +217,8 @@
     "field": "held",
     "head": "Held"
    }
-  ]
+  ],
+  "title": "what we expected, and what came"
  },
  {
   "name": "variants",
@@ -273,7 +280,8 @@
      "moz_3"
     ]
    }
-  ]
+  ],
+  "title": "share of previews that are out of date after a waiting time, for four ways to count, percent"
  },
  {
   "name": "moments",
@@ -315,7 +323,8 @@
      "moz_near"
     ]
    }
-  ]
+  ],
+  "title": "the same over the whole history and in the 90 days around each write"
  },
  {
   "name": "rival",
@@ -384,41 +393,127 @@
      "r_p99"
     ]
    }
-  ]
+  ],
+  "title": "microseconds after a commit: our watcher, and asking only the touched previews again"
  },
  {
   "name": "indexes",
   "source": "indexes.csv",
   "columns": [
    {
+    "field": "way",
+    "head": "Way",
+    "merge": true,
+    "align": "p"
+   },
+   {
     "field": "kind",
-    "head": "Way and indexes",
+    "head": "Indexes",
     "align": "p"
    },
    {
     "field": "n1",
-    "head": "1 preview"
+    "head": "1"
    },
    {
     "field": "n10",
-    "head": "10 previews"
+    "head": "10"
    },
    {
     "field": "n100",
-    "head": "100 previews"
+    "head": "100"
    },
    {
     "field": "n1000",
-    "head": "1,000 previews"
+    "head": "1,000"
    },
    {
     "field": "indexes",
-    "head": "Indexes for 100 previews"
+    "head": "indexes"
    },
    {
     "field": "write",
-    "head": "Write with 100 previews"
+    "head": "write"
+   },
+   {
+    "field": "indexes1000",
+    "head": "indexes"
+   },
+   {
+    "field": "write1000",
+    "head": "write"
    }
-  ]
+  ],
+  "rules_after": {
+   "field": "way"
+  },
+  "groups": [
+   {
+    "head": "After the commit, by open previews",
+    "columns": [
+     "n1",
+     "n10",
+     "n100",
+     "n1000"
+    ]
+   },
+   {
+    "head": "100 previews",
+    "columns": [
+     "indexes",
+     "write"
+    ]
+   },
+   {
+    "head": "1,000 previews",
+    "columns": [
+     "indexes1000",
+     "write1000"
+    ]
+   }
+  ],
+  "title": "the same with other indexes on the table"
+ },
+ {
+  "name": "earlier",
+  "source": "earlier.csv",
+  "columns": [
+   {
+    "field": "engine",
+    "head": "Engine",
+    "merge": true
+   },
+   {
+    "field": "time",
+    "head": "Time",
+    "align": "p"
+   },
+   {
+    "field": "previews",
+    "head": "Open previews"
+   },
+   {
+    "field": "run",
+    "head": "Earlier run",
+    "align": "p"
+   },
+   {
+    "field": "earlier",
+    "head": "Earlier"
+   },
+   {
+    "field": "here",
+    "head": "Here"
+   },
+   {
+    "field": "ratio",
+    "head": "Ratio",
+    "format": ".2f"
+   }
+  ],
+  "rules_after": {
+   "field": "engine"
+  },
+  "title": "the same measurements in an earlier run"
  }
 ]

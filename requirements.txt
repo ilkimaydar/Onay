@@ -1,4 +1,5 @@
-# the exact versions with which all checks of this repository passed (Python 3.13, Linux). For another version of Python: pip install ".[dev]", which takes what fits
+# the exact versions with which all checks of this repository passed (Python 3.13, Linux); pip install ".[tested]" takes the same, or the ones for Python 3.10.
+# For another version of Python: pip install ".[dev]", which takes what fits
 sqlglot==30.41.0
 matplotlib==3.11.2
 pytest==9.1.1

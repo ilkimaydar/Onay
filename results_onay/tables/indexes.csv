@@ -1,6 +1,9 @@
-kind,n1,n10,n100,n1000,indexes,write
-"watcher, no index",26,34,107,834,0,70
-no index,27,91,602,"8,957",0,71
-one on each column,35,117,899,"11,648",9,202
-one combined,25,35,111,"1,268",1,121
-one combined for each type,25,37,131,876,9,629
+way,kind,n1,n10,n100,n1000,indexes,write,indexes1000,write1000
+watcher,no index,28,36,113,872,0,80,0,80
+touched previews again,no index,29,99,652,"9,568",0,80,0,80
+touched previews again,one on each column,38,127,946,"12,336",9,242,9,242
+touched previews again,one combined,28,39,119,"1,344",1,146,1,146
+touched previews again,one combined for each type,28,43,137,926,9,740,12,"1,029"
+all previews again,no index,"29,975","361,298","3,611,751",not run,0,80,0,80
+all previews again,one combined,47,"23,704","237,222","2,028,521",1,146,1,146
+all previews again,one combined for each type,48,"2,369","16,136","151,109",9,740,12,"1,029"

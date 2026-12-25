@@ -111,3 +111,31 @@ Settings in which the ways gave different notices: 0. All repetitions complete.
 SQLite, mean time per change, watcher against the fastest rival, 1 / 10 / 100 / 1,000 previews: 26 / 34 / 107 / 834 against 25 / 35 / 111 / 876 microseconds (one combined index up to 100 previews, twelve for 1,000). Without an index 27 / 91 / 602 / 8,957, as in CP5-R1.
 F = 1.04: second line of the table of the plan. The factors 5.7 and 10.9 leave the text; the combined indexes add 51 microseconds (one index, 100 previews) and 1,071 (twelve, 1,000 previews) to each write.
 DuckDB, 100 previews: rival 0.47 times the watcher by the medians, outside 0.8 to 1.25. Single repetitions, watcher 30, 67, 77 against 30, 39, 31 milliseconds; in CP5-R1 all lie between 29 and 31. The text says "in four of six repetitions, the watcher longer in two", the supplement gives the times.
+
+## 2026-12-25T06:26:59Z  the repair step: plan R5 (all times of the section on cost in one run), before the job was filed
+90280dda84cb326ccf838de201b26f8edc154a04c5a926e3ddb85f94f51c6b5a  PLAN_R5.md
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  jobs/CP5-R5/exp/bugs.py
+5df53f746124659d419e55cdf1a8abf1431925f56ca97a1714f24a9d17eaa3d3  jobs/CP5-R5/exp/run_combined.py
+0818375dfff9ebd01c483d41e87903cecb348def688274b391a9696106ad11a8  jobs/CP5-R5/exp/run_cost.py
+51ed8d9ac9ebe8bde253e9fafea268f22ea4ac5e7524826a2a8092589e839b71  jobs/CP5-R5/exp/run_repeat.py
+2e84f746323ce269e72322ecf623e024b8b90679917ba6b16c8228b04ead6aa7  jobs/CP5-R5/exp/run_rival.py
+4628e7258c797f6b41a69c596acb478f4cb37db298b19acceb2e48aaa7074120  jobs/CP5-R5/exp/toy.py
+c9a72c2fefc91875add1e99362a3b5ed55ad853403d5cdb72d4759f724f1de11  jobs/CP5-R5/job.sh
+a2cc0eae62c7607a7e3789881d0024b17710b28e4590373b8990b929bb8883ac  jobs/CP5-R5/tests/test_combined.py
+48d267ffb0b553ed5b1dac6db405da28cdef4a80145261ceb03866d797e0e27a  jobs/CP5-R5/tests/test_repeat.py
+0bb1c9e061f0976c0d447fe9687c3dddeadd476f2ed1d88583cc61e683539f1e  jobs/CP5-R5/watch/__init__.py
+8b1a6976b4f8094059fbb7df3ebf7f1d2f902eb10cc8ad2cca70d689dc1e42f8  jobs/CP5-R5/watch/hosts.py
+96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079  jobs/CP5-R5/watch/plan.py
+d21e89b0c2aab586a3e5ad7a9ae38c2c857aaab653ce8a538ec85940ce0a364f  jobs/CP5-R5/watch/service.py
+29758b17cde95625be13268170d48e5e688ce33d0300fb5ae9ce34a4e9c5d78d  jobs/CP5-R5/watch/watcher.py
+
+## 2026-12-25T06:59:41Z  the repair step: CP5-R5 is back (return code 0, 1226 s, machine E alone, AMD EPYC 7B12), read off by PLAN_R5.md
+Five whole rounds, 300 repetitions, no two ways with different notices. No repetition of any setting above 1.25 times its median, no fixed piece of work in DuckDB above it (1 of 301 in Python).
+Point 1: DuckDB, 100 previews, 20 repetitions each: watcher 34.0 milliseconds [33.5, 36.0], rival 34.2 [33.1, 36.1], q = 0.995: about the same time; the two old repetitions (1.7 and 2.5 times) stay in the article.
+Point 2: no slow repetition came back; the cause is not proven, the supplement says so.
+Point 3: F = 1.06 with 100 previews, 1.06 with 1,000: about as fast.
+Point 4: all previews again with 100 previews: 16.1 milliseconds with nine combined indexes (237 with one, 3.6 seconds with none). Against such a run every ten seconds watching is cheaper only up to 14 changes per second (3,200 without indexes), DuckDB 1.3. The article prints this; the 3,600 of CP5-S3 are out.
+Point 5: log 45 microseconds, one combined index 65, twelve 949, nine 660, all differences of means over the same 8,000 changes.
+Point 6: values that differ from an earlier run by more than a factor of 1.25 stand in the supplement (DuckDB with 1 and 10 previews, one combined index, fingerprints, the write without the log).
+Whoever starts the run typed one status command at 06:36:09Z; the first measured repetition began at 06:37:13Z. No repetition was touched, the run is not repeated.
+93ab2c327fa06c07d7fa30550bd0f62d90572bf8bd88b218b0f30793ca1633ec  results/CP5-R5/result.json
