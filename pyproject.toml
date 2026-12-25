@@ -21,6 +21,7 @@ tested = ["sqlglot==30.41.0; python_version == '3.10'", "matplotlib==3.10.9; pyt
 [project.urls]
 Homepage = "https://github.com/ilkimaydar/Onay"
 Repository = "https://github.com/ilkimaydar/Onay"
+Demo = "https://huggingface.co/spaces/ilkimaydar/Onay-demo"
 
 [tool.setuptools]
 packages = ["onay"]

@@ -2,7 +2,7 @@
 
 `data_files.csv` lists every file that our runs have fetched, with its size in bytes (where the source states it) and its SHA-256 as our runs read it. The programs print both again at every run.
 
-| Data in the manuscript | Source | What is fetched | Licence | Where the licence stands |
+| Data in our experiments | Source | What is fetched | Licence | Where the licence stands |
 |---|---|---|---|---|
 | Bulk writes: Eclipse and Mozilla bug trackers | A. Lamkanfi, J. Perez, S. Demeyer, The Eclipse and Mozilla defect tracking dataset, MSR 2013; `https://github.com/ansymo/msr2013-bug_dataset`, commit f5084232f88b1b92d60c8492be5f0737fac320f7, folder `data/v02` | one archive of 180 MB; 22 JSON files are read (the list of people in copy is not) | the repository states no licence; its authors offer the data for research and ask to be cited | README of the repository |
 | Voted edits: MusicBrainz | MetaBrainz Foundation, `https://data.metabrainz.org/pub/musicbrainz/data/fullexport/`, file `mbdump-edit.tar.bz2` of the export named in `results/CP5-S2/result.json` | 17.5 GB as a stream, or its first part; nothing is stored but counts | CC BY-NC-SA 3.0 | https://musicbrainz.org/doc/MusicBrainz_Database/Download |

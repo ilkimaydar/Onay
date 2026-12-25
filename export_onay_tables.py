@@ -49,9 +49,17 @@ def shown(v, rule, scale=1.0):
 
 
 def keep(row, where):
+    """where: {column: value, list of values, or {"not": value}, {"min": number}, {"max": number}}"""
+    def same(a, b):
+        x, y = number(a), number(b)
+        return x == y if x is not None and y is not None else str(a) == str(b)
     for k, want in (where or {}).items():
-        v = row.get(k)
-        if str(v) not in [str(w) for w in (want if isinstance(want, list) else [want])] and not (number(v) is not None and number(v) == number(want if not isinstance(want, list) else None)):
+        v, n = row.get(k), number(row.get(k))
+        if isinstance(want, dict):
+            good = not ("not" in want and same(v, want["not"])) and all(k_ not in want or (n is not None and (n >= want[k_] if k_ == "min" else n <= want[k_])) for k_ in ("min", "max"))
+        else:
+            good = any(same(v, w) for w in (want if isinstance(want, list) else [want]))
+        if not good:
             return False
     return True
 
@@ -61,6 +69,8 @@ def build(t):
     with open(os.path.join(SRC, t["source"]), encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f)) if t["source"].endswith(".csv") else json.load(f)
     rows = [r for r in rows if keep(r, t.get("where"))]
+    if not rows:
+        raise SystemExit(f"{t['name']}: no row of {t['source']} fits {t.get('where')}")
     if t.get("sort"):
         k = t["sort"].lstrip("-")
         rows.sort(key=lambda r: (number(r[k]) is None, number(r[k]) if number(r[k]) is not None else str(r[k])), reverse=t["sort"].startswith("-"))

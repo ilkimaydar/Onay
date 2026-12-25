@@ -1,5 +1,6 @@
 """python -m pytest tests: the notice against the statement itself. After every write of somebody else the proposed statement runs on a copy of the database; a preview holds exactly as long as this
-gives the same rows with the same old and new values as at the start. Statements, tables and writes are drawn by hypothesis, NULL among the values."""
+gives the same rows with the same old and new values as at the start. Statements, tables and writes are drawn by hypothesis, NULL among the values. Every class of preview
+that the log alone decides is compared with a new run of the whole preview."""
 import random
 import re
 import sqlite3
@@ -10,6 +11,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from onay import Approvals, Plan, Refused
+from onay.hosts import SQLiteHost, Watch
 
 COLUMNS = ["id", "owner", "status", "votes"]
 SCHEMA = {"bug": ("id", COLUMNS)}
@@ -71,6 +73,7 @@ def test_the_notice_comes_exactly_when_the_effect_changes(proposed, seed):
         others.executemany("INSERT INTO bug VALUES (?,?,?,?)", start)
         desk = Approvals(path, SCHEMA)
         shown = {desk.propose(sql)[0]: (sql, effect(others, sql)[0]) for sql in proposed}
+        assert list(shown) == [str(k) for k in range(1, len(proposed) + 1)]
         says = dict.fromkeys(shown, True)
         for _ in range(12):
             somebody_writes(g, others, start)
@@ -89,7 +92,66 @@ def test_the_notice_comes_exactly_when_the_effect_changes(proposed, seed):
         others.close()
 
 
+TWO = {"bug": ("id", ["id", "owner", "status", "votes"]), "person": ("id", ["id", "name"])}
+CLASSES = {"UPDATE bug SET votes = votes + 1 WHERE votes < 3": "row", "DELETE FROM bug WHERE NOT (votes > 1) OR status IS NULL": "row", "DELETE FROM bug WHERE owner = 'Ann' ORDER BY votes, id LIMIT 2": "first",
+           "UPDATE bug SET status = 'closed' WHERE status = 'open' ORDER BY votes DESC LIMIT 2": "first", "DELETE FROM bug ORDER BY owner DESC, votes, id DESC LIMIT 1": "first", "DELETE FROM bug LIMIT 0": "first",
+           "DELETE FROM bug WHERE votes = (SELECT MIN(votes) FROM bug WHERE status = 'open') AND status = 'open'": "extreme",
+           "DELETE FROM bug WHERE votes = (SELECT MAX(votes) FROM bug)": "extreme", "DELETE FROM bug WHERE owner = (SELECT name FROM person WHERE id = 1)": "lookup",
+           "DELETE FROM bug WHERE owner IN (SELECT name FROM person WHERE id < 3)": "chain", "UPDATE bug SET votes = 0 WHERE owner NOT IN (SELECT name FROM person)": "chain",
+           "DELETE FROM bug WHERE NOT EXISTS (SELECT 1 FROM person WHERE person.name = bug.owner)": "chain",
+           "DELETE FROM bug WHERE id IN (SELECT b.id FROM bug b JOIN person p ON b.owner = p.name WHERE b.votes > 1) OR status = 'closed'": "chain", "INSERT INTO bug (id, owner, status, votes) VALUES (2, 'Cy', 'open', 1)": "row"}
+bugs = st.tuples(st.sampled_from(OWNER), st.sampled_from([*STATUS, None]), st.sampled_from([0, 1, 2, 3, None]))
+writes = st.one_of(st.tuples(st.just("bug"), st.integers(1, 4), st.one_of(st.none(), bugs)), st.tuples(st.just("person"), st.integers(1, 3), st.one_of(st.none(), st.sampled_from(OWNER).map(lambda n: (n,)))))
+
+
+@settings(max_examples=250, deadline=None)
+@given(st.lists(st.sampled_from(sorted(CLASSES)), min_size=1, max_size=3, unique=True), st.lists(writes, max_size=6), st.lists(writes, min_size=1, max_size=8), st.booleans())
+def test_every_class_of_preview_equals_brute_force(proposed, before, after, old_rows_too):
+    """the watcher reads changed rows only; the slow answer computes the whole preview again after every write. With the old rows in the log one number per preview is enough"""
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.executescript("PRAGMA recursive_triggers = ON; CREATE TABLE bug(id INTEGER PRIMARY KEY, owner TEXT, status TEXT, votes INT); CREATE TABLE person(id INTEGER PRIMARY KEY, name TEXT);")
+
+    def write(table, key, row):
+        db.execute(f"DELETE FROM {table} WHERE id = ?", (key,))
+        if row is not None:
+            db.execute(f"INSERT INTO {table} VALUES (?{', ?' * len(row)})", (key, *row))
+    for w in before:
+        write(*w)
+    host = SQLiteHost(db, TWO, old_rows_too)
+    for table in TWO:
+        host.govern(table)
+    slow = lambda sql: sorted(Plan(sql, TWO).preview(host.run)[0], key=repr)
+    watch, shown = Watch(host, sums=old_rows_too), {}
+    for number, sql in enumerate(proposed):
+        plan = Plan(sql, TWO)
+        assert plan.exact and plan.cls == CLASSES[sql]
+        watch.add(number, plan, plan.preview(host.run)[1])
+        shown[number] = sql, slow(sql)
+    for k, w in enumerate(after):
+        if k == 3 and len(shown) > 1:                                     # nobody waits for this one any more; the others go on
+            watch.drop(0)
+            del shown[0]
+        write(*w)
+        watch.step()
+        for number, (sql, at_first) in shown.items():
+            assert watch.open[number][2].holds == (slow(sql) == at_first), (sql, w)
+
+
+@pytest.mark.parametrize("words", [["none.db", "{"], ["none.db", '{"bug": ["id", ["id"]]}'], ["none.db"]])
+def test_the_command_refuses_what_it_cannot_serve(words, monkeypatch, capsys):
+    from onay.__main__ import main
+    monkeypatch.setattr("sys.argv", ["onay", *words])
+    with pytest.raises(SystemExit) as stop:
+        main()
+    assert stop.value.code == 2 and "error" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("sql", ["UPDATE bug SET votes = RANDOM()", "DELETE FROM bug WHERE RANDOM() > 0", "SELECT * FROM bug", "DROP TABLE bug", "UPDATE pet SET owner = 'Ann'"])
 def test_a_statement_that_cannot_be_previewed_is_refused(sql):
     with pytest.raises((Refused, ValueError)):
         Plan(sql, SCHEMA)
+
+
+def test_the_self_test_passes():
+    from onay import selftest
+    assert selftest.main() == 0

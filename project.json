@@ -44,7 +44,7 @@
   "arxiv": "",
   "doi_preprint": "",
   "doi_software": "",
-  "space": ""
+  "space": "https://huggingface.co/spaces/ilkimaydar/Onay-demo"
  },
  "tested": {
   "3.10": [

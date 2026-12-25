@@ -9,6 +9,7 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 [![verification](https://github.com/ilkimaydar/Onay/actions/workflows/ci.yml/badge.svg)](https://github.com/ilkimaydar/Onay/actions/workflows/ci.yml)
 [![Quickstart in Colab](https://img.shields.io/badge/Colab-Quickstart-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Onay/blob/main/Onay_Quickstart.ipynb)
 [![Benchmarks in Colab](https://img.shields.io/badge/Colab-Benchmarks-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Onay/blob/main/Onay_Benchmarks.ipynb)
+[![Demo](https://img.shields.io/badge/Hugging_Face-Demo-FFD21E)](https://huggingface.co/spaces/ilkimaydar/Onay-demo)
 <!-- end -->
 
 **Onay** (Turkish for "approval") is for people who approve what AI agents want to write into a database. An agent proposes an UPDATE, DELETE or INSERT, a person reads a preview of its effect and decides, perhaps hours later. Meanwhile others go on writing. Onay says at once when the preview has stopped being true, which row differs, and when it is true again.
@@ -17,6 +18,8 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 
 1. **An exact notice from the log** (`Approvals.news`). After every transaction the watcher looks at the changed rows alone, never at the table. For previews that list their rows it needs only the new values from the log. For which previews this is possible can be proved, and the package says for each statement whether it is one of them.
 2. **The check at the end stays** (`Approvals.approve`). The preview is computed again inside the transaction that writes. If it is not the one that was shown, nothing is written.
+
+**Older work.** Warning a reader early is an old idea. A display lock (Stathatos and others, 1996, [doi 10.1109/ICDE.1996.492211](https://doi.org/10.1109/ICDE.1996.492211)) reports each change of an object that stands on a screen, after the commit or already when a writer asks for the lock. Crystal (Brun and others, 2013, [doi 10.1109/TSE.2013.28](https://doi.org/10.1109/TSE.2013.28)) tries merges in the background and tells developers about conflicts. Onay checks everything that was shown, so it also reports a row that newly meets the condition, and it stays quiet when a column outside the listing changes. The mathematics behind the test is a textbook fact about rectangles in communication complexity, and keeping rows of other tables next to a result is known from auxiliary views (Quass and others, 1996, [doi 10.1109/PDIS.1996.568677](https://doi.org/10.1109/PDIS.1996.568677)).
 
 ## Installation and quick start
 
@@ -107,7 +110,7 @@ How long do approvals wait, and how often does the data change under them? We to
 
 * **Minutes are safe, days are not.** In both trackers no preview with a condition was overtaken within one minute. After one day it was 19 percent in Eclipse and 25 percent in Mozilla, after a week 39 and 42 percent. With the waits of today's coding agents it would have been one to three percent. We count changes by other persons only.
 * **Votes.** Of 2,456,840 edits, 1.3 percent were overtaken before the vote was over, and in 47 percent of these cases a quarter of the wait or more was still ahead.
-* **What other signals miss.** The versions of the listed rows miss 39 percent (Eclipse) and 40 percent (Mozilla) of the previews that are outdated after a day, because a row that enters the selection was never listed. A notice at each write that falls under the condition misses none and is wrong for 4 and 5 percent of the previews that still hold. The watcher made no error in 348,144 comparisons with a new run of the preview.
+* **What other signals miss.** The versions of the listed rows, which is what a display lock reports, miss 39 percent (Eclipse) and 40 percent (Mozilla) of the previews that are outdated after a day, because a row that enters the selection was never listed. A notice at each write that falls under the condition misses none and is wrong for 4 and 5 percent of the previews that still hold. The watcher made no error in 348,144 comparisons with a new run of the preview.
 * **Reach.** The new values in the log are enough for 93 percent of 6,102 generated UPDATE and DELETE statements, and for 97 percent if the preview records the rows that were found in other tables.
 
 What one change costs in SQLite, in microseconds, on a table of 388,806 bugs:
