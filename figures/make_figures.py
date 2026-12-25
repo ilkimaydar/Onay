@@ -128,9 +128,9 @@ def cost():
         w = D["cost"]["write"][e]; ax.axhline(w, color=SOFT, lw=1.0, ls=(0, (4, 2)), zorder=2); ax.text(3700, w * 0.78, "the write itself", ha="right", va="top", fontsize=8, color=SOFT)
     axs[0].set_ylabel("Mean time per change")
     for ax, x, y in zip(axs, (6.6, 0.72), (300, 1.1e3)): ax.text(0.72, 1.2e6, "all previews\nagain", ha="left", va="center", fontsize=8, color=green); ax.text(x, y, "watching", ha="left", va="center", fontsize=8, color=blue)
-    H = dict(zip(*axs[0].get_legend_handles_labels()[::-1])); fig.legend([H[names[1]], H[more]], ["touched previews again", "with the upkeep of its indexes"], loc="outside upper center", ncol=2, fontsize=8, columnspacing=1.2, handlelength=1.0, handletextpad=0.4)
+    H = dict(zip(*axs[0].get_legend_handles_labels()[::-1])); fig.legend([H[names[1]], H[more]], ["affected previews again", "with the upkeep of its indexes"], loc="outside upper center", ncol=2, fontsize=8, columnspacing=1.2, handlelength=1.0, handletextpad=0.4)
     for ax, l in zip(axs, "ab"): named(ax, l)
-    fs.save(fig, out("cost"), data=L, alt="Mean time after each commit against the number of open previews, in SQLite and DuckDB, for watching, for running only the touched previews again, alone and with the upkeep of its indexes, and for running every preview again. Watching and the touched previews take the same time; with the upkeep of its indexes the second way costs more.")
+    fs.save(fig, out("cost"), data=L, alt="Mean time after each commit against the number of open previews, in SQLite and DuckDB, for watching, for running only the affected previews again, alone and with the upkeep of its indexes, and for running every preview again. Watching and the affected previews take the same time; with the upkeep of its indexes the second way costs more.")
 
 
 if __name__ == "__main__":

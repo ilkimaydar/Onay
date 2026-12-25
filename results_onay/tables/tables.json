@@ -20,6 +20,9 @@
   "rules_after": {
    "field": "block"
   },
+  "rename": {
+   "the second block without what it records": "second block, values or rows not shown"
+  },
   "title": "does the log alone tell whether the preview still holds?"
  },
  {
@@ -107,6 +110,9 @@
   "rules_after": {
    "field": "engine"
   },
+  "rename": {
+   "commits the outdated view": "commits though outdated"
+  },
   "title": "what SQLite and DuckDB do while a person reads the preview"
  },
  {
@@ -138,6 +144,9 @@
     "head": "Suffice"
    }
   ],
+  "rename": {
+   "rows or value of an inner selection, recorded": "rows or value of a subquery, recorded"
+  },
   "title": "conditions of real change statements, and how many of them our watcher covers"
  },
  {
@@ -193,6 +202,9 @@
   "rules_after": {
    "field": "block"
   },
+  "rename": {
+   "the second block without what it records": "second block, values or rows not shown"
+  },
   "title": "is the log alone enough to bring the preview up to date?"
  },
  {
@@ -218,6 +230,7 @@
     "head": "Held"
    }
   ],
+  "rename": {},
   "title": "what we expected, and what came"
  },
  {
@@ -370,7 +383,7 @@
    },
    {
     "field": "touched",
-    "head": "Touching a preview"
+    "head": "Affecting a preview"
    }
   ],
   "rules_after": {
@@ -386,7 +399,7 @@
     ]
    },
    {
-    "head": "Touched previews again",
+    "head": "Affected previews again",
     "columns": [
      "r_mean",
      "r_median",
@@ -472,6 +485,9 @@
     ]
    }
   ],
+  "rename": {
+   "touched previews again": "affected previews again"
+  },
   "title": "the same with other indexes on the table"
  },
  {
@@ -513,6 +529,9 @@
   ],
   "rules_after": {
    "field": "engine"
+  },
+  "rename": {
+   "touched previews again, no index": "affected previews again, no index"
   },
   "title": "the same measurements in an earlier run"
  }

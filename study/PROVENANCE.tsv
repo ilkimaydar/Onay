@@ -1,6 +1,6 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	38d89b1cf1c30d847a7c9a1c4795c5dd693130dfe158824983ff91c8176a56ef	changed: words
-README.md	d5cf738d3d6ac43be88f24108e810a436ebdbbc065b77348cb5b94ed44fc58bf	front page of the experiments, written for the public repository
+README.md	2f7f4fd2d9b99c021a8c63a334d2cbe528294c312d541288d642285c53670bbd	front page of the experiments, written for the public repository
 code/exp/run_mb.py	f9c35938eda0643e3ad4e860d9e0df2cb6f448a456872ec130102fb0374a758b	words replaced in comments and texts, the program is the same
 code/recompute.py	1f02c0788d6b80b049d8e2f0442c66693f11cedab8ae48c3fb6a18df4cc7870e	words replaced in comments and texts, the program is the same
 code/verify_theory.py	4ca08d0c55a5527919eae79478a6bef6bbb321083c82eaf1353349a52bb5bd88	words replaced in comments and texts, the program is the same

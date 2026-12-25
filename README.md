@@ -118,7 +118,7 @@ What one change costs in SQLite, in microseconds, on a table of 388,806 bugs:
 | open previews | 100 | 1,000 |
 |---|---|---|
 | **Onay**, from the log alone | 113 | 872 |
-| the touched previews run again, with combined indexes made for the open statements | 119 | 926 |
+| the affected previews run again, with combined indexes made for the open statements | 119 | 926 |
 | the same, with the upkeep of its cheapest indexes | 184 | 1,410 |
 | the same without an index | 652 | 9,568 |
 | all previews run again, with the same indexes | 16,136 | 151,109 |
@@ -130,7 +130,7 @@ Three of twelve expectations failed, and one could not be measured ([`results_on
 ## Where it does not help
 
 * **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice, and half of the answers to plans of agents came within 100 seconds. It pays where a proposal waits for hours or days.
-* **Averages, groups and joins.** Our service does not decide them from the log. It watches what the statement reads and runs the preview query once for every change that may matter. The same holds for a selection through another table, unless the preview records the rows that were found there.
+* **Averages, groups and joins.** Our service does not decide them from the log. It watches what the statement reads and runs the preview query once for every change that may matter. The same holds for a selection through another table, unless the preview records the rows that were found there. With such a record a notice can also come while the list on the screen has stayed the same.
 * **A column that the preview leaves out.** If its value changes, nobody is told: the comparison covers what the person sees, no more.
 * **An answer every ten seconds is enough.** Running all open previews again every ten seconds costs less than watching every change as soon as more than about 14 changes per second arrive in SQLite (100 previews, combined indexes), or 260 if the upkeep of log and indexes counts, and more than one in DuckDB. We had expected at least one hundred for both.
 * **Many changes per second in DuckDB.** A step of the watcher takes tens of milliseconds there, for ten changes hardly longer than for one. Let it read the log once per second, not after every change. In two of six earlier repetitions it had been 1.7 and 2.5 times as slow as the rival; in the last run, planned for this question, no repetition was slow.
