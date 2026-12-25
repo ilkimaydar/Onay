@@ -21,7 +21,8 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 ## Installation and quick start
 
 ```bash
-pip install git+https://github.com/ilkimaydar/Onay      # Python 3.10 or newer; needs sqlglot, and SQLite from Python itself
+# Python 3.10 or newer; needs sqlglot, and SQLite from Python itself
+pip install git+https://github.com/ilkimaydar/Onay
 python -m onay.selftest  # a second or two
 ```
 
@@ -30,20 +31,30 @@ import os, sqlite3, tempfile
 from onay import Approvals
 
 path = os.path.join(tempfile.mkdtemp(), "tracker.db")
-others = sqlite3.connect(path, isolation_level=None)                     # somebody else who writes
-others.executescript("""CREATE TABLE bug(id INTEGER PRIMARY KEY, title TEXT, owner TEXT, status TEXT);
-    INSERT INTO bug VALUES (12, 'login fails', 'Ann', 'open'), (17, 'menu flickers', 'Ann', 'open')""")
+# somebody else who writes
+others = sqlite3.connect(path, isolation_level=None)
+others.executescript("""
+    CREATE TABLE bug(id INTEGER PRIMARY KEY, title TEXT, owner TEXT, status TEXT);
+    INSERT INTO bug VALUES (12, 'login fails', 'Ann', 'open'),
+                           (17, 'menu flickers', 'Ann', 'open')""")
 
-desk = Approvals(path, {"bug": ("id", ["id", "title", "owner", "status"])})      # table: (primary key, columns)
-preview, _ = desk.propose("UPDATE bug SET owner = 'Ben' WHERE owner = 'Ann' AND status = 'open'")
-print(desk.look(preview)["listing"])                                     # what the person reads
+# table: (primary key, columns)
+desk = Approvals(path, {"bug": ("id", ["id", "title", "owner", "status"])})
+preview, _ = desk.propose(
+    "UPDATE bug SET owner = 'Ben' WHERE owner = 'Ann' AND status = 'open'")
+# what the person reads
+print(desk.look(preview)["listing"])
 
 others.execute("UPDATE bug SET status = 'closed' WHERE id = 17")
-print(desk.news(), desk.look(preview)["differs"])                        # the notice, and the row that differs
-print("written:", desk.approve(preview))                                 # nobody approved this effect, so nothing is written
+# the notice, and the row that differs
+print(desk.news(), desk.look(preview)["differs"])
+# nobody approved this effect, so nothing is written
+print("written:", desk.approve(preview))
 desk.refresh(preview)
-print("written:", desk.approve(preview))                                 # the new preview is approved
-desk.leave()                                                             # takes the log and the triggers out of the file again
+# the new preview is approved
+print("written:", desk.approve(preview))
+# takes the log and the triggers out of the file again
+desk.leave()
 ```
 
 prints
@@ -65,7 +76,13 @@ Preview 1 does not hold any more, because row 17 has left the selection. The lis
 
 ```bash
 pip install "mcp>=2"
-python -c "import sqlite3; sqlite3.connect('tracker.db').executescript('CREATE TABLE bug(id INTEGER PRIMARY KEY, title TEXT, owner TEXT, status TEXT); INSERT INTO bug VALUES (12, \'login fails\', \'Ann\', \'open\')')"      # a file to try it with; or take your own
+# a file to try it with; or take your own
+python - <<'END'
+import sqlite3
+sqlite3.connect("tracker.db").executescript("""
+    CREATE TABLE bug(id INTEGER PRIMARY KEY, title TEXT, owner TEXT, status TEXT);
+    INSERT INTO bug VALUES (12, 'login fails', 'Ann', 'open')""")
+END
 python -m onay tracker.db '{"bug": ["id", ["id", "title", "owner", "status"]]}'
 ```
 
@@ -136,8 +153,10 @@ No graphics processor was used.
 ```bash
 git clone https://github.com/ilkimaydar/Onay && cd Onay
 pip install ".[dev]"                  # pip install duckdb adds the tests in DuckDB
-python verify_onay_theory.py       # both theorems against first principles, 34 kinds of previews in SQLite
-python verify_onay_harness.py      # sources, unit tests, our numbers again from the raw rows, tables, figures
+# both theorems against first principles, 34 kinds of previews in SQLite
+python verify_onay_theory.py
+# sources, unit tests, our numbers again from the raw rows, tables, figures
+python verify_onay_harness.py
 ```
 
 ### 2. The runs
