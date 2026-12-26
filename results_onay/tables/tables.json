@@ -534,5 +534,44 @@
    "touched previews again, no index": "affected previews again, no index"
   },
   "title": "the same measurements in an earlier run"
+ },
+ {
+  "name": "server",
+  "source": "server.csv",
+  "columns": [
+   {
+    "field": "what",
+    "head": "One hundred open previews",
+    "align": "p"
+   },
+   {
+    "field": "sqlite",
+    "head": "SQLite",
+    "format": "text",
+    "align": "r"
+   },
+   {
+    "field": "pg",
+    "head": "median",
+    "format": "text",
+    "align": "r"
+   },
+   {
+    "field": "range",
+    "head": "lowest to highest",
+    "format": "text",
+    "align": "r"
+   }
+  ],
+  "groups": [
+   {
+    "head": "PostgreSQL",
+    "columns": [
+     "pg",
+     "range"
+    ]
+   }
+  ],
+  "title": "one hundred open previews on the log of a PostgreSQL server, beside SQLite: microseconds, and milliseconds where the cell says so"
  }
 ]

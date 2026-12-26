@@ -3,7 +3,7 @@
  "status": "final",
  "paper": "CP5",
  "code_hash": "d473bb23e544821f",
- "made_utc": "2026-12-25T07:50:18Z",
+ "made_utc": "2026-12-26T03:53:33Z",
  "numbers": {
   "theory.previews": {
    "value": 90576,
@@ -2956,6 +2956,262 @@
    "source": "CP5-R3/result.json#mozilla",
    "code": "d473bb23e544821f",
    "source_sha256": "45ee3ada13f830ba9239e96337a15293bc66fe06526d76e22db205fbb24afa71"
+  },
+  "pg.version": {
+   "value": "16.16",
+   "round": "s",
+   "unit": "version",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.compared": {
+   "value": 746722,
+   "round": ",d",
+   "unit": "comparisons",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.reads": {
+   "value": 36144,
+   "round": ",d",
+   "unit": "comparisons",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.reads_careful_pct": {
+   "value": 84.46333267444159,
+   "round": ".0f",
+   "unit": "percent",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.histories": {
+   "value": 1506,
+   "round": ",d",
+   "unit": "histories",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.moz.changes": {
+   "value": 2000,
+   "round": ",d",
+   "unit": "changes",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.ecl.changes": {
+   "value": 1627,
+   "round": ",d",
+   "unit": "changes",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.write_us": {
+   "value": 334.23065531249995,
+   "round": ",.0f",
+   "unit": "us",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.equal_us": {
+   "value": 135.41073212499998,
+   "round": ".0f",
+   "unit": "us",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.log_us": {
+   "value": 1.7576183750000212,
+   "round": ".0f",
+   "unit": "us",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.trigger_us": {
+   "value": 73.82946318750001,
+   "round": ".0f",
+   "unit": "us",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.log.bytes": {
+   "value": 291.138625,
+   "round": ".0f",
+   "unit": "bytes",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.plain.bytes": {
+   "value": 223.530875,
+   "round": ".0f",
+   "unit": "bytes",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.log.longer_pct": {
+   "value": 30.24537438060848,
+   "round": ".0f",
+   "unit": "percent",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.old.longer_pct": {
+   "value": 67.66117879688878,
+   "round": ".0f",
+   "unit": "percent",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.trigger.longer_pct": {
+   "value": 115.23849893219449,
+   "round": ".0f",
+   "unit": "percent",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.notice_ms": {
+   "value": 3.358273,
+   "round": ".1f",
+   "unit": "ms",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.notice95_ms": {
+   "value": 4.410443,
+   "round": ".1f",
+   "unit": "ms",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.answer_ms": {
+   "value": 0.5474,
+   "round": ".1f",
+   "unit": "ms",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.answer95_ms": {
+   "value": 0.78091,
+   "round": ".1f",
+   "unit": "ms",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.rival_factor": {
+   "value": 0.9788165576455894,
+   "round": ".2f",
+   "unit": "times",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.rival1000_factor": {
+   "value": 1.1527656592794904,
+   "round": ".2f",
+   "unit": "times",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.breakeven": {
+   "value": 8.550217919096147,
+   "round": ".0f",
+   "unit": "changes per second",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.breakeven_sum": {
+   "value": 25.89595911428482,
+   "round": ".0f",
+   "unit": "changes per second",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.load.previews": {
+   "value": 2749,
+   "round": ",d",
+   "unit": "previews",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.load.behind": {
+   "value": 91,
+   "round": "d",
+   "unit": "previews",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.load.reruns": {
+   "value": 2749,
+   "round": ",d",
+   "unit": "runs",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.load.blind": {
+   "value": 0,
+   "round": "d",
+   "unit": "runs",
+   "source": "CP5-60c/numbers.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1"
+  },
+  "pg.rounds.writer": {
+   "value": 6,
+   "round": "d",
+   "unit": "repetitions",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.rounds.after": {
+   "value": 8,
+   "round": "d",
+   "unit": "repetitions",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.rounds.delay": {
+   "value": 9,
+   "round": "d",
+   "unit": "repetitions",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
+  },
+  "pg.slow_factor": {
+   "value": 2.8509685276994254,
+   "round": ".0f",
+   "unit": "times",
+   "source": "CP5-60c/result.json",
+   "code": "d473bb23e544821f",
+   "source_sha256": "6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142"
   }
  }
 }

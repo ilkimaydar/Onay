@@ -1,0 +1,14 @@
+what,sqlite,pg,range
+write without this log,35,334,278 to 369
+the log adds,--,2,−25 to 176
+the log and its reader add,--,14,−52 to 59
+the log with old rows adds,--,36,−13 to 151
+triggers add,45,74,−12 to 117
+a second equal server adds,--,20,−76 to 135
+watching,113,256,226 to 729
+its processor time,--,308,267 to 821
+affected previews again,119,250,235 to 775
+their processor time,--,301,281 to 831
+"all previews again, once (ms)",16,25,24 to 42
+half of the notices (ms),7.8,3.4,3.3 to 3.5
+95 percent of the notices (ms),14.5,4.4,3.8 to 5.2

@@ -9,5 +9,6 @@
 | rival | cost against a service that runs the touched previews again, classes of the statements of a public corpus, random test of the watchers | 8.3 | `` cd code; bash jobs/CP5-R1.sh `` |
 | moments | the conditions of the bulk writes at random moments | 1.2 | `` cd code; bash jobs/CP5-R3.sh `` |
 | combined | cost against the same service with four choices of indexes (the machine must be alone) | 6.7 | `` cd code; bash jobs/CP5-R4.sh `` |
+| server | the watcher on the log that a PostgreSQL server writes itself (started only in Colab and with PGLOG_GO set, elsewhere a rehearsal without a server) | 34.2 | `` cd code/server_log; bash job.sh `` |
 | repeat | all times of the notice in one run, five rounds, twenty repetitions in DuckDB (the machine must be alone) | 20.4 | `` cd code; bash jobs/CP5-R5.sh `` |
 | statements | an earlier count of the statements, before selections through other tables could be watched | 7.5 | `` cd code; bash jobs/CP5-S4.sh `` |

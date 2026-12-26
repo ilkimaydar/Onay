@@ -1,0 +1,86 @@
+# Checksums of CP5-60, fixed at 2026-12-25T16:35:58Z, before any run and before GO.md (no PostgreSQL server has been started for the manuscript)
+# Second fixing. The first one, of 2026-12-25T16:03:19Z, is kept (SUPERSEDED_20261225T163040Z_PLAN_HASH.txt). Reason: a longer rehearsal on the stand-in found a fault of the new part (a row that comes in and vanishes with its whole table in one transaction).
+# Changed: code/pgwatch.py (repair), code/exact.py (3 instead of 1 percent emptied tables in the random histories), two test files, one paragraph of PLAN.md, section 0 (what the rehearsal showed). Questions, ways, expectations, and rules are the same.
+9be0f3ef82a76100fea68d0b24503813b674131126b93fa18874745424980309  PLAN.md
+089e1aa37508b7c3e23834ffd802a22f35dcdf1f04ed38f0f32e2349e095211d  a file of ours
+306e817413e243cb7eb570e0c0bb6c201d8d0911b3a443ac14214870cae60ec0  a file of ours
+# the programs in the notebook (job, the same as code/)
+30f3d36a8b0f9dc19e03458cbf9e077b8ece3e21f3792afa44f1ad41f6c409b5  ./PAPER_FILES.sha256
+9be0f3ef82a76100fea68d0b24503813b674131126b93fa18874745424980309  ./PLAN.md
+15285a30101872df229f0c7fafe3707d737438e16e779933a1ddcd9a69c6e847  ./common.py
+43ca39670e8a5e6863e2335fe6c6806b9fd0cf81684a23a8c42be504db2a56d4  ./cost.py
+ec2a9ddab9f35e48f8835d37ed8d4138fe2784efc7a424745603953854a19349  ./delay.py
+099f0f60711d8775157445e361db523595cfd758e55474a5ab778641343a127c  ./evaluate.py
+a741be763032135bb63a8e36758bb0ac878282805ca9e75c747c67d3d19c4a34  ./exact.py
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  ./exp/bugs.py
+5df53f746124659d419e55cdf1a8abf1431925f56ca97a1714f24a9d17eaa3d3  ./exp/run_combined.py
+0818375dfff9ebd01c483d41e87903cecb348def688274b391a9696106ad11a8  ./exp/run_cost.py
+2e84f746323ce269e72322ecf623e024b8b90679917ba6b16c8228b04ead6aa7  ./exp/run_rival.py
+4628e7258c797f6b41a69c596acb478f4cb37db298b19acceb2e48aaa7074120  ./exp/toy.py
+e8da86283616f5e0a79dc5efe2d20b0bf162a88b3f4fda051c29f720a3705bb3  ./job.sh
+327e06e80fadbbbb70a7938c3e59e3afef33642e34730bc7b08b21f07f7f81b2  ./pgoutput.py
+869ffecfc2b6f7682db454a93f109f52694fdaa1aa7c76c337b891fd018c1bf0  ./pgwatch.py
+95d46a68e8af41eaf408a5dbbd868b6ff585863a5dcb34c555917dea5b66d68f  ./run.py
+c3d53e869bf3aef8425c79acc77f85df16bdb05ec602fd78faab5bb8982dda98  ./server.py
+fcb59e4591d212722ebf1a058a198e91ab798dd71a6ae7c454e1ec8ba3ac2934  ./standin.py
+3808ce217b741d3b99ad72ac866e32e5bfacb0166b7a90da1c2c21158788edb8  ./tests/test_pgoutput.py
+f61e86b3c0e483ab20a100dbd76c945dc6b80213c77836b2a2c73a11055f0d4a  ./tests/test_pgwatch.py
+d6636faec655f3f82772c7d9ccbebe6b64062fddc5662ccecf2ae4ca86ee44de  ./tests/test_stream.py
+13aa9b694117c85bf37682b642bf44c9b08b592c9747c2957b475f8491ccd973  ./text.py
+0bb1c9e061f0976c0d447fe9687c3dddeadd476f2ed1d88583cc61e683539f1e  ./watch/__init__.py
+8b1a6976b4f8094059fbb7df3ebf7f1d2f902eb10cc8ad2cca70d689dc1e42f8  ./watch/hosts.py
+96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079  ./watch/plan.py
+29758b17cde95625be13268170d48e5e688ce33d0300fb5ae9ce34a4e9c5d78d  ./watch/watcher.py
+bc68850c3f3838338565db3cd7c3cc5d1fe2ca860365a6c164f30d01a51aaaa8  ./workers.py
+cb62021aa62b2ad72e4069dacd8c35b1b02953844aa50b315a2f1b8c8a61e156  ./job.sh  changed 2026-12-26T00:20:14Z by the steering step after the start of 00:14:23Z had stopped before anything was installed: nproc --all in place of nproc (the frame of the notebook sets OMP_NUM_THREADS=1, and nproc obeys it); nothing else changed
+
+# Third fixing, 2026-12-26T02:54:10Z: CP5-60c_server_log. The plan is the same file (9be0f3ef82a76100...). The run CP5-60b (01:42:10Z to 01:44:10Z) had stopped after 120 s with two errors of the programs; no time had been measured and no answer compared on the server.
+# Error 1, only in the query that asks the server for its own answer (pgwatch.py, PgPlan.look): PostgreSQL gives the new value CASE WHEN n > 1 THEN 1 ELSE prio END the name of its ELSE part, prio; a bare name in ORDER BY means an output column, and there were two different ones of that name. Repair: the order names the column of the table, bug.prio.
+# Error 2, preparation of the data (run.py): the statements for part 1b take their constants from bugs that the first 2,000 transactions change; 323 of these 1,088 bugs of Mozilla and 433 of 982 of Eclipse are born inside these transactions and have no row in the table of the start. Repair: constants come from the changed bugs that stand in the table, as Section 2 of the plan says.
+# Against more errors of this kind: strict.py (the rules of a server that come after the grammar: names, order, types, totals, prepared statements; for rehearsals only), the stand-in keeps the rules for visitors (slots, templates, connections), the invented tracker has bugs that are born late, and the whole course was rehearsed on the real trackers, whose files have the checksums of the run.
+# Against the loss of parts: results are stored after every repetition; a way or a statement that stops with an error is named, the server is cleaned up (server.py, clean; one more check before the measurement, 18 in place of 17), and everything else goes on. evaluate.py and text.py can do with missing ways.
+# Unchanged: plan, questions, ways, numbers of changes and repetitions, seeds, order of the parts, expectations, rules, the files of the manuscript.
+b0a8ca8fdd3ab8edcb33a56abf2df4fe6820f1504904fa1a1308eaaf8aaa8e18  a file of ours
+50fa14a1a75893d269802318f6cf176258da6d14425fc7d9a1bb718a832fbc47  a file of ours
+4efcbd5aa5bcad53e2a295545b83fc102819c33d43a3c348e8f40f24cf149a19  a file of ours
+# the programs in the notebook (job, the same as code/)
+30f3d36a8b0f9dc19e03458cbf9e077b8ece3e21f3792afa44f1ad41f6c409b5  ./PAPER_FILES.sha256
+9be0f3ef82a76100fea68d0b24503813b674131126b93fa18874745424980309  ./PLAN.md
+2ea3a491fc07448e0a8fe5f698054a6d313b3f25f1fb7ca14a6e6ba3a7fc8d1e  ./common.py
+b7c3b3458652062d4700f0aca9abefaaad7853344938616af6e918c5b6b8c6eb  ./cost.py
+6e52ba1193e5cdcecbd4588995eb8c16306bf3d628d0acf2159d0a27ccebecff  ./delay.py
+09af4affce827e9eda66d4cc3ebfd10c05f773410fdfdca1c1d869fde1316c13  ./evaluate.py
+9a85dd47786badd2ce1eed0c46ab6c055cb3fe2c25054519256cebafa754a319  ./exact.py
+4c432cf085c2a6b5faa781d30785dc045ddb2b53b1119bba88a24fb70ae54a0a  ./exp/bugs.py
+5df53f746124659d419e55cdf1a8abf1431925f56ca97a1714f24a9d17eaa3d3  ./exp/run_combined.py
+0818375dfff9ebd01c483d41e87903cecb348def688274b391a9696106ad11a8  ./exp/run_cost.py
+2e84f746323ce269e72322ecf623e024b8b90679917ba6b16c8228b04ead6aa7  ./exp/run_rival.py
+4628e7258c797f6b41a69c596acb478f4cb37db298b19acceb2e48aaa7074120  ./exp/toy.py
+cb62021aa62b2ad72e4069dacd8c35b1b02953844aa50b315a2f1b8c8a61e156  ./job.sh
+327e06e80fadbbbb70a7938c3e59e3afef33642e34730bc7b08b21f07f7f81b2  ./pgoutput.py
+e3690b395ea9f2c23e8c15e1032babe93c6de2c40812c09480bdca86aa9b1025  ./pgwatch.py
+45f0b23472dd3f5a038e2e1357d789bf2f668142fbb6b2d5841cdb98b7fccf77  ./run.py
+bd93972c283be60fe4c7df26d5a92d522b35e8cd9a1a18817c18b474a7ceea58  ./server.py
+9b6d7c71d71ab85178bcf37ca74a8ab66796af0dd9d6338b9951333c5f05d2db  ./standin.py
+6336985f7ab831147bd0bb75822cd068b35ef15994f7dd5405319ed1fbb254bd  ./strict.py
+c8c49ff512ba111051ed894388c5459f0684420a593d6416aedcccd3e23d3f9e  ./tests/test_course.py
+3808ce217b741d3b99ad72ac866e32e5bfacb0166b7a90da1c2c21158788edb8  ./tests/test_pgoutput.py
+f61e86b3c0e483ab20a100dbd76c945dc6b80213c77836b2a2c73a11055f0d4a  ./tests/test_pgwatch.py
+d6636faec655f3f82772c7d9ccbebe6b64062fddc5662ccecf2ae4ca86ee44de  ./tests/test_stream.py
+2c00052cb5b25dc05ba2df73685c728ea115efcf08533761ad3852cf4cd370db  ./tests/test_strict.py
+dcaefea09a1d077701583c9dd83fa07d6a5348c92e30f33629a4863986f55f24  ./text.py
+0bb1c9e061f0976c0d447fe9687c3dddeadd476f2ed1d88583cc61e683539f1e  ./watch/__init__.py
+8b1a6976b4f8094059fbb7df3ebf7f1d2f902eb10cc8ad2cca70d689dc1e42f8  ./watch/hosts.py
+96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079  ./watch/plan.py
+29758b17cde95625be13268170d48e5e688ce33d0300fb5ae9ce34a4e9c5d78d  ./watch/watcher.py
+31581baa0843c8e314704884b5eaf58ada05ca9d46531874d845e739dd36fe15  ./workers.py
+
+# After the run, 2026-12-26T04:08:01Z. CP5-60c_server_log ran once, from 2026-12-26T02:55:13Z to 03:29:25Z, return code 0, no error. Its programs are those above (code_sha256 in result.json). Changed since then, for the reading of the results only: evaluate.py (the comparisons of statements that the log cannot decide are counted apart), text.py (says no more than the numbers), one test (messages recorded from the server).
+6f4b9435ab26c9bf156b6dd4beac13ff6be6e0629ed06346c58acd7328bc9142  results/result.json
+9994db589f23e54f33b1b34baa4978cf59fbb8fa15c92e2523b34bbb828f6ca1  results/numbers.json
+480370bc65268098012e711f2caa84cae2639c7f5468f3f015f79ff80a1a6450  results/lines.json
+d65258712ba3be4fba54a34a120f79ff80667d135711cfca59454b614f6b0245  code/evaluate.py
+4f09cfff3d50e082785289d90cc078061f1f5bf7b187ded528d31c0e3aebe0bb  code/text.py
+e85fb6544d5ae9ac4fe982fa7925a7d4aa4f0d6378a6364d7bff7311d86a484f  code/tests/test_pgoutput.py
+480370bc65268098012e711f2caa84cae2639c7f5468f3f015f79ff80a1a6450  code/tests/recorded_server_lines.json
+022376f344fb996c4553988b4b8d74dd1eea51b7ab5d08e1b1470aa93f3f4f25  TEXT.md

@@ -1,0 +1,814 @@
+{
+ "numbers": {
+  "writer.plain log": {
+   "write": 334.23065531249995,
+   "more": 0.0,
+   "more_lo": 0.0,
+   "more_hi": 0.0,
+   "clear": false,
+   "percent": 0.0,
+   "cpu": 197.587909625,
+   "bytes": 223.530875,
+   "page_bytes": 1440.642,
+   "on": 4978.79376
+  },
+  "writer.plain log, a second server": {
+   "write": 356.95369475000007,
+   "more": 20.410298875000024,
+   "more_lo": -75.81125974999995,
+   "more_hi": 135.41073212499998,
+   "clear": false,
+   "percent": 6.106650766643994,
+   "cpu": 215.011283875,
+   "bytes": 223.530875,
+   "page_bytes": 1440.642,
+   "on": null
+  },
+  "writer.log for logical decoding": {
+   "write": 351.77861537499996,
+   "more": 1.7576183750000212,
+   "more_lo": -25.060879874999955,
+   "more_hi": 175.55741862500003,
+   "clear": false,
+   "percent": 0.5258698886721441,
+   "cpu": 211.6526246875,
+   "bytes": 291.138625,
+   "page_bytes": 1440.642,
+   "on": 5683.897466666667
+  },
+  "writer.with a reader": {
+   "write": 336.3976184375,
+   "more": 14.267237250000022,
+   "more_lo": -51.601675624999984,
+   "more_hi": 58.55890862499996,
+   "clear": false,
+   "percent": 4.268680033751063,
+   "cpu": 198.4471478125,
+   "bytes": 291.134875,
+   "page_bytes": 1440.642,
+   "on": 5873.173325
+  },
+  "writer.with old rows": {
+   "write": 346.8058289375,
+   "more": 36.39829775000001,
+   "more_lo": -13.359673874999942,
+   "more_hi": 151.149267,
+   "clear": false,
+   "percent": 10.890173349290245,
+   "cpu": 207.76018493750001,
+   "bytes": 374.7745,
+   "page_bytes": 1440.642,
+   "on": 5405.47407
+  },
+  "writer.with old rows and a reader": {
+   "write": 302.03501575,
+   "more": -2.5032689999999604,
+   "more_lo": -92.92395775,
+   "more_hi": 66.69192512499995,
+   "clear": false,
+   "percent": -0.7489645130424816,
+   "cpu": 179.74316562500002,
+   "bytes": 374.7745,
+   "page_bytes": 1440.642,
+   "on": null
+  },
+  "writer.triggers": {
+   "write": 397.3458906875,
+   "more": 73.82946318750001,
+   "more_lo": -12.40450525,
+   "more_hi": 116.94302650000009,
+   "clear": false,
+   "percent": 22.089375110870883,
+   "cpu": 259.1854455625,
+   "bytes": 481.1245,
+   "page_bytes": 1440.642,
+   "on": 5622.908278333333
+  },
+  "writer.triggers, old rows": {
+   "write": 455.91949043750003,
+   "more": 102.71069237500001,
+   "more_lo": 9.70060862500003,
+   "more_hi": 263.121166625,
+   "clear": true,
+   "percent": 30.730482300903027,
+   "cpu": 300.198089,
+   "bytes": 565.122625,
+   "page_bytes": 1440.642,
+   "on": null
+  },
+  "writer.one combined index": {
+   "write": 387.4874990625,
+   "more": 71.16945068749999,
+   "more_lo": -44.26300837499997,
+   "more_hi": 285.734462625,
+   "clear": false,
+   "percent": 21.29351379243109,
+   "cpu": 235.63018399999999,
+   "bytes": 444.406125,
+   "page_bytes": 2002.1385,
+   "on": null
+  },
+  "writer.one for each type": {
+   "write": 641.9853349375,
+   "more": 307.62679775000004,
+   "more_lo": 171.27330899999998,
+   "more_hi": 528.296283,
+   "clear": true,
+   "percent": 92.04027005313867,
+   "cpu": 440.4742305,
+   "bytes": 1444.072,
+   "page_bytes": 7728.532,
+   "on": null
+  },
+  "writer.one on each column": {
+   "write": 512.2756321874999,
+   "more": 179.8822110625,
+   "more_lo": 54.50479512499999,
+   "more_hi": 432.36890737499994,
+   "clear": true,
+   "percent": 53.81978229804002,
+   "cpu": 349.238081125,
+   "bytes": 942.111625,
+   "page_bytes": 2320.4665,
+   "on": null
+  },
+  "writer.old rows over the log": {
+   "more": 13.982442375000005,
+   "more_lo": -117.96782750000006,
+   "more_hi": 102.23098537499999,
+   "clear": false,
+   "percent": 3.9747846412137826
+  },
+  "after.100.all in one statement, one": {
+   "time": 76019.27875,
+   "cpu": 77120.266,
+   "time_change": 76019.27875,
+   "cpu_change": 77120.266,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 10
+  },
+  "after.100.all in one statement, types": {
+   "time": 25219.058312499998,
+   "cpu": 26310.8120375,
+   "time_change": 25219.058312499998,
+   "cpu_change": 26310.8120375,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 40
+  },
+  "after.100.all, none": {
+   "time": 4250471.3135,
+   "cpu": 4244181.35,
+   "time_change": 4250471.3135,
+   "cpu_change": 4244181.35,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 1
+  },
+  "after.100.all, one": {
+   "time": 102814.59715,
+   "cpu": 101000.96175,
+   "time_change": 102814.59715,
+   "cpu_change": 101000.96175,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 10
+  },
+  "after.100.all, types": {
+   "time": 45500.9591125,
+   "cpu": 44232.5510875,
+   "time_change": 45500.9591125,
+   "cpu_change": 44232.5510875,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 40
+  },
+  "after.100.touched, column": {
+   "time": 326.8614964375,
+   "cpu": 381.6456209375,
+   "time_change": 326.8614964375,
+   "cpu_change": 381.6456209375,
+   "changes_a_look": 1.0,
+   "reruns": 120,
+   "changes": 8000
+  },
+  "after.100.touched, none": {
+   "time": 893.45145075,
+   "cpu": 942.8266191250001,
+   "time_change": 893.45145075,
+   "cpu_change": 942.8266191250001,
+   "changes_a_look": 1.0,
+   "reruns": 120,
+   "changes": 8000
+  },
+  "after.100.touched, one": {
+   "time": 250.1336540625,
+   "cpu": 301.20236362500003,
+   "time_change": 250.1336540625,
+   "cpu_change": 301.20236362500003,
+   "changes_a_look": 1.0,
+   "reruns": 120,
+   "changes": 8000
+  },
+  "after.100.touched, types": {
+   "time": 274.66238799999996,
+   "cpu": 329.910160125,
+   "time_change": 274.66238799999996,
+   "cpu_change": 329.910160125,
+   "changes_a_look": 1.0,
+   "reruns": 120,
+   "changes": 8000
+  },
+  "after.100.watcher": {
+   "time": 256.1281219375,
+   "cpu": 307.7209526875,
+   "time_change": 256.1281219375,
+   "cpu_change": 307.7209526875,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 8000
+  },
+  "after.100.watcher, every 10": {
+   "time": 7621.227503124999,
+   "cpu": 1462.1641925,
+   "time_change": 762.1227503125,
+   "cpu_change": 146.21641925,
+   "changes_a_look": 10.0,
+   "reruns": 0,
+   "changes": 8000
+  },
+  "after.100.watcher, every 100": {
+   "time": 6626.25003125,
+   "cpu": 9264.324825,
+   "time_change": 66.26250031250001,
+   "cpu_change": 92.64324825,
+   "changes_a_look": 100.0,
+   "reruns": 0,
+   "changes": 8000
+  },
+  "after.100.watcher, every 1000": {
+   "time": 55955.959,
+   "cpu": 75171.5385,
+   "time_change": 55.95595900000001,
+   "cpu_change": 75.1715385,
+   "changes_a_look": 1000.0,
+   "reruns": 0,
+   "changes": 8000
+  },
+  "after.100.watcher, the server evaluates": {
+   "time": 1814.806104,
+   "cpu": 1839.958471,
+   "time_change": 1814.806104,
+   "cpu_change": 1839.958471,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 2000
+  },
+  "after.100.watcher, totals": {
+   "time": 1833.6194854999999,
+   "cpu": 1910.8093065,
+   "time_change": 1833.6194854999999,
+   "cpu_change": 1910.8093065,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 1000
+  },
+  "after.1000.all in one statement, types": {
+   "time": 285931.08280000003,
+   "cpu": 295928.7265,
+   "time_change": 285931.08280000003,
+   "cpu_change": 295928.7265,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 5
+  },
+  "after.1000.all, types": {
+   "time": 427019.2391,
+   "cpu": 414532.7759,
+   "time_change": 427019.2391,
+   "cpu_change": 414532.7759,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 5
+  },
+  "after.1000.touched, one": {
+   "time": 1587.8406991666666,
+   "cpu": 1663.1815725000001,
+   "time_change": 1587.8406991666666,
+   "cpu_change": 1663.1815725000001,
+   "changes_a_look": 1.0,
+   "reruns": 147,
+   "changes": 600
+  },
+  "after.1000.touched, types": {
+   "time": 1423.0213166666667,
+   "cpu": 1495.4964049999999,
+   "time_change": 1423.0213166666667,
+   "cpu_change": 1495.4964049999999,
+   "changes_a_look": 1.0,
+   "reruns": 147,
+   "changes": 600
+  },
+  "after.1000.watcher": {
+   "time": 1234.2826625000002,
+   "cpu": 1297.3117241666666,
+   "time_change": 1234.2826625000002,
+   "cpu_change": 1297.3117241666666,
+   "changes_a_look": 1.0,
+   "reruns": 0,
+   "changes": 600
+  },
+  "rival.100.cpu": {
+   "way": "touched, one",
+   "factor": 0.9788165576455894
+  },
+  "polling.100.cpu": {
+   "way": "all in one statement, types",
+   "one_run_us": 26310.8120375,
+   "changes_per_second": 8.550217919096147
+  },
+  "rival.100.time": {
+   "way": "touched, one",
+   "factor": 0.9765958230995706
+  },
+  "polling.100.time": {
+   "way": "all in one statement, types",
+   "one_run_us": 25219.058312499998,
+   "changes_per_second": 9.846266829947675
+  },
+  "rival.1000.cpu": {
+   "way": "touched, types",
+   "factor": 1.1527656592794904
+  },
+  "polling.1000.cpu": {
+   "way": "all in one statement, types",
+   "one_run_us": 295928.7265,
+   "changes_per_second": 22.81091899405218
+  },
+  "rival.1000.time": {
+   "way": "touched, types",
+   "factor": 1.152913639558367
+  },
+  "polling.1000.time": {
+   "way": "all in one statement, types",
+   "one_run_us": 285931.08280000003,
+   "changes_per_second": 23.16577000448631
+  },
+  "polling.100.upkeep": {
+   "by_index": {
+    "no index": 1318.9466702094908,
+    "one combined index": 25.89595911428482,
+    "one for each type": 28.3021325543938
+   },
+   "way": "one combined index",
+   "changes_per_second": 25.89595911428482
+  },
+  "polling.100.same_interval": {
+   "changes_per_second": 33.277935199784494,
+   "points": [
+    [
+     1,
+     307.7209526875
+    ],
+    [
+     10,
+     1462.1641925
+    ],
+    [
+     100,
+     9264.324825
+    ],
+    [
+     1000,
+     75171.5385
+    ]
+   ]
+  },
+  "notice.100.50": {
+   "median": 3.358273,
+   "p95": 4.410443,
+   "answer_median": 0.5474,
+   "answer_p95": 0.78091,
+   "commit": 3.185779,
+   "notices": 337
+  },
+  "notice.100.200": {
+   "median": 3.186921,
+   "p95": 5.015673,
+   "answer_median": 0.52262,
+   "answer_p95": 0.81396,
+   "commit": 2.921489,
+   "notices": 1110
+  },
+  "notice.1000.50": {
+   "median": 4.85104,
+   "p95": 5.787547,
+   "answer_median": 1.980891,
+   "answer_p95": 2.423929,
+   "commit": 3.22067,
+   "notices": 540
+  },
+  "load": {
+   "transactions judged in groups": 1,
+   "runs again": 2749,
+   "runs again that did not see the change": 0,
+   "previews taken": 2749,
+   "writers": 3,
+   "written": 21697,
+   "previews that needed the numbers of transactions": 91,
+   "compared in the end": 100,
+   "wrong answers in the end": 0,
+   "wrong lists of changed rows in the end": 0,
+   "outdated in the end": 44,
+   "seconds": 30.4
+  }
+ },
+ "expectations": [
+  {
+   "no": 1,
+   "expected": "no wrong answer in any comparison; every class on the small tables at least 1,000 times compared and 50 times with a changed answer",
+   "found": "0 wrong in 782,866 comparisons",
+   "held": true
+  },
+  {
+   "no": 2,
+   "expected": "the log for logical decoding adds less than 10 percent to a write",
+   "found": "1.8 microseconds, 0.5 percent; two equal servers differ by 20.4 [-75.8, 135.4]",
+   "held": true
+  },
+  {
+   "no": 3,
+   "expected": "with a reader attached a write takes less than 15 percent longer than with the plain log",
+   "found": "14.3 microseconds, 4.3 percent",
+   "held": true
+  },
+  {
+   "no": 4,
+   "expected": "the triggers of the paper add at least five times as much as the log",
+   "found": "73.8 against 1.8 microseconds",
+   "held": true
+  },
+  {
+   "no": 5,
+   "expected": "half of the notices within 10 milliseconds of the commit, 95 percent within 50 (100 previews, 50 changes a second)",
+   "found": "3.4 and 4.4 milliseconds",
+   "held": true
+  },
+  {
+   "no": 6,
+   "expected": "with 100 previews the strongest rival needs 0.8 to 1.25 times the processor time of the watcher",
+   "found": "0.98 (touched, one)",
+   "held": true
+  },
+  {
+   "no": 7,
+   "expected": "a run of all 100 previews every ten seconds costs less than the watcher from some number between 1 and 30 changes per second",
+   "found": "8.6 (all in one statement, types)",
+   "held": true
+  },
+  {
+   "no": 8,
+   "expected": "old rows in the log add less than 10 percent to a write with the log",
+   "found": "14.0 microseconds, 4.0 percent",
+   "held": true
+  },
+  {
+   "no": 9,
+   "expected": "previews taken under load: at least one stood behind the log, and no answer is wrong",
+   "found": "91 of 2,749, 0 wrong",
+   "held": true
+  }
+ ],
+ "comparisons": 782866,
+ "decided": 746722,
+ "reads": {
+  "compared": 36144,
+  "valid": 20236,
+  "needless": 17092
+ },
+ "wrong": 0,
+ "classes": {
+  "small tables": {
+   "server|chain": {
+    "changes of the answer": 1671,
+    "compared": 18072,
+    "holds": 6647,
+    "outdated": 11425
+   },
+   "server|extreme": {
+    "changes of the answer": 1453,
+    "compared": 18072,
+    "holds": 9762,
+    "outdated": 8310
+   },
+   "server|first and count": {
+    "changes of the answer": 860,
+    "compared": 9000,
+    "holds": 3736,
+    "outdated": 5264
+   },
+   "server|first": {
+    "changes of the answer": 1475,
+    "compared": 18072,
+    "holds": 9334,
+    "outdated": 8738
+   },
+   "server|insert": {
+    "changes of the answer": 856,
+    "compared": 18072,
+    "holds": 14498,
+    "outdated": 3574
+   },
+   "server|long": {
+    "changes of the answer": 1081,
+    "compared": 18072,
+    "holds": 12359,
+    "outdated": 5713
+   },
+   "server|lookup": {
+    "changes of the answer": 1448,
+    "compared": 18072,
+    "holds": 9172,
+    "outdated": 8900
+   },
+   "server|reads": {
+    "asks for a run": 8546,
+    "changes of the answer": 1566,
+    "compared": 18072,
+    "holds": 10118,
+    "outdated": 7954
+   },
+   "server|row": {
+    "changes of the answer": 3292,
+    "compared": 36144,
+    "holds": 14428,
+    "outdated": 21716
+   },
+   "totals|average": {
+    "changes of the answer": 946,
+    "compared": 9000,
+    "holds": 4440,
+    "outdated": 4560
+   },
+   "totals|count": {
+    "changes of the answer": 1125,
+    "compared": 9000,
+    "holds": 4677,
+    "outdated": 4323
+   },
+   "totals|fingerprint": {
+    "changes of the answer": 770,
+    "compared": 9000,
+    "holds": 3727,
+    "outdated": 5273
+   },
+   "totals|sum": {
+    "changes of the answer": 970,
+    "compared": 9000,
+    "holds": 4468,
+    "outdated": 4532
+   },
+   "watcher|chain": {
+    "changes of the answer": 1671,
+    "compared": 18072,
+    "holds": 6647,
+    "outdated": 11425
+   },
+   "watcher|extreme": {
+    "changes of the answer": 1453,
+    "compared": 18072,
+    "holds": 9762,
+    "outdated": 8310
+   },
+   "watcher|first and count": {
+    "changes of the answer": 860,
+    "compared": 9000,
+    "holds": 3736,
+    "outdated": 5264
+   },
+   "watcher|first": {
+    "changes of the answer": 1475,
+    "compared": 18072,
+    "holds": 9334,
+    "outdated": 8738
+   },
+   "watcher|insert": {
+    "changes of the answer": 856,
+    "compared": 18072,
+    "holds": 14498,
+    "outdated": 3574
+   },
+   "watcher|long": {
+    "changes of the answer": 1081,
+    "compared": 18072,
+    "holds": 12359,
+    "outdated": 5713
+   },
+   "watcher|lookup": {
+    "changes of the answer": 1448,
+    "compared": 18072,
+    "holds": 9172,
+    "outdated": 8900
+   },
+   "watcher|reads": {
+    "asks for a run": 8546,
+    "changes of the answer": 1566,
+    "compared": 18072,
+    "holds": 10118,
+    "outdated": 7954
+   },
+   "watcher|row": {
+    "changes of the answer": 3292,
+    "compared": 36144,
+    "holds": 14428,
+    "outdated": 21716
+   }
+  },
+  "mozilla": {
+   "server|chain": {
+    "changes of the answer": 8,
+    "compared": 16000,
+    "holds": 896,
+    "outdated": 15104
+   },
+   "server|extreme": {
+    "changes of the answer": 6,
+    "compared": 16000,
+    "holds": 5848,
+    "outdated": 10152
+   },
+   "server|first and count": {
+    "changes of the answer": 10,
+    "compared": 16000,
+    "holds": 4249,
+    "outdated": 11751
+   },
+   "server|first": {
+    "changes of the answer": 5,
+    "compared": 16000,
+    "holds": 8221,
+    "outdated": 7779
+   },
+   "server|lookup": {
+    "changes of the answer": 8,
+    "compared": 16000,
+    "holds": 4345,
+    "outdated": 11655
+   },
+   "server|row": {
+    "changes of the answer": 7,
+    "compared": 16000,
+    "holds": 6238,
+    "outdated": 9762
+   },
+   "totals|count": {
+    "changes of the answer": 10,
+    "compared": 16000,
+    "holds": 4411,
+    "outdated": 11589
+   },
+   "totals|fingerprint": {
+    "changes of the answer": 6,
+    "compared": 16000,
+    "holds": 8621,
+    "outdated": 7379
+   },
+   "watcher|chain": {
+    "changes of the answer": 8,
+    "compared": 16000,
+    "holds": 896,
+    "outdated": 15104
+   },
+   "watcher|extreme": {
+    "changes of the answer": 6,
+    "compared": 16000,
+    "holds": 5848,
+    "outdated": 10152
+   },
+   "watcher|first and count": {
+    "changes of the answer": 10,
+    "compared": 16000,
+    "holds": 4249,
+    "outdated": 11751
+   },
+   "watcher|first": {
+    "changes of the answer": 5,
+    "compared": 16000,
+    "holds": 8221,
+    "outdated": 7779
+   },
+   "watcher|lookup": {
+    "changes of the answer": 8,
+    "compared": 16000,
+    "holds": 4345,
+    "outdated": 11655
+   },
+   "watcher|row": {
+    "changes of the answer": 7,
+    "compared": 16000,
+    "holds": 6238,
+    "outdated": 9762
+   }
+  },
+  "eclipse": {
+   "server|chain": {
+    "changes of the answer": 7,
+    "compared": 11389,
+    "holds": 3837,
+    "outdated": 7552
+   },
+   "server|extreme": {
+    "changes of the answer": 9,
+    "compared": 13016,
+    "holds": 4013,
+    "outdated": 9003
+   },
+   "server|first and count": {
+    "changes of the answer": 11,
+    "compared": 13016,
+    "holds": 3974,
+    "outdated": 9042
+   },
+   "server|first": {
+    "changes of the answer": 8,
+    "compared": 13016,
+    "holds": 5604,
+    "outdated": 7412
+   },
+   "server|lookup": {
+    "changes of the answer": 11,
+    "compared": 13016,
+    "holds": 4662,
+    "outdated": 8354
+   },
+   "server|row": {
+    "changes of the answer": 8,
+    "compared": 13016,
+    "holds": 2825,
+    "outdated": 10191
+   },
+   "totals|count": {
+    "changes of the answer": 10,
+    "compared": 13016,
+    "holds": 7371,
+    "outdated": 5645
+   },
+   "totals|fingerprint": {
+    "changes of the answer": 12,
+    "compared": 13016,
+    "holds": 5241,
+    "outdated": 7775
+   },
+   "watcher|chain": {
+    "changes of the answer": 7,
+    "compared": 11389,
+    "holds": 3837,
+    "outdated": 7552
+   },
+   "watcher|extreme": {
+    "changes of the answer": 9,
+    "compared": 13016,
+    "holds": 4013,
+    "outdated": 9003
+   },
+   "watcher|first and count": {
+    "changes of the answer": 11,
+    "compared": 13016,
+    "holds": 3974,
+    "outdated": 9042
+   },
+   "watcher|first": {
+    "changes of the answer": 8,
+    "compared": 13016,
+    "holds": 5604,
+    "outdated": 7412
+   },
+   "watcher|lookup": {
+    "changes of the answer": 11,
+    "compared": 13016,
+    "holds": 4662,
+    "outdated": 8354
+   },
+   "watcher|row": {
+    "changes of the answer": 8,
+    "compared": 13016,
+    "holds": 2825,
+    "outdated": 10191
+   }
+  }
+ },
+ "paper_sqlite": {
+  "write": 35,
+  "log": 45,
+  "watcher": 113,
+  "rival": 119,
+  "all": 16.1,
+  "polling": 14,
+  "polling_upkeep": 260,
+  "notice": [
+   7.8,
+   14.5
+  ]
+ }
+}

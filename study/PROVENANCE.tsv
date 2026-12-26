@@ -1,8 +1,17 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	38d89b1cf1c30d847a7c9a1c4795c5dd693130dfe158824983ff91c8176a56ef	changed: words
-README.md	2f7f4fd2d9b99c021a8c63a334d2cbe528294c312d541288d642285c53670bbd	front page of the experiments, written for the public repository
+README.md	b79ce7713a06a8ed40d6de90906ea55d64a3c4ccd3dfa8d2954adb82b2e29a19	front page of the experiments, written for the public repository
 code/exp/run_mb.py	f9c35938eda0643e3ad4e860d9e0df2cb6f448a456872ec130102fb0374a758b	words replaced in comments and texts, the program is the same
 code/recompute.py	1f02c0788d6b80b049d8e2f0442c66693f11cedab8ae48c3fb6a18df4cc7870e	words replaced in comments and texts, the program is the same
+code/server_log/cost.py	b7c3b3458652062d4700f0aca9abefaaad7853344938616af6e918c5b6b8c6eb	words replaced in comments and texts, the program is the same
+code/server_log/evaluate.py	d65258712ba3be4fba54a34a120f79ff80667d135711cfca59454b614f6b0245	words replaced in comments and texts, the program is the same
+code/server_log/exact.py	9a85dd47786badd2ce1eed0c46ab6c055cb3fe2c25054519256cebafa754a319	words replaced in comments and texts, the program is the same
+code/server_log/job.sh	cb62021aa62b2ad72e4069dacd8c35b1b02953844aa50b315a2f1b8c8a61e156	changed: words; words of a message
+code/server_log/pgwatch.py	e3690b395ea9f2c23e8c15e1032babe93c6de2c40812c09480bdca86aa9b1025	words replaced in comments and texts, the program is the same
+code/server_log/run.py	45f0b23472dd3f5a038e2e1357d789bf2f668142fbb6b2d5841cdb98b7fccf77	words replaced in comments and texts, the program is the same
+code/server_log/server.py	bd93972c283be60fe4c7df26d5a92d522b35e8cd9a1a18817c18b474a7ceea58	changed: words; words of a message
+code/server_log/standin.py	9b6d7c71d71ab85178bcf37ca74a8ab66796af0dd9d6338b9951333c5f05d2db	words replaced in comments and texts, the program is the same
+code/server_log/tests/test_pgwatch.py	f61e86b3c0e483ab20a100dbd76c945dc6b80213c77836b2a2c73a11055f0d4a	changed: a program that is left out
 code/verify_theory.py	4ca08d0c55a5527919eae79478a6bef6bbb321083c82eaf1353349a52bb5bd88	words replaced in comments and texts, the program is the same
 code/watch/plan.py	96322d1a5191eb6c41ec90052e5f020594cfdea277470ebd01c3b8553180d079	changed: words of a comment
 plan/PLAN.md	0b87aaba12a8be1115dcdd9002ed5261c18592a7dc97f9ab5c2f38bfa96e036a	words replaced in comments and texts, the program is the same
@@ -10,7 +19,9 @@ plan/PLAN_ADDENDUM_R.md	6a90dbcc356cea3469cd3b3af656d60b066eaaf9a281439fb5848159
 plan/PLAN_ADDENDUM_R3.md	9161f70f114421fdc3becf8ddd1c1d7c37c639e2989fa737eba24b3fd6c281db	words replaced in comments and texts, the program is the same
 plan/PLAN_ADDENDUM_S.md	cba700a72024b16391c1d24cc2ba136029034f7e05bf8fef8949ed56f5fd5bdf	words replaced in comments and texts, the program is the same
 plan/PLAN_HASH.txt	cd30db929a5d8de06c4e7ea5f1016a88eb1d2763e6cd9e3a7df3c3e7cfbc4fa2	words replaced in comments and texts, the program is the same
+plan/PLAN_HASH_server_log.txt	84478e6b41ac2a8ce38b60895e928af38017deb038079f18cf4ff3dcb4f3d587	words replaced in comments and texts, the program is the same
 plan/PLAN_R4.md	3612f69f77c5962e48f5398482385e3605e9331fa86c52a990ffd3ff4550d924	words replaced in comments and texts, the program is the same
 plan/PLAN_R5.md	90280dda84cb326ccf838de201b26f8edc154a04c5a926e3ddb85f94f51c6b5a	words replaced in comments and texts, the program is the same
+plan/PLAN_server_log.md	9be0f3ef82a76100fea68d0b24503813b674131126b93fa18874745424980309	changed: who asked for it; who asked for it
 plan/README.md	0bd5d2ba6caa7fc36cfe21c0ba76579805284faa81e5539550c0763952bdfde4	words replaced in comments and texts, the program is the same
-results/numbers.json	3132bc80d230a5e7b2beda24312561d2dbba050ced2b31807d9595588257f83d	changed: folder of this repository; the same; the same; the same; the same; the same; the same; the same; the same
+results/numbers.json	2b3c1d8f7bd59a10bddea2eed27419acefadcc1ab369e94f0bb4852e5907e9ed	changed: folder of this repository; folder of this repository; the same; the same; the same; the same; the same; the same; the same; the same

@@ -41,6 +41,12 @@
    "minutes": 6.7
   },
   {
+   "name": "server",
+   "what": "the watcher on the log that a PostgreSQL server writes itself (started only in Colab and with PGLOG_GO set, elsewhere a rehearsal without a server)",
+   "command": "cd code/server_log; bash job.sh",
+   "minutes": 34.2
+  },
+  {
    "name": "repeat",
    "what": "all times of the notice in one run, five rounds, twenty repetitions in DuckDB (the machine must be alone)",
    "command": "cd code; bash jobs/CP5-R5.sh",

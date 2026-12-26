@@ -185,3 +185,21 @@ Written by `export_onay_tables.py` from the files in this folder.
 |  | watcher | 100 | second comparison | 67,324 | 34,033 | 1.98 |
 |  | watcher | 1,000 | of the plan | 446,472 | 354,687 | 1.26 |
 |  | affected previews again, no index | 1,000 | first comparison | 291,119 | 365,179 | 0.80 |
+
+**one hundred open previews on the log of a PostgreSQL server, beside SQLite: microseconds, and milliseconds where the cell says so** (`server.csv`)
+
+| One hundred open previews | SQLite | PostgreSQL: median | PostgreSQL: lowest to highest |
+|---|---|---|---|
+| write without this log | 35 | 334 | 278 to 369 |
+| the log adds | -- | 2 | −25 to 176 |
+| the log and its reader add | -- | 14 | −52 to 59 |
+| the log with old rows adds | -- | 36 | −13 to 151 |
+| triggers add | 45 | 74 | −12 to 117 |
+| a second equal server adds | -- | 20 | −76 to 135 |
+| watching | 113 | 256 | 226 to 729 |
+| its processor time | -- | 308 | 267 to 821 |
+| affected previews again | 119 | 250 | 235 to 775 |
+| their processor time | -- | 301 | 281 to 831 |
+| all previews again, once (ms) | 16 | 25 | 24 to 42 |
+| half of the notices (ms) | 7.8 | 3.4 | 3.3 to 3.5 |
+| 95 percent of the notices (ms) | 14.5 | 4.4 | 3.8 to 5.2 |

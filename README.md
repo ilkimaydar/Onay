@@ -125,6 +125,12 @@ What one change costs in SQLite, in microseconds, on a table of 388,806 bugs:
 
 With the right indexes the strongest rival is as fast as our watcher; what we save are these indexes and their upkeep. Both read the same log, which makes a write 45 microseconds longer. In DuckDB, on one thread, both take about 34.0 milliseconds with 100 open previews. Half of the notices reach a client of the service within 8 milliseconds.
 
+**On the log of a database server.** In one run the watcher read the log that a PostgreSQL 16.16 server writes itself, without triggers. All 746,722 comparisons with a new run of the preview agreed, and half of the notices were known 3.4 milliseconds after the commit. Three conditions belong to these numbers:
+
+* The server recorded complete old rows. That made the records of the log 30 percent longer; the images of whole pages, which the log also holds, are not counted. A write took 334 microseconds without waiting for the disk, and what the setting adds to it is less than we could measure.
+* A log of new rows alone leaves out long values that an update has not changed. In such a case one run of the preview query decides.
+* The package itself works with SQLite and DuckDB. The programs of this run are in [`study/code/server_log/`](study/code/server_log), its plan is [`study/plan/PLAN_server_log.md`](study/plan/PLAN_server_log.md).
+
 Three of twelve expectations failed, and one could not be measured ([`results_onay/tables/expectations.csv`](results_onay/tables/expectations.csv)). All tables with intervals: [`results_onay/tables/tables.md`](results_onay/tables/tables.md).
 
 ## Where it does not help
@@ -132,7 +138,7 @@ Three of twelve expectations failed, and one could not be measured ([`results_on
 * **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice, and half of the answers to plans of agents came within 100 seconds. It pays where a proposal waits for hours or days.
 * **Averages, groups and joins.** Our service does not decide them from the log. It watches what the statement reads and runs the preview query once for every change that may matter. The same holds for a selection through another table, unless the preview records the rows that were found there. With such a record a notice can also come while the list on the screen has stayed the same.
 * **A column that the preview leaves out.** If its value changes, nobody is told: the comparison covers what the person sees, no more.
-* **An answer every ten seconds is enough.** Running all open previews again every ten seconds costs less than watching every change as soon as more than about 14 changes per second arrive in SQLite (100 previews, combined indexes), or 260 if the upkeep of log and indexes counts, and more than one in DuckDB. We had expected at least one hundred for both.
+* **An answer every ten seconds is enough.** Running all open previews again every ten seconds costs less than watching every change as soon as more than about 14 changes per second arrive in SQLite (100 previews, combined indexes), or 260 if the upkeep of log and indexes counts, more than about 9 in PostgreSQL, and more than one in DuckDB. We had expected at least one hundred for SQLite and DuckDB.
 * **Many changes per second in DuckDB.** A step of the watcher takes tens of milliseconds there, for ten changes hardly longer than for one. Let it read the log once per second, not after every change. In two of six earlier repetitions it had been 1.7 and 2.5 times as slow as the rival; in the last run, planned for this question, no repetition was slow.
 * **Writes past the log.** If somebody changes the data where the log does not see it, only the check at the commit remains.
 
@@ -147,7 +153,7 @@ Three of twelve expectations failed, and one could not be measured ([`results_on
 | part | machine | time |
 |---|---|---|
 | package, verification, tables, figures | any computer with Python | minutes |
-| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13 | 80 minutes together |
+| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13 | 114 minutes together |
 
 No graphics processor was used.
 
@@ -164,7 +170,7 @@ python verify_onay_harness.py
 
 ### 2. The runs
 
-[`results_onay/runs.md`](results_onay/runs.md) is the table of the 8 runs with their commands and minutes, 80 minutes together. `python run_onay_benchmarks.py --run NAME` starts one inside [`study/`](study), the complete archive of the experiments. The data come from their public addresses with checksums.
+[`results_onay/runs.md`](results_onay/runs.md) is the table of the 9 runs with their commands and minutes, 114 minutes together. `python run_onay_benchmarks.py --run NAME` starts one inside [`study/`](study), the complete archive of the experiments. The data come from their public addresses with checksums.
 
 ### 3. Tables and figures from the stored results
 
