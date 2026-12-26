@@ -16,7 +16,7 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 
 <p align="center"><img src="results_onay/figures/example.png" width="560" alt="A person reads a preview of four bugs for thirty minutes. After five minutes another user closes one of them, after ten minutes a new one is filed. A check at the commit refuses after thirty minutes; with a notice the person sees both changes at once."></p>
 
-1. **An exact notice from the log** (`Approvals.news`). After every transaction the watcher looks at the changed rows alone, never at the table. For previews that list their rows it needs only the new values from the log. For which previews this is possible can be proved, and the package says for each statement whether it is one of them.
+1. **An exact notice from the log** (`Approvals.news`). At each look the watcher reads the rows that have changed since the last one, never the table. If several transactions lie between two looks, it answers for the last one, so a change that was undone in between is not reported. For previews that list their rows together with the values that decide, it needs only the new values from the log. For which previews this is possible can be proved, and the package says for each statement whether it is one of them.
 2. **The check at the end stays** (`Approvals.approve`). The preview is computed again inside the transaction that writes. If it is not the one that was shown, nothing is written.
 
 **Older work.** Warning a reader early is an old idea. A display lock (Stathatos and others, 1996, [doi 10.1109/ICDE.1996.492211](https://doi.org/10.1109/ICDE.1996.492211)) reports each change of an object that stands on a screen, after the commit or already when a writer asks for the lock. Crystal (Brun and others, 2013, [doi 10.1109/TSE.2013.28](https://doi.org/10.1109/TSE.2013.28)) tries merges in the background and tells developers about conflicts. Onay checks everything that was shown, so it also reports a row that newly meets the condition, and it stays quiet when a column outside the listing changes. The mathematics behind the test is a textbook fact about rectangles in communication complexity, and keeping rows of other tables next to a result is known from auxiliary views (Quass and others, 1996, [doi 10.1109/PDIS.1996.568677](https://doi.org/10.1109/PDIS.1996.568677)).
@@ -108,10 +108,11 @@ python -m onay tracker.db '{"bug": ["id", ["id", "title", "owner", "status"]]}'
 
 How long do approvals wait, and how often does the data change under them? We took four public records: voted edits of MusicBrainz, bulk writes in the Eclipse and Mozilla bug trackers, answers of persons to the plans of coding agents, and pull requests that agents wrote.
 
-* **Minutes are safe, days are not.** In both trackers no preview with a condition was overtaken within one minute. After one day it was 19 percent in Eclipse and 25 percent in Mozilla, after a week 39 and 42 percent. With the waits of today's coding agents it would have been one to three percent. We count changes by other persons only.
-* **Votes.** Of 2,456,840 edits, 1.3 percent were overtaken before the vote was over, and in 47 percent of these cases a quarter of the wait or more was still ahead.
+* **Minutes are safe, days are not.** We could recover the condition of 122 of 510 bulk writes in Eclipse and 107 of 869 in Mozilla. No preview of these was overtaken within one minute. After one day it was 19 percent in Eclipse (95 percent interval 10 to 29) and 25 percent in Mozilla (16 to 37), after a week 39 and 42 percent. With the waits of today's coding agents it would have been one to three percent. We count changes by other persons only.
+* **How early the notice comes.** Counted afterwards, for a wait of one day: when the first notice came, a quarter of the wait or more was still ahead for 13 of the 18 outdated previews in Eclipse and 18 of 25 in Mozilla. Of the 77 and 76 previews that held in the end, 3 and 2 had had a notice that was taken back, because somebody had undone the change.
+* **Votes.** Of 2,456,840 edits in MusicBrainz, 1.3 percent were overtaken before the vote was over, and in 47 percent of these cases a quarter of the wait or more was still ahead. Here changes by the proposer count, too. Another editor made 34 percent of them: that is 0.4 percent of all edits, with a quarter of the wait or more ahead in 79 percent of the cases (we had not planned to look at them apart).
 * **What other signals miss.** The versions of the listed rows, which is what a display lock reports, miss 39 percent (Eclipse) and 40 percent (Mozilla) of the previews that are outdated after a day, because a row that enters the selection was never listed. A notice at each write that falls under the condition misses none and is wrong for 4 and 5 percent of the previews that still hold. The watcher made no error in 348,144 comparisons with a new run of the preview.
-* **Reach.** The new values in the log are enough for 93 percent of 6,102 generated UPDATE and DELETE statements, and for 97 percent if the preview records the rows that were found in other tables.
+* **Reach.** The new values in the log are enough for 93 percent of the 6,102 generated UPDATE and DELETE statements that we could read (of 6,455), and for 97 percent if the preview records the rows that were found in other tables.
 
 What one change costs in SQLite, in microseconds, on a table of 388,806 bugs:
 
@@ -123,19 +124,19 @@ What one change costs in SQLite, in microseconds, on a table of 388,806 bugs:
 | the same without an index | 652 | 9,568 |
 | all previews run again, with the same indexes | 16,136 | 151,109 |
 
-With the right indexes the strongest rival is as fast as our watcher; what we save are these indexes and their upkeep. Both read the same log, which makes a write 45 microseconds longer. In DuckDB, on one thread, both take about 34.0 milliseconds with 100 open previews. Half of the notices reach a client of the service within 8 milliseconds.
+Without an index the strongest rival takes 6 and 11 times as long as our watcher, with the right indexes it is as fast; what we save are these indexes and their upkeep. Both read the same log, which makes a write 45 microseconds longer. In DuckDB, on one thread, both take about 34.0 milliseconds with 100 open previews. Half of the notices reach a client of the service within 8 milliseconds.
 
-**On the log of a database server.** In one run the watcher read the log that a PostgreSQL 16.16 server writes itself, without triggers. All 746,722 comparisons with a new run of the preview agreed, and half of the notices were known 3.4 milliseconds after the commit. Three conditions belong to these numbers:
+**On the log of a database server.** In one run there were no triggers: the watcher read what a PostgreSQL 16.16 server puts into its log anyway. All 746,722 comparisons with a new run of the preview agreed, and half of the notices were known 3.4 milliseconds after the commit. Three conditions belong to these numbers:
 
-* The server recorded complete old rows. That made the records of the log 30 percent longer; the images of whole pages, which the log also holds, are not counted. A write took 334 microseconds without waiting for the disk, and what the setting adds to it is less than we could measure.
-* A log of new rows alone leaves out long values that an update has not changed. In such a case one run of the preview query decides.
+* The server recorded complete new rows, which made the records of the log 30 percent longer. Previews with totals need the old rows as well, and with them it was 68 percent. The images of whole pages, which the log also holds, are not counted. A write took 334 microseconds without waiting for the disk, and what the setting adds to it is less than we could measure.
+* A log of new rows alone leaves out long values that an update has not changed. In such a case one run of the preview query decides, as it did for 1,262 of these comparisons.
 * The package itself works with SQLite and DuckDB. The programs of this run are in [`study/code/server_log/`](study/code/server_log), its plan is [`study/plan/PLAN_server_log.md`](study/plan/PLAN_server_log.md).
 
 Three of twelve expectations failed, and one could not be measured ([`results_onay/tables/expectations.csv`](results_onay/tables/expectations.csv)). All tables with intervals: [`results_onay/tables/tables.md`](results_onay/tables/tables.md).
 
 ## Where it does not help
 
-* **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice, and half of the answers to plans of agents came within 100 seconds. It pays where a proposal waits for hours or days.
+* **An answer within a minute.** Who sits beside the agent and answers at once has little use for a notice, and half of the answers to plans of agents came within 100 seconds. It is worth most where a proposal waits for a day or longer.
 * **Averages, groups and joins.** Our service does not decide them from the log. It watches what the statement reads and runs the preview query once for every change that may matter. The same holds for a selection through another table, unless the preview records the rows that were found there. With such a record a notice can also come while the list on the screen has stayed the same.
 * **A column that the preview leaves out.** If its value changes, nobody is told: the comparison covers what the person sees, no more.
 * **An answer every ten seconds is enough.** Running all open previews again every ten seconds costs less than watching every change as soon as more than about 14 changes per second arrive in SQLite (100 previews, combined indexes), or 260 if the upkeep of log and indexes counts, more than about 9 in PostgreSQL, and more than one in DuckDB. We had expected at least one hundred for SQLite and DuckDB.
@@ -144,7 +145,7 @@ Three of twelve expectations failed, and one could not be measured ([`results_on
 
 ## Notebooks for Google Colab
 
-[`Onay_Quickstart.ipynb`](Onay_Quickstart.ipynb) lets an agent propose, others write, and shows every notice. [`Onay_Benchmarks.ipynb`](Onay_Benchmarks.ipynb) repeats our measurements: it runs the tests in SQLite and DuckDB, checks both theorems on random previews, classifies all statements of the public corpus again and repeats the analysis of the Eclipse tracker from the public file, one line each, PASS or FAIL. A processor is enough, and no sign-in to any service is needed.
+[`Onay_Quickstart.ipynb`](Onay_Quickstart.ipynb) lets an agent propose, others write, and shows every notice. [`Onay_Benchmarks.ipynb`](Onay_Benchmarks.ipynb) repeats our measurements: it runs the tests in SQLite and DuckDB, checks both theorems on random previews, counts our numbers again from the stored rows, classifies all statements of the public corpus and repeats the analysis of the Eclipse tracker from the public file, one line each, PASS or FAIL. A processor is enough, and no sign-in to any service is needed.
 
 ## Repeating the experiments
 

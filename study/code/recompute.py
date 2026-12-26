@@ -36,12 +36,14 @@ def trackers(folder):
     for k, name in (("ecl", "eclipse"), ("moz", "mozilla")):
         f = glob.glob(os.path.join(folder, "**", f"pairs_{name}.csv.gz"), recursive=True)
         if not f: continue
-        n, bad = collections.Counter(), collections.Counter(); say = collections.defaultdict(lambda: [0, 0, 0, 0]); unseen = writes = 0; kinds, persons, day, who = collections.defaultdict(set), set(), set(), {}
+        n, bad = collections.Counter(), collections.Counter(); say = collections.defaultdict(lambda: [0, 0, 0, 0]); unseen = writes = early = back = 0; ones, left = {}, []; kinds, persons, day, who = collections.defaultdict(set), set(), set(), {}
         for r in csv.DictReader(gzip.open(f[0], "rt")):
             if r["variant"] != "main": continue
             g = (r["kind"], r["window"]); o = r["outdated"] == "1"; n[g] += 1; bad[g] += o; kinds[r["kind"]].add(r["write"]); persons.add(r["person"])
             if g == ("condition", "1 day"):
                 writes += 1; unseen += int(r["unseen"]) > 0; day.add(r["person"])
+                notice = r["when:ours"]; early += o and int(r["seconds"]) - int(notice) >= int(r["seconds"]) / 4; back += bool(notice) and not o; left += [1 - int(notice) / int(r["seconds"])] if o else []      # counted afterwards: a quarter of the wait was left at the first notice; a notice came and was withdrawn
+                q = ones.setdefault(r["person"], [0, 0]); q[0] += o; q[1] += 1
                 for c in r:
                     if c.startswith("said:"): v = say[c[5:]]; s = r[c] == "1"; v[0] += o; v[1] += o and not s; v[2] += not o; v[3] += (not o) and s
                 for tag, (way, sides) in SIGNALS.items():
@@ -51,7 +53,7 @@ def trackers(folder):
         for key, g in (("cond.1min", ("condition", "1 min")), ("cond.1d", ("condition", "1 day")), ("cond.7d", ("condition", "7 days")), ("list.1d", ("list", "1 day"))): out[f"{k}.{key}"] = pc(bad[g], n[g])
         m, f_ = (lambda w: pc(say[w][1], say[w][0])), (lambda w: pc(say[w][3], say[w][2]))
         out.update({f"{k}.rerun_unseen": pc(unseen, writes), f"{k}.versions.missed": m("versions of listed rows"), f"{k}.predicate.missed": m("change under the condition"), f"{k}.predicate.false": f_("change under the condition"), f"{k}.anywrite.false": f_("any write to the table"), f"{k}.hourly.missed": m("run again every hour")})
-        d = ("condition", "1 day"); out.update({f"{k}.writes": len(kinds["condition"]) + len(kinds["list"]), f"{k}.persons": len(persons), f"{k}.cond": len(kinds["condition"]), f"{k}.list": len(kinds["list"]), f"{k}.1d.n": n[d], f"{k}.1d.outdated": bad[d], f"{k}.1d.valid": n[d] - bad[d], f"{k}.1d.zero_bound": 100 * (1 - 0.05 ** (1 / bad[d])) if bad[d] else None, f"{k}.1d.persons": len(day)})
+        d = ("condition", "1 day"); out.update({f"{k}.writes": len(kinds["condition"]) + len(kinds["list"]), f"{k}.persons": len(persons), f"{k}.cond": len(kinds["condition"]), f"{k}.list": len(kinds["list"]), f"{k}.1d.n": n[d], f"{k}.1d.outdated": bad[d], f"{k}.1d.valid": n[d] - bad[d], f"{k}.1d.zero_bound": 100 * (1 - 0.05 ** (1 / bad[d])) if bad[d] else None, f"{k}.1d.persons": len(day), f"{k}.1d.quarter_left": early, f"{k}.1d.withdrawn": back, f"{k}.1d.list_n": n["list", "1 day"], f"{k}.1d.left_pct": 100 * st.median(left) if left else None}); out[f"{k}.cond.1d.lo"], out[f"{k}.cond.1d.hi"] = interval(ones)
         for (tag, side), p in who.items():
             a, b = sum(x for x, _ in p.values()), sum(y for _, y in p.values())
             if 0 < a < b: lo, hi = interval(p); out.update({f"{k}.sig.{tag}.{side}": 100 * a / b, f"{k}.sig.{tag}.{side}.lo": lo, f"{k}.sig.{tag}.{side}.hi": hi})
@@ -134,7 +136,7 @@ def repeat(folder):
                 else: out.update({k + "all_s": t / 1e6, k + "all_indexes": x["indexes"], k + "breakeven": t / (10 * w), k + "breakeven_sig2": t / (10 * w)})
         none = mid(e, "size", 100, "all, none"); out[f"time.{e}.100.all_none_s"] = none / 1e6; out[f"time.{e}.100.breakeven_none_sig2"] = none / (10 * out[f"time.{e}.100.watch_us"]); log = write(e, "none") - write(e, "no log"); out.update({f"time.{e}.write_us": write(e, "no log"), f"time.{e}.write_log_us": write(e, "none"), f"time.{e}.log_us": log, f"time.{e}.log_ms": log / 1e3})
     for k, n in (("one 100", "one"), ("types 100", "types100"), ("types 1000", "types1000"), ("column", "column")): out[f"time.sqlite.index.{n}_us"] = write("sqlite", k) - write("sqlite", "none")
-    for m in (100, 1000): out[f"time.sqlite.{m}.types"] = d["types"][str(m)]
+    for m in (100, 1000): out[f"time.sqlite.{m}.types"] = d["types"][str(m)]; out[f"time.sqlite.{m}.none_factor"] = mid("sqlite", "size", m, "touched, none") / mid("sqlite", "size", m, "watcher")
     W, V = ([sum(x["each"]["step_us"][d["warm"]:]) / len(x["each"]["step_us"][d["warm"]:]) for x in G["duckdb", "size", 100, way]] for way in ("watcher", "touched, none"))      # from the times of the single changes, which are stored for this setting
     ten = st.median(sum(x["each"]["step_us"]) / (len(x["each"]["step_us"]) // 10) for x in G["duckdb", "size", 100, "watcher, ten"]); out["time.duckdb.step_ratio"] = ten / st.median(W); out["time.sqlite.finger100_ms"] = mid("sqlite", "fingerprint", 100, "fingerprint") / 1e3; out["time.rounds"] = len({x["round"] for x in d["runs"]})
     for name, v in (("watch", W), ("rival", V)): out.update({f"time.duckdb.pairs.{name}": st.median(v) / 1e3, f"time.duckdb.pairs.{name}.lo": min(v) / 1e3, f"time.duckdb.pairs.{name}.hi": max(v) / 1e3})

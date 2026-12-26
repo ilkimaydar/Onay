@@ -1,8 +1,9 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	38d89b1cf1c30d847a7c9a1c4795c5dd693130dfe158824983ff91c8176a56ef	changed: words
-README.md	b79ce7713a06a8ed40d6de90906ea55d64a3c4ccd3dfa8d2954adb82b2e29a19	front page of the experiments, written for the public repository
+README.md	3ba85ea0d629c51817bfd44aba72e4f71be2ee1c0db8affe7c308f27f8f2f37f	front page of the experiments, written for the public repository
+code/exp/count_notices.py	7bab4658b75659e275468da6dd52a8b6c3acf8a2ff3d7f496bae1201fd93a9f5	changed: words of a comment
 code/exp/run_mb.py	f9c35938eda0643e3ad4e860d9e0df2cb6f448a456872ec130102fb0374a758b	words replaced in comments and texts, the program is the same
-code/recompute.py	1f02c0788d6b80b049d8e2f0442c66693f11cedab8ae48c3fb6a18df4cc7870e	words replaced in comments and texts, the program is the same
+code/recompute.py	5780232e9b380ca55eaf5d927022a9c6c5f9dc89238f568f16167ddb5274e648	words replaced in comments and texts, the program is the same
 code/server_log/cost.py	b7c3b3458652062d4700f0aca9abefaaad7853344938616af6e918c5b6b8c6eb	words replaced in comments and texts, the program is the same
 code/server_log/evaluate.py	d65258712ba3be4fba54a34a120f79ff80667d135711cfca59454b614f6b0245	words replaced in comments and texts, the program is the same
 code/server_log/exact.py	9a85dd47786badd2ce1eed0c46ab6c055cb3fe2c25054519256cebafa754a319	words replaced in comments and texts, the program is the same
@@ -24,4 +25,4 @@ plan/PLAN_R4.md	3612f69f77c5962e48f5398482385e3605e9331fa86c52a990ffd3ff4550d924
 plan/PLAN_R5.md	90280dda84cb326ccf838de201b26f8edc154a04c5a926e3ddb85f94f51c6b5a	words replaced in comments and texts, the program is the same
 plan/PLAN_server_log.md	9be0f3ef82a76100fea68d0b24503813b674131126b93fa18874745424980309	changed: who asked for it; who asked for it
 plan/README.md	0bd5d2ba6caa7fc36cfe21c0ba76579805284faa81e5539550c0763952bdfde4	words replaced in comments and texts, the program is the same
-results/numbers.json	2b3c1d8f7bd59a10bddea2eed27419acefadcc1ab369e94f0bb4852e5907e9ed	changed: folder of this repository; folder of this repository; the same; the same; the same; the same; the same; the same; the same; the same
+results/numbers.json	1b49202219a5876a218688a29048fb7fa407e85f6b2d17932edb08fb27e7e13d	changed: folder of this repository; folder of this repository; the same; the same; the same; the same; the same; the same; the same; the same

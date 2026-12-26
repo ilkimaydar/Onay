@@ -21,7 +21,7 @@
    "field": "block"
   },
   "rename": {
-   "the second block without what it records": "second block, values or rows not shown"
+   "the second block without what it records": "as in the second group, but values or rows not shown"
   },
   "title": "does the log alone tell whether the preview still holds?"
  },
@@ -203,7 +203,7 @@
    "field": "block"
   },
   "rename": {
-   "the second block without what it records": "second block, values or rows not shown"
+   "the second block without what it records": "as in the second group, but values or rows not shown"
   },
   "title": "is the log alone enough to bring the preview up to date?"
  },

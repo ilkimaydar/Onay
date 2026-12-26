@@ -15,7 +15,7 @@ Written by `export_onay_tables.py` from the files in this folder.
 | number of selected rows, sums (empty sum: 0) | no | yes |
 | first rows of an order and the number of all | no | yes |
 | average and the number of its values | no | yes |
-| second block, values or rows not shown | no | no |
+| as in the second group, but values or rows not shown | no | no |
 | averages, extreme values alone, distinct counts | no | no |
 | rows compared with an average or a count | no | no |
 | rows found or missing in another table | no | no |
@@ -89,7 +89,7 @@ Written by `export_onay_tables.py` from the files in this folder.
 | number of selected rows, sums (empty sum: 0) | no | yes |
 | first rows of an order and the number of all | no | no |
 | average and the number of its values | no | yes |
-| second block, values or rows not shown | no | no |
+| as in the second group, but values or rows not shown | no | no |
 | averages, extreme values alone, distinct counts | no | no |
 | rows compared with an average or a count | no | no |
 | rows found or missing in another table | no | no |
