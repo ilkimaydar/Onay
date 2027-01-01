@@ -32,7 +32,7 @@ def pyproject(p):
 
 def cff_authors(p, space):
     return "".join(f'{space}- family-names: {j(a["family"])}\n{space}  given-names: {j(a["given"])}\n' + (f'{space}  orcid: {j(a["orcid"])}\n' if a.get("orcid") else "") + f'{space}  affiliation: {j(a["affiliation"])}\n' for a in p["authors"]) \
-        or f'{space}- name: "Anonymous authors (nameless review)"\n'
+        or f'{space}- name: "Anonymous authors"\n'
 
 
 def cff(p):
