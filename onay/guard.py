@@ -119,15 +119,25 @@ def check(db, plan):
     faithful(db, plan)
 
 
+def new_values(plan, rows):
+    """the listed new values as (column, value): those of an UPDATE, and those of an INSERT that reads rows, whose listing is the new rows"""
+    if plan.kind == "update":
+        return [(c, r[i]) for (c, _), i in zip(plan.sets, plan.new_at) for r in rows[plan.before:]]
+    if plan.kind == "insert" and plan.cls == "reads":
+        into = plan.tree.this
+        names = [c.name for c in into.expressions] if isinstance(into, E.Schema) else plan.cols
+        return [(c, v) for r in rows for c, v in zip(names, r)]
+    return []                                   # an INSERT of given rows lists which keys are taken, not values
+
+
 def rounded(host, plan, rows):
     """a column of floating-point numbers that would store a listed new value as another number: a large whole number, also as text"""
     declared = {r[0].lower(): (r[1] or "").upper() for r in host.run("SELECT name, type FROM pragma_table_info(?1)", (plan.table,))}
-    for (c, _), i in zip(plan.sets, plan.new_at):
+    for c, value in new_values(plan, rows):
         d = declared.get(c.lower(), "")
         if any(w in d for w in ("REAL", "FLOA", "DOUB")) and not any(w in d for w in ("INT", "CHAR", "CLOB", "TEXT", "BLOB")):      # SQLite's rules for REAL
-            for r in rows[plan.before:]:
-                if not host.run("SELECT typeof(?1) NOT IN ('integer', 'text') OR CAST(?1 AS REAL) = CAST(?1 AS NUMERIC)", (r[i],))[0][0]:
-                    return c
+            if not host.run("SELECT typeof(?1) NOT IN ('integer', 'text') OR CAST(?1 AS REAL) = CAST(?1 AS NUMERIC)", (value,))[0][0]:
+                return c
     return None
 
 
@@ -138,11 +148,11 @@ def confirm(host, plan, rows, parts):
             program(host.db, p.select(host.newest(p.table)), (0,))
     except sqlite3.Error as e:
         raise Refused(f"the log of changes cannot answer this condition: {e}") from None
-    if plan.kind == "insert":
-        return
     c = rounded(host, plan, rows)
     if c:
         raise Refused(f"the column {c} holds floating-point numbers and would round a new value: the listed value would not be the stored one")
+    if plan.kind == "insert":
+        return
     listed = [r[0] for r in rows[plan.before:]]
     if plan.kind == "update" and (plan.tree.args.get("from_") or plan.tree.args.get("from")) and len(set(listed)) != len(listed):
         raise Refused("a row has several new values, one for each matching row of FROM: which one SQLite writes is not defined")

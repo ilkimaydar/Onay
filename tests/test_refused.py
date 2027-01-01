@@ -229,6 +229,9 @@ def test_new_value_that_the_column_would_round(tmp_path, value):
     a = service(tmp_path, ddl=ddl, fill="INSERT INTO bug VALUES (1,'a','a',1,0.5);", schema=schema)
     assert "would round" in refusal(a, f"UPDATE bug SET w = {value} WHERE id = 1")
     assert exact(a, f"UPDATE bug SET prio = {value}, w = 9007199254740992 WHERE id = 1") == "row"          # a column of whole numbers keeps it
+    rows = f"INSERT INTO bug (id, owner, tag, prio, w) SELECT id + 1, owner, 'b', 0, {value} FROM bug WHERE id = 1"          # its listing is the new rows
+    assert "would round" in refusal(a, rows)
+    assert exact(a, rows.replace(str(value), "0.25")) == "reads"
 
 
 # ---- what the watcher has to see
