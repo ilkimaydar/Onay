@@ -44,7 +44,8 @@
   "arxiv": "",
   "doi_preprint": "",
   "doi_software": "",
-  "space": "https://huggingface.co/spaces/ilkimaydar/Onay-demo"
+  "space": "https://huggingface.co/spaces/ilkimaydar/Onay-demo",
+  "website": "https://ilkimaydar.github.io/Onay/"
  },
  "tested": {
   "3.10": [

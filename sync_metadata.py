@@ -52,6 +52,8 @@ def bib(p):
 
 def badges(p):
     at, b, low = p["addresses"], [], p["package"]
+    if at.get("website"):
+        b.append(f"[![Website](https://img.shields.io/badge/Website-open-1f4b7a)]({at['website']})")
     if at["pypi"]:
         b.append(f"[![PyPI](https://img.shields.io/pypi/v/{low}.svg)]({at['pypi']})")
     if at["arxiv"]:
