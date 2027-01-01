@@ -105,6 +105,8 @@ python -m onay tracker.db '{"bug": ["id", ["id", "title", "owner", "status"]]}'
 | `chain` | rows found in other tables: `owner IN (SELECT name FROM account WHERE closed)` | yes, the preview records what was found there |
 | `reads` | averages, groups, joins | not in this package: each change that may matter costs one run of the preview query |
 
+`ORDER BY ... LIMIT` is read as SQLite reads it, including `NULLS FIRST` and `NULLS LAST`, `LIMIT -1` (no limit) and values of several types in one column. A statement that the preview cannot follow is refused with the reason: an `OFFSET` other than in `LIMIT 0, n`, a `LIMIT` that is not a whole number, `LIMIT` beside `FROM` or `USING`, a column number in `ORDER BY`, and in the class `first` a `COLLATE` in `ORDER BY` or an `ORDER BY` that SQLite itself rejects.
+
 ## What we measured
 
 How long do approvals wait, and how often does the data change under them? We took four public records: voted edits of MusicBrainz, bulk writes in the Eclipse and Mozilla bug trackers, answers of persons to the plans of coding agents, and pull requests that agents wrote.

@@ -10,12 +10,17 @@ classify() names its class (the table on the front page):
            the preview records these results with their keys
   reads    everything else: watched through the rows that the statement reads (never misses, may be too careful)
 A Plan gives the listing (what the approver sees) and, once the listing is known, the parts to watch.
+
+ORDER BY ... LIMIT is read as the database reads it: NULLS FIRST / LAST, LIMIT -1 for no bound, values of several kinds in one column.
+Refused, because the planner would read only a part of them: an OFFSET other than "LIMIT 0, n", a LIMIT that is not a whole number,
+LIMIT beside FROM or USING, a column number in ORDER BY and, for class first, COLLATE in ORDER BY and an ORDER BY that the database does not take (a total, for one).
 """
 import functools
 from dataclasses import dataclass, field
 
 import sqlglot
 import sqlglot.expressions as E
+from sqlglot.errors import ParseError
 
 VOLATILE = {"random", "rand", "randomblob", "uuid", "gen_random_uuid", "now", "currentdate", "currenttime", "currenttimestamp",
             "current_date", "current_time", "current_timestamp", "today", "getdate", "sysdate", "localtime", "localtimestamp", "date", "datetime", "julianday", "strftime", "unixepoch"}
@@ -59,6 +64,29 @@ def text(e, dialect):
     return e.sql(dialect=dialect)
 
 
+def whole(e):
+    """the value of a whole-number literal, also signed or in parentheses; None for anything else"""
+    sign = 1
+    while isinstance(e, (E.Paren, E.Neg, E.Pos)):
+        sign, e = -sign if isinstance(e, E.Neg) else sign, e.this
+    return sign * int(e.this) if isinstance(e, E.Literal) and not e.is_string and e.this.isdigit() else None
+
+
+def of_the_write(sql, dialect, word):
+    """is the keyword written outside all parentheses, so that it belongs to the write itself?"""
+    depth = 0
+    for k in sqlglot.Dialect.get_or_raise(dialect).tokenize(sql):
+        depth += {"L_PAREN": 1, "R_PAREN": -1}.get(k.token_type.name, 0)
+        if depth == 0 and k.token_type.name == word:
+            return True
+    return False
+
+
+def rank(v):
+    """where a value stands among values of other kinds, as in SQLite: numbers, then texts, then blobs"""
+    return (2 if isinstance(v, bytes) else 1 if isinstance(v, str) else 0), v
+
+
 @dataclass
 class Part:
     """rows of one table whose listing must stay as it was"""
@@ -87,7 +115,12 @@ class Plan:
     def __init__(self, sql, schema, dialect="sqlite"):
         """schema: {table: (key column, [columns])}"""
         self.sql, self.schema, self.dialect = sql, schema, dialect
-        trees = [t for t in sqlglot.parse(sql, read=dialect) if t is not None]
+        try:
+            trees = [t for t in sqlglot.parse(sql, read=dialect) if t is not None]
+        except ParseError:
+            if of_the_write(sql, dialect, "OFFSET"):
+                raise Refused("OFFSET in a write is not supported") from None
+            raise
         if len(trees) != 1 or not isinstance(trees[0], (E.Update, E.Delete, E.Insert)):
             raise Refused("one UPDATE, DELETE or INSERT is needed")
         self.tree = t = trees[0]
@@ -104,6 +137,7 @@ class Plan:
         self.key, self.cols = schema[self.table]
         self.where = t.args.get("where")
         self.order, self.limit = t.args.get("order"), t.args.get("limit")
+        self.most = self._most()                 # LIMIT: at most so many rows; negative: no bound; None: no LIMIT
         self.sets = []
         if isinstance(t, E.Update):
             for s in t.expressions:
@@ -115,6 +149,37 @@ class Plan:
                 self.sets.append((c, s.expression))
         self.kind = type(t).__name__.lower()
         self.cls, self.why = self.classify()
+        self.terms = self._terms()
+
+    def _most(self):
+        """the number after LIMIT; what would be read only in part is refused"""
+        lim = self.limit
+        if self.tree.args.get("offset") is not None:
+            raise Refused("OFFSET in a write is not supported")
+        if lim is None:
+            return None
+        x = lim.args.get("expression") if isinstance(lim, E.Limit) else None
+        n = -1 if isinstance(x, E.Var) and x.name.upper() == "ALL" else whole(x)      # Var ALL: how sqlglot reads a negative LIMIT
+        if n is None or lim.this is not None or lim.expressions or lim.args.get("limit_options"):
+            raise Refused("only LIMIT with a whole number is supported in a write")
+        off = lim.args.get("offset")
+        if off is not None and (whole(off) is None or whole(off) > 0):                # a negative offset is none
+            raise Refused("OFFSET in a write is not supported")
+        return n
+
+    def _terms(self):
+        """ORDER BY of a statement with LIMIT: (expression, descending, NULLs first) of every term, as the dialect reads it"""
+        if self.limit is None or self.order is None:
+            return []
+        r = []
+        for o in self.order.expressions:
+            e = o.this
+            if whole(e) is not None:
+                raise Refused("a column number in ORDER BY is not supported in a write with LIMIT")
+            if self.cls == "first" and e.find(E.Collate) is not None:                  # the planner compares the values itself
+                raise Refused("COLLATE in ORDER BY is not supported in a write with LIMIT")
+            r.append((e, bool(o.args.get("desc")), bool(o.args.get("nulls_first"))))
+        return r
 
     def _name(self, n):
         for x in self.schema:
@@ -374,11 +439,18 @@ class Plan:
             p = self._row_part(self.where, self.sets); rows = run(p.select(self.table)); p.shown = {r[0]: tuple(r[1:]) for r in rows}
             return rows, [p]
         if self.cls == "first":
-            terms = [(o.this if isinstance(o, E.Ordered) else o, bool(isinstance(o, E.Ordered) and o.args.get("desc"))) for o in (self.order.expressions if self.order else [])]
+            if self.order is not None:                      # the database has to take the order itself: it refuses totals, for one
+                try:
+                    run(f"SELECT {self.alias}.{self.key} FROM {self.table} AS {self.alias} ORDER BY {', '.join(text(o, d) for o in self.order.expressions)} LIMIT 0")
+                except Exception as x:
+                    raise Refused(f"ORDER BY: {x}") from None
             # LIMIT without an order means "any n rows"; the service fixes them by the order of the keys
-            p = self._row_part(self.where, self.sets, [e for e, _ in terms]); n = int(self.limit.expression.this); k = len(terms)
-            rk = lambda r: tuple((Down((v is not None, v if v is not None else 0)) if desc else (v is not None, v if v is not None else 0)) for v, (_, desc) in zip(r[len(r) - k:], terms)) + (r[0],)
-            rows = sorted(run(p.select(self.table)), key=rk)[:n]                     # NULL is the smallest value, as in SQLite; the key breaks ties
+            terms = self.terms; p = self._row_part(self.where, self.sets, [e for e, _, _ in terms]); n = self.most; k = len(terms)
+            def rk(r):                                      # the place of a listed row; the key breaks ties
+                return tuple((0 if first else 2,) if v is None else (1, Down(rank(v)) if desc else rank(v)) for v, (_, desc, first) in zip(r[len(r) - k:], terms)) + (rank(r[0]),)
+            rows = sorted(run(p.select(self.table)), key=rk)
+            if n >= 0:
+                rows = rows[:n]
             p.shown = {r[0]: tuple(r[1:]) for r in rows}
             if len(rows) == n and n > 0:
                 m = rk(rows[-1]); p.bound = lambda r: not (m < rk(r))
@@ -388,9 +460,9 @@ class Plan:
         if self.cls == "extreme":
             a, largest, rest = self._extreme(); w = all_of(rest)
             p = self._row_part(w, self.sets, [a]); al = run(p.select(self.table)); vs = [r[-1] for r in al if r[-1] is not None]
-            m = (max(vs) if largest else min(vs)) if vs else None
+            m = (max(vs, key=rank) if largest else min(vs, key=rank)) if vs else None
             rows = [r for r in al if m is not None and r[-1] == m]; p.shown = {r[0]: tuple(r[1:]) for r in rows}
-            p.bound = (lambda r: r[-1] is not None) if m is None else (lambda r: r[-1] is not None and (r[-1] >= m if largest else r[-1] <= m))
+            p.bound = (lambda r: r[-1] is not None) if m is None else (lambda r: r[-1] is not None and (rank(r[-1]) >= rank(m) if largest else rank(r[-1]) <= rank(m)))
             return rows, [p]
         if self.cls == "lookup":
             parts = []; tree = self.tree.copy()
@@ -418,6 +490,8 @@ class Plan:
 
     # ---- everything else: the rows that the statement reads
     def _reads(self, run):
+        if self.limit is not None and self.why == "join":          # such a statement could be listed but not run
+            raise Refused("LIMIT together with FROM or USING is not supported in a write")
         d = self.dialect; parts = []
         refs = [(tb, tb.alias or tb.name) for tb in self.tree.find_all(E.Table)]
         for tb, al in refs:
@@ -446,19 +520,20 @@ class Plan:
             q = q.where(self.where.this.copy())
         for c, e in self.sets:
             q = q.select(E.column(c, table=self.alias), E.alias_(e.copy(), c + "_new"))
-        if self.order is not None:
-            q = q.order_by(*[o.copy() for o in self.order.expressions], E.column(self.key, table=self.alias))
-        if self.limit is not None:
-            q = q.limit(int(self.limit.expression.this))
+        if self.order is not None or self.limit is not None:
+            q = q.order_by(*[o.copy() for o in (self.order.expressions if self.order else [])], E.column(self.key, table=self.alias))
+        if self.limit is not None and self.most >= 0:
+            q = q.limit(self.most)
         self.listing_sql = q.distinct().sql(dialect=d) if (extra is not None or self.tree.args.get("using")) else q.sql(dialect=d)
         return run(self.listing_sql), parts
 
     def final(self, rows):
-        """the statement to run once the preview is confirmed; first n rows are named by their keys"""
-        if self.cls != "first":
+        """the statement to run once the preview is confirmed. With LIMIT the listed rows are named by their keys:
+        SQLite takes ORDER BY and LIMIT in a write only when it was built with an option"""
+        if self.limit is None:
             return self.sql
         t = self.tree.copy(); t.set("order", None); t.set("limit", None)
-        keys = E.In(this=E.column(self.key), expressions=[E.Literal.string(r[0]) if isinstance(r[0], str) else E.Literal.number(r[0]) for r in rows] or [E.Null()])
+        keys = E.In(this=E.column(self.key), expressions=[E.convert(r[0]) for r in rows] or [E.Null()])
         t.set("where", E.Where(this=E.And(this=E.Paren(this=self.where.this.copy()), expression=keys) if self.where is not None else keys)); return t.sql(dialect=self.dialect)
 
     @property
