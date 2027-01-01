@@ -7,13 +7,17 @@ Every open preview is a resource, preview://<number>. The server reads the log o
 the protocol's own message "resource updated" when a preview stops being true, or becomes true again.
 Run: python -m onay DATABASE.db '{"bug": ["id", ["id", "owner", ...]]}'
 
-The steps are those of the service of our experiments (study/code/watch/service.py); here it also checks its inputs, says
-in words what is wrong, and can take its log and its triggers out of the database again.
+A statement is refused, with the reason, when its preview would not be true to it (Plan.unfollowed, guard.check and
+guard.confirm), and the approving transaction commits only if exactly the listed rows were changed, to the listed values
+(guard.write). The steps are those of the service of our experiments (study/code/watch/service.py), which does not refuse
+these; here the service also checks its inputs, says in words what is wrong, and can take its log and its triggers out of
+the database again.
 """
 import contextlib, json, os, re, sqlite3
 
 import sqlglot
 
+from . import guard
 from .hosts import SQLiteHost, Watch
 from .plan import Plan, Refused
 
@@ -21,11 +25,12 @@ from .plan import Plan, Refused
 class Approvals:
     """Approvals(path, {table: (key, [columns])}): previews of writes on one SQLite file, and a notice when one of them stops being true.
 
-    propose(sql)     opens a preview; returns (its number, news)
+    propose(sql)     opens a preview; returns (its number, news). Refused (a ValueError) with the reason if the preview would not be true to the statement
     look(number)     what a person reads: statement, rows, listing, differs (the rows that have changed since), holds
     news()           changes since the last call: {number: True if the preview holds, False if it does not}
     refresh(number)  the preview of the same write in the current state
-    approve(number)  computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written
+    approve(number)  computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written, False if not,
+                     Refused if the write would change anything but the listed rows to the listed values
     withdraw(number) closes a preview without writing
     tidy(), leave()  shorten the log; take log and triggers out of the database
 
@@ -38,11 +43,14 @@ class Approvals:
         self.schema = self._checked(schema)
         self.before = self.db.execute("PRAGMA journal_mode").fetchone()[0]
         self.db.execute("PRAGMA journal_mode=WAL"); self.db.execute("PRAGMA synchronous=NORMAL")
+        self.db.execute("PRAGMA recursive_triggers=ON")           # a REPLACE conflict then runs the delete triggers: the log sees the row that goes
         self.host = SQLiteHost(self.db, self.schema, stamp=True)
         for t in self.schema:
             self.host.govern(t); self.host.pos[t] = self.host.position(t)
         self.watch = Watch(self.host, together=True); self.shown = {}; self.changed = {}; self.n = 0; self.version = None
         self.now = {}                                             # previews that the log cannot decide: the rows of the last run
+        self.told = {}                                            # what was said last about each preview
+        self.again = False                                        # True: a condition raised an error on a new row; previews are run again
 
     def _checked(self, schema):
         """the tables and columns that were named, compared with the database"""
@@ -70,18 +78,31 @@ class Approvals:
             raise ValueError(f"there is no open preview {pid!r}; open are: {', '.join(self.watch.open) or 'none'}")
         return pid
 
+    def _preview(self, sql, cls=None):
+        """plan and preview of a statement; Refused if the preview would not be true to it.
+        cls: the class of the preview that is open: one that was taken from the rows read is taken the same way again"""
+        try:
+            plan = Plan(sql, self.schema)
+            if cls == "reads":
+                plan.by_text = cls, plan.why
+            guard.check(self.db, plan); rows, parts = plan.preview(self.host.run); guard.confirm(self.host, plan, rows, parts)
+        except sqlglot.errors.SqlglotError as e:
+            found = getattr(e, "errors", None)
+            why = re.sub(r"<class '[\w.]*?(\w+)'>", lambda m: m.group(1).upper(), found[0].get("description", "") if found else "")
+            raise Refused(f"this is no SQL that can be read ({why or 'syntax'})") from None
+        except (sqlite3.Error, sqlite3.Warning) as e:
+            raise Refused(f"the database refuses the statement: {e}") from None
+        return plan, rows, parts
+
     def _take(self, pid, sql):
         self.db.execute("BEGIN")                                  # one snapshot for the log and the preview
         try:
-            said = self._step(); plan = Plan(sql, self.schema); rows, parts = plan.preview(self.host.run)
-        except sqlglot.errors.ParseError as e:
-            why = re.sub(r"<class '[\w.]*?(\w+)'>", lambda m: m.group(1).upper(), e.errors[0].get("description", "") if e.errors else "")
-            raise Refused(f"this is no SQL that can be read ({why or 'syntax'})") from None
-        except sqlite3.OperationalError as e:
-            raise Refused(f"the database refuses the statement: {e}") from None
+            plan, rows, parts = self._preview(sql); said = self._step()       # after: a refused statement leaves the news for the next call
         finally:
             self.db.execute("COMMIT")
-        self.watch.add(pid, plan, parts); self.shown[pid] = rows; self.changed.pop(pid, None)
+        if pid in self.watch.open:                                # refresh: the old preview goes only when the new one stands
+            self.watch.drop(pid); self.now.pop(pid, None); said.pop(pid, None)
+        self.watch.add(pid, plan, parts); self.shown[pid] = rows; self.changed.pop(pid, None); self.told[pid] = True
         if not plan.exact:
             self.now[pid] = rows
         return said
@@ -92,22 +113,30 @@ class Approvals:
 
     def refresh(self, pid):
         """the preview of the same write in the current state; returns the news of the other previews"""
-        pid = self._open(pid); sql = self.watch.open[pid][0].sql; self.watch.drop(pid); self.now.pop(pid, None); return self._take(pid, sql)
+        pid = self._open(pid); return self._take(pid, self.watch.open[pid][0].sql)
 
     def withdraw(self, pid):
         """closes a preview without writing"""
-        pid = self._open(pid); self.watch.drop(pid); self.shown.pop(pid); self.changed.pop(pid, None); self.now.pop(pid, None)
+        pid = self._open(pid); self.watch.drop(pid); self.shown.pop(pid); self.changed.pop(pid, None); self.now.pop(pid, None); self.told.pop(pid)
+        if not self.watch.open:
+            self.again = False                                    # back to the log, from here on
 
     def approve(self, pid):
-        """computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written"""
-        pid = self._open(pid); plan = self.watch.open[pid][0]; self.db.execute("BEGIN IMMEDIATE")
+        """computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written, False if it has changed.
+        Refused, and nothing written, if the statement can no longer be previewed or would change anything but the listed rows to the listed values"""
+        pid = self._open(pid); opened = self.watch.open[pid][0]; self.db.execute("BEGIN IMMEDIATE")
         try:
-            now = Plan(plan.sql, self.schema).preview(self.host.run)[0]; same = self._same(now, pid)
+            plan, now, _ = self._preview(opened.sql, opened.cls); same = self._same(now, pid)
             if same:
-                self.db.execute(plan.final(now))
-            self.db.execute("COMMIT" if same else "ROLLBACK")
+                guard.write(self.host, plan, now)
+            try:
+                self.db.execute("COMMIT" if same else "ROLLBACK")
+            except sqlite3.Error as e:                            # a deferred constraint is checked here
+                raise Refused(f"the database refuses the write: {e}") from None
         except BaseException:
-            self.db.execute("ROLLBACK"); raise
+            if self.db.in_transaction:                            # ON CONFLICT ROLLBACK ends it by itself
+                self.db.execute("ROLLBACK")
+            raise
         if same:
             self.withdraw(pid)
         return same
@@ -121,20 +150,51 @@ class Approvals:
             self.db.execute("COMMIT")
 
     def _step(self):
+        if not self.again:
+            try:
+                said = self._watched()
+            except sqlite3.Error:                                 # a condition or a new value raises an error on a new row
+                self.again = True
+        if self.again:
+            said = self._run_all()
+        self.told.update(said)
+        for pid in said:
+            self.changed[pid] = self.host.last_stamp()
+        return said
+
+    def _watched(self):
+        """the changes as the log shows them"""
         said = self.watch.step()
         for pid in [p for p in said if p in self.now]:            # rows that the statement reads have changed: one run of the preview query decides
-            plan = self.watch.open[pid][0]; was = self._same(self.now[pid], pid); rows, parts = Plan(plan.sql, self.schema).preview(self.host.run)
+            plan = self.watch.open[pid][0]; was = self._same(self.now[pid], pid); again = Plan(plan.sql, self.schema); again.by_text = "reads", again.why
+            rows, parts = again.preview(self.host.run)
             self.watch.drop(pid); self.watch.add(pid, plan, parts); self.now[pid] = rows; is_ = self._same(rows, pid)
             if is_ == was:
                 said.pop(pid)
             else:
                 said[pid] = is_
-        for pid in said:
-            self.changed[pid] = self.host.last_stamp()
+        return said
+
+    def _run_all(self):
+        """after such an error, and until no preview is open: every preview is run again; one that cannot be run does not hold"""
+        said = {}
+        for t in self.schema:
+            self.host.pos[t] = self.host.position(t)
+        for pid, (plan, _, _) in self.watch.open.items():
+            again = Plan(plan.sql, self.schema)
+            if plan.cls == "reads":
+                again.by_text = "reads", again.why
+            try:
+                self.now[pid] = again.preview(self.host.run)[0]
+            except (sqlite3.Error, Refused):
+                self.now[pid] = None
+            holds = self.now[pid] is not None and self._same(self.now[pid], pid)
+            if holds != self.told[pid]:
+                said[pid] = holds
         return said
 
     def _same(self, rows, pid):
-        return sorted(rows, key=repr) == sorted(self.shown[pid], key=repr)
+        return sorted(map(repr, rows)) == sorted(map(repr, self.shown[pid]))      # the same values of the same kind: 5 is not 5.0 here
 
     def news(self):
         """previews whose answer has changed since the last call: {number: does it hold?}"""
@@ -146,8 +206,11 @@ class Approvals:
     def look(self, pid, listing=20):
         """what a person reads before approving. listing: how many rows are shown (None: all); rows is the number of all, differing_rows of those that have changed"""
         pid = self._open(pid); plan, parts, w = self.watch.open[pid]
-        if pid in self.now:
-            a, b = ({r[0]: r[1:] for r in x} for x in (self.shown[pid], self.now[pid])); holds = self._same(self.now[pid], pid)
+        if pid in self.now and self.now[pid] is None:
+            holds = False; differs = [{"row": None, "error": "the statement raises an error on the rows as they are now"}]
+        elif pid in self.now:                                     # a looked-up value is named by its column and the key of its row
+            name = lambda r: r[:2] if isinstance(r[0], str) and r[0].endswith(" of row") else r[0]
+            a, b = ({name(r): r[1:] for r in x} for x in (self.shown[pid], self.now[pid])); holds = self._same(self.now[pid], pid)
             differs = [{"row": k, "shown": a.get(k), "now": b.get(k)} for k in sorted(set(a) | set(b), key=repr) if a.get(k) != b.get(k)]
         else:
             holds = w.holds; differs = [{"row": k, "shown": parts[i].shown.get(k), "now": x} for (i, k), x in w.diff.items()]
@@ -213,7 +276,11 @@ def serve(path, schema, ms=10, approve=True):
     async def commit(preview: str) -> str:
         """Commits the write if its preview is still the one that was shown. Only after a person has said yes to this preview."""
         def call():
-            done = a.approve(preview); return a.step(), {"committed": done}
+            try:
+                out = {"committed": a.approve(preview)}
+            except Refused as e:
+                out = {"committed": False, "refused": str(e)}
+            return a.step(), out
         return await answer(call)
     if approve:
         s.tool(name="approve")(commit)

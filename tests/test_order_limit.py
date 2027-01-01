@@ -204,10 +204,12 @@ def load(name, path):
 
 
 def test_statements_of_the_experiments_are_previewed_as_by_the_planner_that_ran():
-    """study/code/watch is the code of the experiments, unchanged. On the statements of their random test both planners must give the same class, listing, parts, bounds and final statement"""
+    """study/code/watch is the code of the experiments, unchanged. On the statements of their random test both planners must give the same class, listing, parts, bounds and final statement.
+    One difference is meant: where a selection that is used as one value returns several rows, SQLite takes one of them, and the package leaves the choice to the database (class reads).
+    There both have to list the same rows of the table and run the same statement"""
     ran = load("ran_exact", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "study", "code", "exp", "run_exact.py"))
     assert ran.Plan is not Plan
-    r, classes = random.Random(0), set()
+    r, classes, several = random.Random(0), set(), 0
     for _ in range(3000):
         sql = ran.statement(r)
         db = sqlite3.connect(":memory:", isolation_level=None)
@@ -217,6 +219,12 @@ def test_statements_of_the_experiments_are_previewed_as_by_the_planner_that_ran(
         new, old = Plan(sql, ran.SCHEMA), ran.Plan(sql, ran.SCHEMA)
         assert (new.cls, new.why, new.exact) == (old.cls, old.why, old.exact), sql
         (rows, parts), (rows_ran, parts_ran) = new.preview(runner(db)), old.preview(runner(db))
+        if new.cls != old.cls:
+            assert (new.cls, old.cls, new.why) == ("reads", "chain", "a selection used as one value has several"), sql
+            assert sorted(x[0] for x in rows) == sorted(x[0] for x in rows_ran if not isinstance(x[0], str)), sql     # the others name a recorded value
+            assert new.final(rows) == old.final(rows_ran), sql
+            several += 1
+            continue
         assert rows == rows_ran, sql
         assert [(p.table, p.names, p.exprs, p.where, p.shown) for p in parts] == [(p.table, p.names, p.exprs, p.where, p.shown) for p in parts_ran], sql
         for p, q in zip(parts, parts_ran):
@@ -224,4 +232,4 @@ def test_statements_of_the_experiments_are_previewed_as_by_the_planner_that_ran(
             assert [p.bound is None or p.bound(x) for x in every] == [q.bound is None or q.bound(x) for x in every], sql
         assert new.final(rows) == old.final(rows_ran), sql
         classes.add(new.cls)
-    assert classes == {"row", "first", "extreme", "lookup", "chain", "reads"}
+    assert classes == {"row", "first", "extreme", "lookup", "chain", "reads"} and 0 < several < 300

@@ -7,6 +7,8 @@ This folder holds what is behind our measurements: the service and its watchers,
 ## Start here
 The notebook `Onay_Benchmarks.ipynb` at the top of the repository repeats the main measurements and says PASS or FAIL for each number. `python verify_onay_theory.py` and `python verify_onay_harness.py` run the tests and count our numbers again from the stored rows.
 
+`code/` holds the programs as they ran. The package in [`../onay/`](../onay) has been repaired since: its planner and service refuse statements whose preview would not be true to them (see the front page).
+
 ## Folders
 | folder | content |
 |---|---|

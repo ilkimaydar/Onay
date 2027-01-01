@@ -14,6 +14,12 @@ A Plan gives the listing (what the approver sees) and, once the listing is known
 ORDER BY ... LIMIT is read as the database reads it: NULLS FIRST / LAST, LIMIT -1 for no bound, values of several kinds in one column.
 Refused, because the planner would read only a part of them: an OFFSET other than "LIMIT 0, n", a LIMIT that is not a whole number,
 LIMIT beside FROM or USING, a column number in ORDER BY and, for class first, COLLATE in ORDER BY and an ORDER BY that the database does not take (a total, for one).
+
+The rule is to refuse rather than guess. Before preview() takes a listing it also refuses (unfollowed()): WITH, a conflict clause, DEFAULT VALUES,
+a schema prefix on a table, IN followed by a table name, ORDER BY without LIMIT, functions that read the clock or the connection,
+rowid under a name that the table does not declare, and a subquery in SET that reads the table being changed and may be worked out after
+rows have changed. Where SQL takes one value out of several rows, the class chain gives way to the class reads.
+What only the database can say is in guard.py.
 """
 import functools
 from dataclasses import dataclass, field
@@ -25,6 +31,20 @@ from sqlglot.errors import ParseError
 VOLATILE = {"random", "rand", "randomblob", "uuid", "gen_random_uuid", "now", "currentdate", "currenttime", "currenttimestamp",
             "current_date", "current_time", "current_timestamp", "today", "getdate", "sysdate", "localtime", "localtimestamp", "date", "datetime", "julianday", "strftime", "unixepoch"}
 AGG = (E.Max, E.Min, E.Sum, E.Avg, E.Count, E.ArrayAgg, E.GroupConcat, E.Stddev, E.Variance)
+TIMED = {"date", "time", "datetime", "julianday", "unixepoch", "strftime", "timediff"}      # they read the clock when no time is given
+COUNTERS = {"changes", "total_changes", "last_insert_rowid"}                               # what the connection did last
+ROWID = {"rowid", "_rowid_", "oid"}
+COMPARE = (E.EQ, E.NEQ, E.GT, E.GTE, E.LT, E.LTE, E.NullSafeEQ, E.NullSafeNEQ)
+
+
+def affinity(declared):
+    """the type affinity that SQLite gives a column of this declared type: it decides how two values are compared"""
+    d = (declared or "").upper()
+    if "INT" in d:
+        return "number"
+    if "CHAR" in d or "CLOB" in d or "TEXT" in d:
+        return "text"
+    return "none" if "BLOB" in d or not d else "number"
 
 
 class Refused(ValueError):
@@ -44,6 +64,11 @@ def conj(e):
 def all_of(cs):
     cs = list(cs)
     return functools.reduce(lambda a, b: E.And(this=a, expression=b), [E.Paren(this=c.copy()) for c in cs]) if cs else None
+
+
+def literal(v):
+    """a value read from the database, written into a statement"""
+    return E.Null() if v is None else E.Literal.string(v) if isinstance(v, str) else E.convert(v)
 
 
 def volatile(tree):
@@ -149,7 +174,10 @@ class Plan:
                 self.sets.append((c, s.expression))
         self.kind = type(t).__name__.lower()
         self.cls, self.why = self.classify()
+        self.by_text = self.cls, self.why        # preview() can go from this class to reads, for the data of one call
         self.terms = self._terms()
+        self.before = 0                          # listed entries before the first row of the table: the looked-up and recorded values
+        self.new_at = []                         # where the new values of SET stand in the listed entry of a row
 
     def _most(self):
         """the number after LIMIT; what would be read only in part is refused"""
@@ -226,7 +254,7 @@ class Plan:
         q = s.this if isinstance(s, E.Subquery) else None
         return isinstance(q, E.Select) and len(q.expressions) == 1 and q.expressions[0].find(*AGG) is not None and not q.args.get("group")
 
-    def _extreme(self):
+    def _extreme(self, strict=False):
         cs = conj(self.where); hit = None
         for i, c in enumerate(cs):
             if isinstance(c, E.EQ):
@@ -241,6 +269,8 @@ class Plan:
         f = q.expressions[0].unalias(); src = q.args.get("from_") or q.args.get("from")
         if src is None or not isinstance(src.this, E.Table) or src.this.name.lower() != self.table.lower() or not isinstance(f.this, E.Column) or f.this.name.lower() != a.name.lower():
             return None
+        if strict and (not self._simple(q) or any(c.table and c.table.lower() != src.this.alias_or_name.lower() for c in q.find_all(E.Column))):
+            return None                                           # the inner selection reads the outer row, or is not a plain one
         strip = lambda e: E.Paren(this=e.copy()).transform(lambda n: E.column(n.name) if isinstance(n, E.Column) else n).this.sql()
         inner = {strip(x) for x in conj(q.args.get("where"))}; outer = {strip(x) for j, x in enumerate(cs) if j != i}
         if not inner <= outer:                                    # the affected rows must satisfy the inner condition
@@ -250,7 +280,12 @@ class Plan:
             return None
         return a, isinstance(f, E.Max), [x for j, x in enumerate(cs) if j != i]
 
-    def _lookup(self, s):
+    @staticmethod
+    def _simple(q):
+        """a selection with nothing but its columns, one table and a condition (a LIMIT, say, would change what it returns)"""
+        return not any(v and k not in ("expressions", "from_", "from", "where") for k, v in q.args.items())
+
+    def _lookup(self, s, strict=False):
         q = s.this if isinstance(s, E.Subquery) else None
         if not isinstance(q, E.Select) or len(q.expressions) != 1 or any(q.args.get(k) for k in ("group", "having", "joins", "distinct", "order")):
             return None
@@ -269,7 +304,11 @@ class Plan:
             a, b = b, a
         if not (isinstance(a, E.Column) and a.name.lower() == ukey.lower() and isinstance(b, (E.Literal, E.Neg))):
             return None
-        return u, ukey, next((c for c in ucols if c.lower() == y.name.lower()), None), b
+        found = next((c for c in ucols if c.lower() == y.name.lower()), None)
+        mine = ("", src.this.alias_or_name.lower())                  # a column of the outer row would be no value of one given row
+        if strict and (found is None or not self._simple(q) or a.table.lower() not in mine or y.table.lower() not in mine or isinstance(b, E.Neg) and not isinstance(b.this, E.Literal)):
+            return None
+        return u, ukey, found, b
 
     # ---- inner selections (Proposition 1 (e))
     def canonical(self):
@@ -382,9 +421,9 @@ class Plan:
         return r
 
     def _chain(self, run):
-        """records the inner selections from the inside out, puts their values into the statement, and goes on with a statement without subqueries"""
+        """records the inner selections from the inside out, puts their values into the statement, and goes on with a statement without subqueries;
+        a selection used as one value that has several takes the statement to the class reads: the database has to say which one it takes"""
         d = self.dialect; t = self.canonical(); parts = []; shown = []
-        lit = lambda v: E.Null() if v is None else E.Literal.string(v) if isinstance(v, str) else E.convert(v)
         while True:
             s = next((x for x in t.find_all(E.Subquery) if not any(y is not x for y in x.find_all(E.Subquery))), None)
             if s is None:
@@ -394,11 +433,121 @@ class Plan:
             shown += [(f"{n}.{c.name} of row", *r) for r in got]; vs = list(dict.fromkeys(r[1] for r in got))
             if isinstance(s.parent, E.In) and s.parent.args.get("query") is s:
                 i = s.parent
-                if vs: i.set("query", None); i.set("expressions", [lit(v) for v in vs])
+                if vs: i.set("query", None); i.set("expressions", [literal(v) for v in vs])
                 else: i.replace(E.false())
-            else: s.replace(lit(vs[0] if vs else None))
+            elif len(vs) > 1 and d == "sqlite":                     # DuckDB refuses to run such a statement
+                self.cls, self.why = "reads", "a selection used as one value has several"
+                return self._reads(run)
+            else: s.replace(literal(vs[0] if vs else None))
         q = Plan(t.sql(dialect=d), self.schema, d); rows, ps = q.preview(run)
+        self.before, self.new_at = len(shown) + q.before, q.new_at
         return shown + rows, parts + ps
+
+    # ---- refuse rather than guess
+    def unfollowed(self):
+        """Why a preview would not be true to the statement, or None. preview() asks this; classify() does not,
+        so the classes and the counts over the corpus stay as they are."""
+        t = self.tree
+        if t.find(E.With):
+            return "WITH is not supported in a write"
+        if t.args.get("alternative") or t.args.get("conflict"):
+            return "a conflict clause (OR REPLACE, OR IGNORE, ON CONFLICT and the like) is not supported in a write"
+        if self.kind == "insert" and t.expression is None:
+            return "DEFAULT VALUES does not give the new row"
+        if any(x.db or x.catalog for x in t.find_all(E.Table)):
+            return "a table name with a schema prefix is not supported in a write"
+        if any(x.args.get("field") is not None for x in t.find_all(E.In)):
+            return "IN followed by the name of a table is not supported in a write; write IN (SELECT column FROM table)"
+        if self.order is not None and self.limit is None:
+            return "ORDER BY without LIMIT is not supported in a write"
+        for f in t.find_all(E.Func):
+            n = (f.name if isinstance(f, E.Anonymous) else "strftime" if isinstance(f, E.TimeToStr) else type(f).__name__).lower()
+            given = f.expressions if isinstance(f, E.Anonymous) else f.this
+            if n in COUNTERS or n in TIMED and (not given or any(x.is_string and x.this.lower() in ("now", "subsec", "subsecond") for x in f.find_all(E.Literal))):
+                return f"{n} changes by itself"
+        for c in t.find_all(E.Column):
+            if c.name.lower() in ROWID and c.name.lower() not in (x.lower() for x in self.schema[self._home(c, t)][1]):
+                return f"{c.name} is not kept in the log of changes; name the key column instead"
+        if self.dialect == "sqlite" and any(self._late(e) for _, e in self.sets):
+            return "a subquery in SET reads the table that the statement changes and may be worked out after rows have changed"
+        return None
+
+    def _late(self, expression):
+        """Is a subquery of this SET expression that reads the changed table possibly worked out after rows have changed? SQLite works it out
+        once, before the first row changes, only if it looks at no row outside and is reached in every row (not through CASE, coalesce, AND, IN)."""
+        found = [s for s in expression.find_all(E.Subquery, E.Exists) if not any(isinstance(p, (E.Subquery, E.Exists)) for p in self._up(s, expression))]
+        for s in found:
+            if not any(x.name.lower() == self.table.lower() for x in s.find_all(E.Table)):
+                continue
+            p = s
+            while p is not expression:
+                p = p.parent
+                if not isinstance(p, (E.Paren, E.Add, E.Sub, E.Mul, E.Div, E.Mod, E.Neg, E.DPipe, E.Cast)):
+                    return True
+            if any(self._source(c, s) is None for c in s.find_all(E.Column)):
+                return True
+        return False
+
+    def _source(self, c, tree):
+        """the table of a column if a selection inside tree has it (the nearest one first, as SQLite looks), else None"""
+        for p in self._up(c, tree):
+            src = (p.args.get("from_") or p.args.get("from")) if isinstance(p, E.Select) else None
+            if src is None:
+                continue
+            for tb in [src.this] + [j.this for j in p.args.get("joins") or []]:
+                name = next((x for x in self.schema if x.lower() == tb.name.lower()), None) if isinstance(tb, E.Table) else None
+                if name and (c.table.lower() == tb.alias_or_name.lower() if c.table else c.name.lower() in (x.lower() for x in self.schema[name][1])):
+                    return name
+        return None
+
+    def _home(self, c, tree):
+        """the table of a column, as SQLite finds it: in a selection around it, else the table that is written"""
+        return self._source(c, tree) or self.table
+
+    def _alike(self, run):
+        """SQLite compares the result of a subquery by the type affinity of its column, and a recorded value that stands in its place has none.
+        True if no comparison in the statement can tell the two apart: every such result is stored by SET, used inside an expression,
+        or compared with a column of the same affinity (SQLite only). A column without type affinity (declared without a type or as BLOB)
+        gives no recorded value: it holds 5 and 5.0, which are equal as values and not the same to a statement."""
+        tree = self.canonical() if self.cls == "chain" else self.tree
+        types = {}
+
+        def kind(column):
+            table = self._home(column, tree)
+            if table not in types:
+                types[table] = {r[0].lower(): affinity(r[1]) for r in run(f"SELECT name, type FROM pragma_table_info('{table}')")}
+            return types[table].get(column.name.lower(), "number")               # rowid
+
+        def bare(e):
+            while isinstance(e, (E.Paren, E.Collate)):
+                e = e.this
+            return e
+
+        for s in tree.find_all(E.Subquery):
+            column = s.this.expressions[0].unalias()
+            if isinstance(column, E.Column) and kind(column) == "none":
+                return False
+            node = s
+            while isinstance(node.parent, (E.Paren, E.Collate)):
+                node = node.parent
+            p = node.parent
+            if isinstance(p, E.In):
+                if node.arg_key == "expressions":                                 # a value in a list counts without affinity either way
+                    continue
+                other = p.this if node.arg_key == "query" else None
+            elif isinstance(p, COMPARE) or isinstance(p, E.Is) and not isinstance(p.expression, (E.Null, E.Boolean)):
+                if p.parent is tree and p.arg_key == "expressions":               # SET column = (subquery): stored, not compared
+                    continue
+                other = p.expression if node is p.this else p.this
+            elif isinstance(p, (E.Between, E.Like, E.ILike, E.Glob, E.Subquery, E.Tuple, E.Values)) or isinstance(p, E.Case) and node.arg_key == "this" \
+                    or isinstance(p, E.If) and node.arg_key == "this" and p.parent.args.get("this") is not None:
+                other = None
+            else:
+                continue                                                          # inside arithmetic or a function: no affinity either way
+            other = bare(other)
+            if not isinstance(other, E.Column) or not isinstance(column, E.Column) or kind(other) != kind(column):
+                return False
+        return True
 
     # ---- what is shown
     def _own(self, trees):
@@ -424,6 +573,7 @@ class Plan:
         d = self.dialect
         shown = self._own([where] + [e for _, e in sets] + list(order))
         shown += [c for c, _ in sets if c not in shown]
+        self.new_at = [1 + len(shown) + i for i in range(len(sets))]
         names = list(shown) + [c + " new" for c, _ in sets] + [f"order {i}" for i in range(len(order))]
         q = lambda c: f"{self.alias}.{c}"
         exprs = [q(c) for c in shown] + [f"({text(e, d)})" for _, e in sets] + [f"({text(e, d)})" for e in order]
@@ -431,7 +581,16 @@ class Plan:
         return Part(self.table, self.key, names, exprs, text(w, d) if w is not None else None, self.alias)
 
     def preview(self, run):
-        """run(sql) -> rows. Takes the preview, returns (rows of the listing, parts to watch)."""
+        """run(sql) -> rows. Takes the preview, returns (rows of the listing, parts to watch); Refused if it would not be true to the statement."""
+        why = self.unfollowed()
+        if why:
+            raise Refused(why)
+        self.cls, self.why = self.by_text
+        # classify() goes by the shape of the statement alone; before a listing is taken the inner selection has to be a plain one over its own table
+        if self.cls == "extreme" and self._extreme(strict=True) is None or self.cls == "lookup" and any(self._lookup(x, strict=True) is None for x in self.tree.find_all(E.Subquery)):
+            self.cls, self.why = "reads", "the inner selection is not a plain one over its own table"
+        if self.dialect == "sqlite" and self.cls in ("lookup", "chain") and not self._alike(run):
+            self.cls, self.why = "reads", "a recorded value would not be compared as the subquery is"
         d = self.dialect
         if self.cls == "row":
             if self.kind == "insert":
@@ -469,10 +628,11 @@ class Plan:
             for s in [x for x in tree.find_all(E.Subquery)]:
                 u, ukey, y, k = self._lookup(s)
                 p = Part(u, ukey, [y], [f"{u}.{y}"], f"{u}.{ukey} = {text(k, d)}", u); got = run(p.select(u)); p.shown = {r[0]: tuple(r[1:]) for r in got}; parts.append(p)
-                v = got[0][1] if got else None
-                s.replace(E.Null() if v is None else E.Literal.string(v) if isinstance(v, str) else sqlglot.parse_one(repr(v)))
+                s.replace(literal(got[0][1] if got else None))
             q = Plan(tree.sql(dialect=d), self.schema, d); rows, ps = q.preview(run)
-            return [(f"{p.table}.{p.names[0]} of row", k, *v) for p in parts for k, v in p.shown.items()] + rows, parts + ps      # the looked-up values are shown, too
+            found = [(f"{p.table}.{p.names[0]} of row", k, *v) for p in parts for k, v in p.shown.items()]
+            self.before, self.new_at = len(found) + q.before, q.new_at
+            return found + rows, parts + ps                                              # the looked-up values are shown, too
         if self.cls == "chain":
             return self._chain(run)
         return self._reads(run)
@@ -493,6 +653,9 @@ class Plan:
         if self.limit is not None and self.why == "join":          # such a statement could be listed but not run
             raise Refused("LIMIT together with FROM or USING is not supported in a write")
         d = self.dialect; parts = []
+        # USING, NATURAL and * read columns that the statement does not name: then every column of the tables read is watched
+        wide = any(j.args.get("using") or j.args.get("method") for j in self.tree.find_all(E.Join)) or any(
+            isinstance(x, E.Star) or isinstance(x, E.Column) and isinstance(x.this, E.Star) for s in self.tree.find_all(E.Select) for x in s.expressions)
         refs = [(tb, tb.alias or tb.name) for tb in self.tree.find_all(E.Table)]
         for tb, al in refs:
             name = self._name(tb.name); key, cols = self.schema[name]; low = {c.lower() for c in cols}
@@ -502,8 +665,11 @@ class Plan:
                     used.add(c.name.lower())
             if name == self.table:
                 used |= {c.lower() for c, _ in self.sets}
-            show = [c for c in cols if c.lower() in used and c != key]
-            p = Part(name, key, show, [f"{name}.{c}" for c in show], None, name)
+            show = [c for c in cols if (wide or c.lower() in used) and c != key]
+            # a column without type affinity holds 5 and 5.0, which are equal as values and not the same to a statement: the type is watched, too
+            bare = {r[0].lower() for r in run(f"SELECT name, type FROM pragma_table_info('{name}')") if affinity(r[1]) == "none"} if self.dialect == "sqlite" else set()
+            typed = [c for c in show if c.lower() in bare]
+            p = Part(name, key, show + [f"typeof {c}" for c in typed], [f"{name}.{c}" for c in show] + [f"typeof({name}.{c})" for c in typed], None, name)
             if any(q.table == p.table and q.names == p.names for q in parts):
                 continue
             p.shown = {r[0]: tuple(r[1:]) for r in run(p.select(name))}; parts.append(p)
@@ -520,6 +686,7 @@ class Plan:
             q = q.where(self.where.this.copy())
         for c, e in self.sets:
             q = q.select(E.column(c, table=self.alias), E.alias_(e.copy(), c + "_new"))
+        self.new_at = [2 + 2 * i for i in range(len(self.sets))]
         if self.order is not None or self.limit is not None:
             q = q.order_by(*[o.copy() for o in (self.order.expressions if self.order else [])], E.column(self.key, table=self.alias))
         if self.limit is not None and self.most >= 0:

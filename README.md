@@ -17,8 +17,8 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 
 <p align="center"><img src="results_onay/figures/example.png" width="560" alt="A person reads a preview of four bugs for thirty minutes. After five minutes another user closes one of them, after ten minutes a new one is filed. A check at the commit refuses after thirty minutes; with a notice the person sees both changes at once."></p>
 
-1. **An exact notice from the log** (`Approvals.news`). At each look the watcher reads the rows that have changed since the last one; for previews that the log can decide, it never reads the table. If several transactions lie between two looks, it answers for the last one, so a change that was undone in between is not reported. For previews that list their rows (not averages or counts) together with the values that decide, it needs only the new values from the log. For which previews this is possible can be proved. The package recognizes the common forms and says which of them a statement has; others it treats as not decidable from the log.
-2. **The check at the end stays** (`Approvals.approve`). The preview is computed again inside the transaction that writes. If it is not the one that was shown, nothing is written.
+1. **An exact notice from the log** (`Approvals.news`). At each look the watcher reads the rows that have changed since the last one; for previews that the log can decide, it never reads the table. If several transactions lie between two looks, it answers for the last one, so a change that was undone in between is not reported. For previews whose listed rows can each be judged one by one (looked-up rows and subquery results recorded), it needs only the new values from the log; averages and groups are not among them. For which previews this is possible can be proved. The package recognizes the common forms and says which of them a statement has; others it treats as not decidable from the log.
+2. **The check at the end stays** (`Approvals.approve`). The preview is computed again inside the transaction that writes. If it is not the one that was shown, nothing is written. The write is kept only if it changed exactly the listed rows, to the listed values.
 
 **Older work.** Warning a reader early is an old idea. A display lock (Stathatos and others, 1996, [doi 10.1109/ICDE.1996.492211](https://doi.org/10.1109/ICDE.1996.492211)) reports each change of an object that stands on a screen, after the commit or already when a writer asks for the lock. Crystal (Brun and others, 2013, [doi 10.1109/TSE.2013.28](https://doi.org/10.1109/TSE.2013.28)) tries merges in the background and tells developers about conflicts. Onay checks everything that was shown, so it also reports a row that newly meets the condition, and it stays quiet when a column outside the listing changes. The mathematics behind the test is a textbook fact about rectangles in communication complexity, and keeping rows of other tables next to a result is known from auxiliary views (Quass and others, 1996, [doi 10.1109/PDIS.1996.568677](https://doi.org/10.1109/PDIS.1996.568677)).
 
@@ -105,7 +105,22 @@ python -m onay tracker.db '{"bug": ["id", ["id", "title", "owner", "status"]]}'
 | `chain` | rows found in other tables: `owner IN (SELECT name FROM account WHERE closed)` | yes, the preview records what was found there |
 | `reads` | averages, groups, joins | not in this package: each change that may matter costs one run of the preview query |
 
-`ORDER BY ... LIMIT` is read as SQLite reads it, including `NULLS FIRST` and `NULLS LAST`, `LIMIT -1` (no limit) and values of several types in one column. A statement that the preview cannot follow is refused with the reason: an `OFFSET` other than in `LIMIT 0, n`, a `LIMIT` that is not a whole number, `LIMIT` beside `FROM` or `USING`, a column number in `ORDER BY`, and in the class `first` a `COLLATE` in `ORDER BY` or an `ORDER BY` that SQLite itself rejects.
+`ORDER BY ... LIMIT` is read as SQLite reads it, including `NULLS FIRST` and `NULLS LAST`, `LIMIT -1` (no limit) and values of several types in one column. Where a subquery that is used as one value returns several rows, SQLite takes one of them, and the preview is of class `reads` (`.cls` after `preview()`); so is a statement that compares a value found in another table with a column of another type, or takes one from a column without a type (or of type BLOB).
+
+### What is refused
+
+The rule is to refuse rather than guess. `propose` raises `Refused` with the reason, and the server answers `{"refused": ...}`, when the preview would not be true to the statement:
+
+* `WITH`; a conflict clause in the statement (`OR REPLACE`, `OR IGNORE`, `ON CONFLICT` and the like); for an UPDATE or INSERT, `ON CONFLICT REPLACE` or `IGNORE` in the definition of the table;
+* a write that would run a trigger of yours, or a foreign-key action that changes a table;
+* a table name with a schema prefix, a table of the same name in another schema, `DEFAULT VALUES`, `IN table_name`, `rowid`, `_rowid_` or `oid` where the table declares no column of that name, a column that you did not name to `Approvals`;
+* functions that read the clock or the connection (`date('now')`, `changes()`), and random ones;
+* a subquery in `SET` that reads the table that is changed and may be worked out after rows have changed;
+* a new value that a column of floating-point numbers would round; an `UPDATE ... FROM` that gives a row several new values;
+* an `OFFSET` other than in `LIMIT 0, n`, a `LIMIT` that is not a whole number, `LIMIT` beside `FROM` or `USING`, `ORDER BY` without `LIMIT`, a column number in `ORDER BY`, and in the class `first` a `COLLATE` in `ORDER BY` or an `ORDER BY` that SQLite itself rejects;
+* any statement that SQLite compiles differently from what the preview reads in it.
+
+`approve` runs the statement inside its transaction and keeps it only if the log and the count of changed rows show exactly the listed rows, with the listed new values; otherwise it raises `Refused` and nothing is written. A constraint of the database (a key that is taken, for one) shows at this point. These checks belong to `Approvals`; `Plan` alone makes those that follow from the statement and the rows.
 
 ## What we measured
 
@@ -115,7 +130,7 @@ How long do approvals wait, and how often does the data change under them? We to
 * **How early the notice comes.** Counted afterwards, for a wait of one day: when the first notice came, a quarter of the wait or more was still ahead for 13 of the 18 outdated previews in Eclipse and 18 of 25 in Mozilla. Of the 77 and 76 previews that held in the end, 3 and 2 had had a notice that was taken back, because somebody had undone the change.
 * **Votes.** Of 2,456,840 edits in MusicBrainz, taken from the 44 percent of the dump that was read, 1.3 percent were overtaken before the vote was over, and in 47 percent of these cases a quarter of the wait or more was still ahead. Here changes by the proposer count, too. Another editor made 34 percent of them: that is 0.4 percent of all edits, with a quarter of the wait or more ahead in 79 percent of the cases (we had not planned to look at them apart).
 * **What other signals miss.** The versions of the listed rows, which is what a display lock reports, miss 39 percent (Eclipse) and 40 percent (Mozilla) of the previews that are outdated after a day, because a row that enters the selection was never listed. A notice at each write that falls under the condition misses none and is wrong for 4 and 5 percent of the previews that still hold. For previews that the log can decide, the watcher made no error in 348,144 comparisons with a new run of the preview.
-* **Reach.** In a synthetic corpus of generated UPDATE and DELETE statements, the new values in the log are enough for 93 percent of the 6,102 that we could read (of 6,455) if the preview shows the ordering or extreme value, and for 97 percent if it also records the rows that were found in other tables. Statements that call the clock (such as `CURRENT_DATE`) are counted there with the time of the preview. The package refuses them, so its own share is lower; we did not count by how much.
+* **Reach.** In a synthetic corpus of generated UPDATE and DELETE statements, the new values in the log are enough for 93 percent of the 6,102 that we could read (of 6,455) if the preview shows the ordering or extreme value, and for 97 percent if it also records the rows that were found in other tables. Statements that call the clock (such as `CURRENT_DATE`) are counted there with the time of the preview. The package refuses them and other forms (see above), so its own share is lower; we did not count by how much.
 
 What one change costs in SQLite, in microseconds, on a table of 388,806 bugs:
 
@@ -144,7 +159,8 @@ Three of twelve expectations failed, and one could not be measured ([`results_on
 * **A column that the preview leaves out.** If its value changes, nobody is told: the comparison covers the preview as recorded, with the rows beyond the 20 that `look` shows and the recorded rows of other tables, and no more.
 * **An answer every ten seconds is enough.** Running all open previews again every ten seconds costs less than watching every change as soon as more than about 14 changes per second arrive in SQLite (100 previews, combined indexes), or 260 with a single index if the upkeep of log and index counts, more than about 9 in PostgreSQL, and more than one in DuckDB. We had expected at least one hundred for SQLite and DuckDB.
 * **Many changes per second in DuckDB.** A step of the watcher takes tens of milliseconds there, for ten changes hardly longer than for one. Let it read the log once per second, not after every change. In two of six earlier repetitions it had been 1.7 and 2.5 times as slow as the rival; in the last run, planned for this question, no repetition was slow.
-* **Writes past the log.** If somebody changes the data where the log does not see it, only the check at the commit remains.
+* **A statement that fails on the new data.** If a changed row makes a condition or a new value raise an error (`json_extract` on a text that is no JSON, for one), the preview does not hold, and until all previews are closed `news()` runs all of them again after each change.
+* **Writes past the log.** If somebody changes the data where the log does not see it, only the check at the commit remains. One way in SQLite: an `INSERT OR REPLACE` or `UPDATE OR REPLACE` of another connection that removes a second row, through a UNIQUE column, writes no line for that row unless the connection has `PRAGMA recursive_triggers = ON`.
 
 ## Notebooks for Google Colab
 
@@ -191,10 +207,10 @@ python plot_onay_figures.py        # results_onay/figures/*.pdf and *.png
 
 ## Structure
 
-* [`onay/`](onay): the package. `plan.py` (from a statement to its preview and its class), `watcher.py` (the two watchers), `hosts.py` (log and queries in SQLite and DuckDB), `service.py` (approvals, server for the Model Context Protocol), `selftest.py`.
+* [`onay/`](onay): the package. `plan.py` (from a statement to its preview and its class), `watcher.py` (the two watchers), `hosts.py` (log and queries in SQLite and DuckDB), `service.py` (approvals, server for the Model Context Protocol), `guard.py` (what only the database can say about a statement), `selftest.py`.
 * [`study/`](study): programs, plan, tests and results of the experiments; start with [`study/README.md`](study/README.md) and [`study/DATA_SOURCES.md`](study/DATA_SOURCES.md) (addresses, checksums and licences of all public data).
 * [`project.json`](project.json) with name, author, version and addresses; [`sync_metadata.py`](sync_metadata.py) writes them into all other files.
-* [`verify_onay_theory.py`](verify_onay_theory.py), [`verify_onay_harness.py`](verify_onay_harness.py), [`run_onay_benchmarks.py`](run_onay_benchmarks.py), [`export_onay_tables.py`](export_onay_tables.py), [`plot_onay_figures.py`](plot_onay_figures.py), [`figures/`](figures), [`tests/`](tests) (the notice against the statement itself, run on a copy of the database, on statements and writes that hypothesis draws, `python -m pytest tests`).
+* [`verify_onay_theory.py`](verify_onay_theory.py), [`verify_onay_harness.py`](verify_onay_harness.py), [`run_onay_benchmarks.py`](run_onay_benchmarks.py), [`export_onay_tables.py`](export_onay_tables.py), [`plot_onay_figures.py`](plot_onay_figures.py), [`figures/`](figures), [`tests/`](tests) (the notice against the statement itself, run on a copy of the database, on statements and writes that hypothesis draws; the refused forms; `python -m pytest tests`).
 
 ## Questions and faults
 

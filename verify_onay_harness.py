@@ -37,7 +37,7 @@ def main():
     import onay as package
     names = [m.name for m in pkgutil.walk_packages(package.__path__, "onay.") if not m.name.endswith("selftest")]
     check("every module of the package can be loaded", all(importlib.import_module(n) for n in names), f"{len(names)} modules")
-    # study/ holds the code as it ran. plan.py of the package has changed since (ORDER BY and LIMIT are read in full, or the statement is refused), so the
+    # study/ holds the code as it ran. plan.py of the package has changed since (a statement whose preview would not be true to it is refused), so the
     # copy in study/ is held against its checksum here, and tests/test_order_limit.py holds the two planners against each other on the statements of the experiments
     listed = {x[2]: x[1] for x in (line.split("\t") for line in text("study", "MANIFEST.tsv").split("\n")) if len(x) == 3}
     with open(os.path.join(ROOT, "study", "code", "watch", "plan.py"), "rb") as f:
@@ -45,7 +45,7 @@ def main():
     same = text("onay", "watcher.py") == text("study", "code", "watch", "watcher.py")
     a, b = text("onay", "hosts.py").split("\n"), text("study", "code", "watch", "hosts.py").split("\n")
     new, old = [x for x in a if x not in b], [x for x in b if x not in a]      # a time stamp that every version of SQLite knows, and two messages in words
-    check("sources equal those of the experiments, but for plan.py", same and as_ran and len(new) <= 7 and len(old) <= 3 and all("julianday" in x or "made" in x or "raise ValueError" in x for x in new), f"watcher.py equal; plan.py of the experiments unchanged in study/; hosts.py but for {len(new)} lines (time stamp, messages); service.py has the same steps and more messages")
+    check("sources equal those of the experiments, but for plan.py", same and as_ran and len(new) <= 7 and len(old) <= 3 and all("julianday" in x or "made" in x or "raise ValueError" in x for x in new), f"watcher.py equal; plan.py of the experiments unchanged in study/; hosts.py but for {len(new)} lines (time stamp, messages); service.py has the same steps, more checks and more messages")
     r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", "tests/test_combined.py", cwd=os.path.join(ROOT, "study", "code"))
     check("unit tests of the experiments (the part on DuckDB only if duckdb is installed)", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
