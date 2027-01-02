@@ -1,0 +1,9 @@
+   80000  sqlite watcher                    tx   4000 mean        56.0 us  open     537.9 ms  memory     2.4 MB  notices   27 6fbb76efb532b08d
+   80000  sqlite affected, one index        tx   4000 mean        58.2 us  open     137.3 ms  memory     2.5 MB  notices   27 6fbb76efb532b08d  runs 57
+   80000  dbsp   dbsp, new rows             tx   4000 mean        71.9 us  open     227.3 ms  memory   118.7 MB  notices   27 6fbb76efb532b08d
+ 1500000  sqlite affected, one index        tx   4000 mean        63.2 us  open     249.7 ms  memory    23.7 MB  notices   27 6fbb76efb532b08d  runs 57
+ 1500000  sqlite watcher                    tx   4000 mean        59.2 us  open    8685.5 ms  memory     5.8 MB  notices   27 6fbb76efb532b08d
+ 1500000  dbsp   dbsp, new rows             tx   4000 mean        89.3 us  open    4260.6 ms  memory  1577.1 MB  notices   27 6fbb76efb532b08d
+  388806  sqlite watcher                    tx   4000 mean        73.9 us  open    5080.5 ms  memory     4.8 MB  notices   27 6fbb76efb532b08d
+  388806  sqlite affected, one index        tx   4000 mean        69.5 us  open     304.4 ms  memory    23.8 MB  notices   27 6fbb76efb532b08d  runs 57
+  388806  dbsp   dbsp, new rows             tx   4000 mean        91.3 us  open    1008.1 ms  memory   322.2 MB  notices   27 6fbb76efb532b08d

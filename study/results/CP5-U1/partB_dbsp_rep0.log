@@ -1,0 +1,5 @@
+      10  dbsp   dbsp, new rows             tx     60 mean      1282.6 us  open    2047.2 ms  memory   399.0 MB  notices    1 41d2365415c1ed5f
+     100  dbsp   dbsp, new rows             tx    200 mean      1347.3 us  open    2083.8 ms  memory   399.0 MB  notices    2 dd1cd31150c59a15
+  1 (T1)  dbsp   dbsp, new rows             tx    200 mean      1155.6 us  open    1958.6 ms  memory   386.9 MB  notices    0 4f53cda18c2baa0c
+  1 (T2)  dbsp   dbsp, new rows             tx    200 mean      1788.0 us  open    2451.7 ms  memory   397.4 MB  notices    0 4f53cda18c2baa0c
+  1 (T3)  dbsp   dbsp, new rows             tx    200 mean      1158.2 us  open    1933.4 ms  memory   385.2 MB  notices    0 4f53cda18c2baa0c

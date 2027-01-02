@@ -1,0 +1,14 @@
+queued A 0 2027-01-01T15:52:06Z
+start A 0 2027-01-01T16:45:13Z
+chained B 0 done 2027-01-01T16:51:18Z exit 0
+chained C 0 done 2027-01-01T16:52:06Z exit 0
+chained A 1 done 2027-01-01T16:54:57Z exit 0
+chained B 1 done 2027-01-01T16:57:34Z exit 0
+chained C 1 done 2027-01-01T16:58:18Z exit 0
+chained A 2 done 2027-01-01T17:01:20Z exit 0
+chained B 2 done 2027-01-01T17:04:04Z exit 0
+again B 0 (dbsp only) done 2027-01-01T17:05:04Z exit 0
+again B 1 (dbsp only) done 2027-01-01T17:05:25Z exit 0
+chained C 2 done 2027-01-01T17:05:25Z exit 0
+end A 0 2027-01-01T17:05:25Z exit 0
+queued B 0 2027-01-01T17:05:25Z

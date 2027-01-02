@@ -1,0 +1,21 @@
+  1 (T1)  sqlite reads, no index            tx    200 mean    107295.8 us  open     759.8 ms  memory   308.0 MB  notices    0 4f53cda18c2baa0c  runs 176
+  1 (T1)  duckdb reads                      tx    200 mean      9825.3 us  open     721.5 ms  memory   331.0 MB  notices    0 4f53cda18c2baa0c  runs 176
+  1 (T1)  dbsp   dbsp, new rows             tx    200 mean      1122.1 us  open    1993.6 ms  memory   386.9 MB  notices    0 4f53cda18c2baa0c
+  1 (T1)  sqlite reads, index               tx    200 mean     11278.2 us  open     850.4 ms  memory   355.1 MB  notices    0 4f53cda18c2baa0c  runs 176
+  1 (T1)  sqlite again, index               tx    200 mean     11690.3 us  open     409.0 ms  memory    90.3 MB  notices    0 4f53cda18c2baa0c  runs 200
+  1 (T2)  duckdb reads                      tx    200 mean     19052.2 us  open     737.1 ms  memory   323.6 MB  notices    0 4f53cda18c2baa0c  runs 159
+  1 (T2)  sqlite reads, no index            tx    200 mean     62074.3 us  open     739.1 ms  memory   288.1 MB  notices    0 4f53cda18c2baa0c  runs 159
+  1 (T2)  sqlite reads, index               tx    200 mean     18703.0 us  open     672.9 ms  memory   322.9 MB  notices    0 4f53cda18c2baa0c  runs 159
+  1 (T2)  sqlite again, index               tx    200 mean     21186.8 us  open     461.9 ms  memory    84.4 MB  notices    0 4f53cda18c2baa0c  runs 200
+  1 (T2)  dbsp   dbsp, new rows             tx    200 mean       954.9 us  open    1960.7 ms  memory   397.5 MB  notices    0 4f53cda18c2baa0c
+  1 (T3)  sqlite reads, index               tx    200 mean       397.7 us  open     680.0 ms  memory   311.3 MB  notices    0 4f53cda18c2baa0c  runs 161
+  1 (T3)  sqlite again, index               tx    200 mean       427.7 us  open     399.9 ms  memory    84.3 MB  notices    0 4f53cda18c2baa0c  runs 200
+  1 (T3)  duckdb reads                      tx    200 mean      6536.5 us  open     640.4 ms  memory   295.0 MB  notices    0 4f53cda18c2baa0c  runs 161
+  1 (T3)  sqlite reads, no index            tx    200 mean     22127.5 us  open     708.0 ms  memory   274.9 MB  notices    0 4f53cda18c2baa0c  runs 161
+  1 (T3)  dbsp   dbsp, new rows             tx    200 mean      1746.5 us  open    3182.4 ms  memory   387.6 MB  notices    0 4f53cda18c2baa0c
+     100  dbsp   dbsp, new rows             tx    200 mean      1253.6 us  open    2487.6 ms  memory   398.3 MB  notices    2 dd1cd31150c59a15
+      10  dbsp   dbsp, new rows             tx     60 mean       994.5 us  open    1957.0 ms  memory   398.2 MB  notices    1 41d2365415c1ed5f
+      10  sqlite reads, no index            tx     60 mean    664768.8 us  open    5034.6 ms  memory  1877.7 MB  notices    1 41d2365415c1ed5f  runs 544
+      10  duckdb reads                      tx     60 mean     97228.8 us  open    3861.2 ms  memory  1908.6 MB  notices    1 41d2365415c1ed5f  runs 544
+      10  sqlite reads, index               tx     60 mean     64682.5 us  open    4576.9 ms  memory  1923.6 MB  notices    1 41d2365415c1ed5f  runs 544
+      10  sqlite again, index               tx     60 mean     69909.6 us  open    3209.1 ms  memory   318.2 MB  notices    1 41d2365415c1ed5f  runs 600

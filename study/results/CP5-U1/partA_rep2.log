@@ -1,0 +1,22 @@
+       1  sqlite watcher                    tx  10000 mean        13.3 us  open      35.7 ms  memory     2.4 MB  notices    1 ae4c70463efa2d1a
+       1  sqlite affected, one index        tx  10000 mean        13.1 us  open      18.0 ms  memory     2.4 MB  notices    1 ae4c70463efa2d1a  runs 1
+       1  dbsp   dbsp, old and new rows     tx  10000 mean        13.1 us  open       0.2 ms  memory     1.6 MB  notices    1 ae4c70463efa2d1a
+       1  duckdb watcher                    tx    200 mean      2684.3 us  open      64.1 ms  memory    17.1 MB  notices    0 4f53cda18c2baa0c
+       1  dbsp   dbsp, new rows             tx  10000 mean        82.3 us  open     813.5 ms  memory   319.3 MB  notices    1 ae4c70463efa2d1a
+       1  sqlite affected, no index         tx  10000 mean        16.2 us  open      36.3 ms  memory     2.4 MB  notices    1 ae4c70463efa2d1a  runs 1
+    1000  sqlite affected, no index         tx    600 mean     11926.8 us  open   40181.0 ms  memory   103.3 MB  notices   65 53fdf5840580cd30  runs 143
+    1000  sqlite watcher                    tx    600 mean       541.8 us  open   42908.0 ms  memory   102.7 MB  notices   65 53fdf5840580cd30
+    1000  sqlite affected, one index        tx    600 mean       745.6 us  open    2139.2 ms  memory   127.2 MB  notices   65 53fdf5840580cd30  runs 143
+    1000  dbsp   dbsp, old and new rows     tx    600 mean        27.1 us  open       0.2 ms  memory     1.5 MB  notices   65 53fdf5840580cd30
+    1000  dbsp   dbsp, new rows             tx    600 mean       128.0 us  open    4083.8 ms  memory   349.1 MB  notices   65 53fdf5840580cd30
+     100  sqlite watcher                    tx   8000 mean        58.9 us  open    3925.6 ms  memory     6.2 MB  notices   33 c80b99c0fe81e72a
+     100  dbsp   dbsp, old and new rows     tx   8000 mean        14.2 us  open       0.1 ms  memory     1.5 MB  notices   33 c80b99c0fe81e72a
+     100  sqlite affected, one index        tx   8000 mean        65.9 us  open     245.9 ms  memory    24.2 MB  notices   33 c80b99c0fe81e72a  runs 119
+     100  sqlite affected, no index         tx   8000 mean       707.2 us  open    3683.8 ms  memory     6.3 MB  notices   33 c80b99c0fe81e72a  runs 119
+     100  dbsp   dbsp, new rows             tx   8000 mean       125.6 us  open    1382.9 ms  memory   322.4 MB  notices   33 c80b99c0fe81e72a
+     100  duckdb watcher                    tx    100 mean     27308.9 us  open     883.5 ms  memory    23.5 MB  notices    3 5365200e21940e0a
+      10  dbsp   dbsp, new rows             tx  10000 mean       125.9 us  open    1238.2 ms  memory   320.0 MB  notices    5 7ddb21e699da31ac
+      10  sqlite watcher                    tx  10000 mean        18.2 us  open     400.3 ms  memory     2.4 MB  notices    5 7ddb21e699da31ac
+      10  sqlite affected, one index        tx  10000 mean        19.7 us  open      52.7 ms  memory     5.4 MB  notices    5 7ddb21e699da31ac  runs 18
+      10  sqlite affected, no index         tx  10000 mean        80.7 us  open     404.0 ms  memory     2.4 MB  notices    5 7ddb21e699da31ac  runs 18
+      10  dbsp   dbsp, old and new rows     tx  10000 mean        12.7 us  open       0.1 ms  memory     1.9 MB  notices    5 7ddb21e699da31ac

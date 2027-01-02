@@ -12,3 +12,6 @@ study/public/
 study/out/
 out/
 .hypothesis/
+study/code/view_maintenance/data/
+study/code/view_maintenance/work/
+study/code/view_maintenance/ivm_rival/target/

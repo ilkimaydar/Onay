@@ -1,0 +1,1555 @@
+{
+ "table": [
+  {
+   "part": "A",
+   "setting": "1",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 82.33520620310155,
+   "median_us": 31.822000000000003,
+   "p95_us": 81.477,
+   "open_ms": 820.738572,
+   "mean_us_lo": 44.05481740870435,
+   "mean_us_hi": 212.2057064532266,
+   "memory_mb": 319.250432,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "ae4c70463efa2d1a"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 17.178
+  },
+  {
+   "part": "A",
+   "setting": "1",
+   "engine": "dbsp",
+   "way": "dbsp, old and new rows",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 13.125575787893947,
+   "median_us": 11.531,
+   "p95_us": 18.063,
+   "open_ms": 0.127178,
+   "mean_us_lo": 12.386940570285143,
+   "mean_us_hi": 21.94781910955478,
+   "memory_mb": 1.5851520000000079,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "ae4c70463efa2d1a"
+   ],
+   "initial_view_matches": [
+    "None"
+   ],
+   "empty_step_us": 4.95
+  },
+  {
+   "part": "A",
+   "setting": "1",
+   "engine": "duckdb",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 2688.042174402374,
+   "median_us": 2647.0359953236766,
+   "p95_us": 3531.3039988977835,
+   "open_ms": 65.03829100256553,
+   "mean_us_lo": 2684.3149128790874,
+   "mean_us_hi": 5558.192231005822,
+   "memory_mb": 17.096704000000003,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "1",
+   "engine": "sqlite",
+   "way": "affected, no index",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 16.19058828404324,
+   "median_us": 10.740994184743613,
+   "p95_us": 18.934995750896633,
+   "open_ms": 39.0024230000563,
+   "mean_us_lo": 15.3419778987394,
+   "mean_us_hi": 37.69244408201642,
+   "memory_mb": 2.4494080000000054,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "ae4c70463efa2d1a"
+   ],
+   "confirm_runs": [
+    1
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "1",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 13.60869391228125,
+   "median_us": 10.982003004755825,
+   "p95_us": 25.032997655216604,
+   "open_ms": 17.983336001634598,
+   "mean_us_lo": 13.074810737833658,
+   "mean_us_hi": 23.711210216853065,
+   "memory_mb": 2.437119999999993,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "ae4c70463efa2d1a"
+   ],
+   "confirm_runs": [
+    1
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "1",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 13.2796350296884,
+   "median_us": 11.564996384549886,
+   "p95_us": 19.247003365308046,
+   "open_ms": 48.79105199506739,
+   "mean_us_lo": 13.180248679363986,
+   "mean_us_hi": 21.208033419382843,
+   "memory_mb": 2.4576000000000136,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "ae4c70463efa2d1a"
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "10",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 87.22189544772387,
+   "median_us": 30.738999999999997,
+   "p95_us": 81.839,
+   "open_ms": 897.214608,
+   "mean_us_lo": 85.1237347673837,
+   "mean_us_hi": 125.93622781390695,
+   "memory_mb": 319.96723199999997,
+   "notices": [
+    5
+   ],
+   "notices_sha": [
+    "7ddb21e699da31ac"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 17.561999999999998
+  },
+  {
+   "part": "A",
+   "setting": "10",
+   "engine": "dbsp",
+   "way": "dbsp, old and new rows",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 12.712559779889945,
+   "median_us": 11.668999999999999,
+   "p95_us": 18.281,
+   "open_ms": 0.111967,
+   "mean_us_lo": 12.67448664332166,
+   "mean_us_hi": 13.202628414207103,
+   "memory_mb": 1.7981440000000077,
+   "notices": [
+    5
+   ],
+   "notices_sha": [
+    "7ddb21e699da31ac"
+   ],
+   "initial_view_matches": [
+    "None"
+   ],
+   "empty_step_us": 4.952999999999999
+  },
+  {
+   "part": "A",
+   "setting": "10",
+   "engine": "sqlite",
+   "way": "affected, no index",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 80.65327412328622,
+   "median_us": 14.008997823111713,
+   "p95_us": 24.216999008785933,
+   "open_ms": 403.9816279982915,
+   "mean_us_lo": 79.6742371464355,
+   "mean_us_hi": 84.50166581211619,
+   "memory_mb": 2.408447999999993,
+   "notices": [
+    5
+   ],
+   "notices_sha": [
+    "7ddb21e699da31ac"
+   ],
+   "confirm_runs": [
+    18
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "10",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 19.741491155161718,
+   "median_us": 14.619996363762766,
+   "p95_us": 32.98500087112188,
+   "open_ms": 49.60593499708921,
+   "mean_us_lo": 18.43451015951029,
+   "mean_us_hi": 23.24604460388481,
+   "memory_mb": 5.439487999999997,
+   "notices": [
+    5
+   ],
+   "notices_sha": [
+    "7ddb21e699da31ac"
+   ],
+   "confirm_runs": [
+    18
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "10",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    10000
+   ],
+   "mean_us": 18.170117044323106,
+   "median_us": 15.394005458801985,
+   "p95_us": 26.861001970246434,
+   "open_ms": 383.0902769987006,
+   "mean_us_lo": 17.8255733937559,
+   "mean_us_hi": 20.362958218418985,
+   "memory_mb": 2.2609920000000017,
+   "notices": [
+    5
+   ],
+   "notices_sha": [
+    "7ddb21e699da31ac"
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    8000
+   ],
+   "mean_us": 86.38305053158224,
+   "median_us": 30.466,
+   "p95_us": 74.342,
+   "open_ms": 1064.1964150000001,
+   "mean_us_lo": 79.61961225766103,
+   "mean_us_hi": 125.60770494058787,
+   "memory_mb": 322.367488,
+   "notices": [
+    33
+   ],
+   "notices_sha": [
+    "c80b99c0fe81e72a"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 17.672
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "engine": "dbsp",
+   "way": "dbsp, old and new rows",
+   "reps": 3,
+   "changes": [
+    8000
+   ],
+   "mean_us": 15.957268542839275,
+   "median_us": 12.908000000000001,
+   "p95_us": 22.096,
+   "open_ms": 0.12919599999999998,
+   "mean_us_lo": 14.217689180737962,
+   "mean_us_hi": 25.86687517198249,
+   "memory_mb": 1.4540799999999905,
+   "notices": [
+    33
+   ],
+   "notices_sha": [
+    "c80b99c0fe81e72a"
+   ],
+   "initial_view_matches": [
+    "None"
+   ],
+   "empty_step_us": 4.931
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "engine": "duckdb",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    100
+   ],
+   "mean_us": 24487.977357823278,
+   "median_us": 24247.10400373442,
+   "p95_us": 27698.505997250322,
+   "open_ms": 513.2450539967977,
+   "mean_us_lo": 22011.94602093892,
+   "mean_us_hi": 27308.86912651936,
+   "memory_mb": 23.474176,
+   "notices": [
+    3
+   ],
+   "notices_sha": [
+    "5365200e21940e0a"
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "engine": "sqlite",
+   "way": "affected, no index",
+   "reps": 3,
+   "changes": [
+    8000
+   ],
+   "mean_us": 682.118492813043,
+   "median_us": 47.95999848283827,
+   "p95_us": 115.95099931582808,
+   "open_ms": 3683.767546004674,
+   "mean_us_lo": 611.2222978069865,
+   "mean_us_hi": 707.1898867968564,
+   "memory_mb": 6.303743999999995,
+   "notices": [
+    33
+   ],
+   "notices_sha": [
+    "c80b99c0fe81e72a"
+   ],
+   "confirm_runs": [
+    119
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    8000
+   ],
+   "mean_us": 65.85777701434765,
+   "median_us": 48.084999434649944,
+   "p95_us": 88.4019973454997,
+   "open_ms": 245.88717000006,
+   "mean_us_lo": 61.39244463857819,
+   "mean_us_hi": 78.66000561740364,
+   "memory_mb": 24.186880000000016,
+   "notices": [
+    33
+   ],
+   "notices_sha": [
+    "c80b99c0fe81e72a"
+   ],
+   "confirm_runs": [
+    119
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    8000
+   ],
+   "mean_us": 59.52944217111858,
+   "median_us": 52.96400195220485,
+   "p95_us": 85.66100586904213,
+   "open_ms": 3925.576989997353,
+   "mean_us_lo": 58.88508015319244,
+   "mean_us_hi": 61.561479659479055,
+   "memory_mb": 6.193151999999998,
+   "notices": [
+    33
+   ],
+   "notices_sha": [
+    "c80b99c0fe81e72a"
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "1000",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    600
+   ],
+   "mean_us": 109.74552605042017,
+   "median_us": 57.808,
+   "p95_us": 336.40299999999996,
+   "open_ms": 4112.841647,
+   "mean_us_lo": 83.24835798319327,
+   "mean_us_hi": 128.0378605042017,
+   "memory_mb": 349.106176,
+   "notices": [
+    65
+   ],
+   "notices_sha": [
+    "53fdf5840580cd30"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 14.658999999999999
+  },
+  {
+   "part": "A",
+   "setting": "1000",
+   "engine": "dbsp",
+   "way": "dbsp, old and new rows",
+   "reps": 3,
+   "changes": [
+    600
+   ],
+   "mean_us": 27.060048739495798,
+   "median_us": 24.810000000000002,
+   "p95_us": 42.983,
+   "open_ms": 0.139154,
+   "mean_us_lo": 26.673238655462185,
+   "mean_us_hi": 27.209882352941175,
+   "memory_mb": 1.5360000000000014,
+   "notices": [
+    65
+   ],
+   "notices_sha": [
+    "53fdf5840580cd30"
+   ],
+   "initial_view_matches": [
+    "None"
+   ],
+   "empty_step_us": 4.993
+  },
+  {
+   "part": "A",
+   "setting": "1000",
+   "engine": "sqlite",
+   "way": "affected, no index",
+   "reps": 3,
+   "changes": [
+    600
+   ],
+   "mean_us": 9594.509823547633,
+   "median_us": 452.9840007307939,
+   "p95_us": 45392.91699620662,
+   "open_ms": 40094.007760999375,
+   "mean_us_lo": 8722.390867062912,
+   "mean_us_hi": 11926.767764553846,
+   "memory_mb": 103.33388800000002,
+   "notices": [
+    65
+   ],
+   "notices_sha": [
+    "53fdf5840580cd30"
+   ],
+   "confirm_runs": [
+    143
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "1000",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    600
+   ],
+   "mean_us": 735.5552737771322,
+   "median_us": 425.9690031176433,
+   "p95_us": 1730.450996547006,
+   "open_ms": 2110.6313460040838,
+   "mean_us_lo": 723.2545075146677,
+   "mean_us_hi": 745.6464672528654,
+   "memory_mb": 127.23404799999999,
+   "notices": [
+    65
+   ],
+   "notices_sha": [
+    "53fdf5840580cd30"
+   ],
+   "confirm_runs": [
+    143
+   ]
+  },
+  {
+   "part": "A",
+   "setting": "1000",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    600
+   ],
+   "mean_us": 541.8121563921244,
+   "median_us": 490.79400196205825,
+   "p95_us": 591.7150047025643,
+   "open_ms": 39914.23261199816,
+   "mean_us_lo": 485.2017916018973,
+   "mean_us_hi": 545.235505748732,
+   "memory_mb": 102.69081599999998,
+   "notices": [
+    65
+   ],
+   "notices_sha": [
+    "53fdf5840580cd30"
+   ]
+  },
+  {
+   "part": "B",
+   "setting": "1 (T1)",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 1155.5785230769231,
+   "median_us": 954.9639999999999,
+   "p95_us": 1979.013,
+   "open_ms": 1993.550156,
+   "mean_us_lo": 1122.0540615384616,
+   "mean_us_hi": 1567.2946615384615,
+   "memory_mb": 386.92864000000003,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 537.927
+  },
+  {
+   "part": "B",
+   "setting": "1 (T1)",
+   "engine": "duckdb",
+   "way": "reads",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 8876.31775377742,
+   "median_us": 9447.95199757209,
+   "p95_us": 10232.19600028824,
+   "open_ms": 594.353738000791,
+   "mean_us_lo": 8842.085635861178,
+   "mean_us_hi": 9825.283636037522,
+   "memory_mb": 331.03872,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    176
+   ],
+   "confirm_runs_same": [
+    176
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.4159519196742198
+  },
+  {
+   "part": "B",
+   "setting": "1 (T1)",
+   "engine": "sqlite",
+   "way": "again, index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 11593.285302642005,
+   "median_us": 10997.240999131463,
+   "p95_us": 15588.854999805335,
+   "open_ms": 392.8896529978374,
+   "mean_us_lo": 10960.376548777836,
+   "mean_us_hi": 11690.303666975336,
+   "memory_mb": 88.24832,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    200
+   ],
+   "confirm_runs_same": [
+    200
+   ],
+   "confirm_share_same": 1.0
+  },
+  {
+   "part": "B",
+   "setting": "1 (T1)",
+   "engine": "sqlite",
+   "way": "reads, index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 9637.320235644718,
+   "median_us": 10846.16499429103,
+   "p95_us": 11259.76099865511,
+   "open_ms": 759.0213030052837,
+   "mean_us_lo": 9417.646882148125,
+   "mean_us_hi": 11278.226451488594,
+   "memory_mb": 353.538048,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    176
+   ],
+   "confirm_runs_same": [
+    176
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.004666511242125904
+  },
+  {
+   "part": "B",
+   "setting": "1 (T1)",
+   "engine": "sqlite",
+   "way": "reads, no index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 93972.83202568546,
+   "median_us": 98745.31000241404,
+   "p95_us": 139645.20599984098,
+   "open_ms": 701.3221209999756,
+   "mean_us_lo": 92283.23826645441,
+   "mean_us_hi": 107295.8103282219,
+   "memory_mb": 308.076544,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    176
+   ],
+   "confirm_runs_same": [
+    176
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.0008160240962703677
+  },
+  {
+   "part": "B",
+   "setting": "1 (T2)",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 1787.9585282051282,
+   "median_us": 1176.596,
+   "p95_us": 3161.793,
+   "open_ms": 2451.705048,
+   "mean_us_lo": 954.9110974358974,
+   "mean_us_hi": 2153.8312102564105,
+   "memory_mb": 397.422592,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 696.12
+  },
+  {
+   "part": "B",
+   "setting": "1 (T2)",
+   "engine": "duckdb",
+   "way": "reads",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 19052.17628720073,
+   "median_us": 20957.058004569262,
+   "p95_us": 29960.318002849817,
+   "open_ms": 737.118579003436,
+   "mean_us_lo": 17813.635635889696,
+   "mean_us_hi": 23740.01112292694,
+   "memory_mb": 323.620864,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    159
+   ],
+   "confirm_runs_same": [
+    159
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.21775216671919073
+  },
+  {
+   "part": "B",
+   "setting": "1 (T2)",
+   "engine": "sqlite",
+   "way": "again, index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 21186.833200156867,
+   "median_us": 20529.784997052047,
+   "p95_us": 22248.97099949885,
+   "open_ms": 461.8584670024575,
+   "mean_us_lo": 20806.828646089296,
+   "mean_us_hi": 21774.714482158648,
+   "memory_mb": 84.45542400000001,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    200
+   ],
+   "confirm_runs_same": [
+    200
+   ],
+   "confirm_share_same": 1.0
+  },
+  {
+   "part": "B",
+   "setting": "1 (T2)",
+   "engine": "sqlite",
+   "way": "reads, index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 17426.87096926742,
+   "median_us": 20719.485000881832,
+   "p95_us": 26453.739003045484,
+   "open_ms": 672.9207940006745,
+   "mean_us_lo": 16864.08884091249,
+   "mean_us_hi": 18702.974492342222,
+   "memory_mb": 322.961408,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    159
+   ],
+   "confirm_runs_same": [
+    159
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.003942616491967305
+  },
+  {
+   "part": "B",
+   "setting": "1 (T2)",
+   "engine": "sqlite",
+   "way": "reads, no index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 58088.51000008125,
+   "median_us": 61734.0079988935,
+   "p95_us": 94216.6949971579,
+   "open_ms": 700.5531940012588,
+   "mean_us_lo": 53797.28419472648,
+   "mean_us_hi": 62074.26563062025,
+   "memory_mb": 288.17408,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    159
+   ],
+   "confirm_runs_same": [
+    159
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.0011339197720497453
+  },
+  {
+   "part": "B",
+   "setting": "1 (T3)",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 1746.5498666666667,
+   "median_us": 946.849,
+   "p95_us": 3630.331,
+   "open_ms": 3182.41298,
+   "mean_us_lo": 1158.1932153846153,
+   "mean_us_hi": 1759.0946307692307,
+   "memory_mb": 385.204224,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 611.3810000000001
+  },
+  {
+   "part": "B",
+   "setting": "1 (T3)",
+   "engine": "duckdb",
+   "way": "reads",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 6536.487897616238,
+   "median_us": 6556.173997523729,
+   "p95_us": 9477.758998400532,
+   "open_ms": 582.0151349980733,
+   "mean_us_lo": 6125.833251579211,
+   "mean_us_hi": 6659.068435934993,
+   "memory_mb": 294.97344,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    161
+   ],
+   "confirm_runs_same": [
+    161
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.588821347713355
+  },
+  {
+   "part": "B",
+   "setting": "1 (T3)",
+   "engine": "sqlite",
+   "way": "again, index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 427.73568207989086,
+   "median_us": 420.3229982522316,
+   "p95_us": 519.0169977140613,
+   "open_ms": 394.84388600249076,
+   "mean_us_lo": 422.26738990463605,
+   "mean_us_hi": 560.3129330362814,
+   "memory_mb": 82.706432,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    200
+   ],
+   "confirm_runs_same": [
+    200
+   ],
+   "confirm_share_same": 1.0
+  },
+  {
+   "part": "B",
+   "setting": "1 (T3)",
+   "engine": "sqlite",
+   "way": "reads, index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 397.68628197728106,
+   "median_us": 462.3080021701753,
+   "p95_us": 588.226001127623,
+   "open_ms": 680.0152510040789,
+   "mean_us_lo": 391.3993336027488,
+   "mean_us_hi": 522.9392463941342,
+   "memory_mb": 309.768192,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    161
+   ],
+   "confirm_runs_same": [
+    161
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.09220468993069013
+  },
+  {
+   "part": "B",
+   "setting": "1 (T3)",
+   "engine": "sqlite",
+   "way": "reads, no index",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 18659.35357905423,
+   "median_us": 21137.643001566175,
+   "p95_us": 30514.8100014776,
+   "open_ms": 708.0448670021724,
+   "mean_us_lo": 17102.42584626823,
+   "mean_us_hi": 22127.502604957837,
+   "memory_mb": 274.980864,
+   "notices": [
+    0
+   ],
+   "notices_sha": [
+    "4f53cda18c2baa0c"
+   ],
+   "confirm_runs": [
+    161
+   ],
+   "confirm_runs_same": [
+    161
+   ],
+   "confirm_share_same": 1.0,
+   "watch_part": 0.003367646701063588
+  },
+  {
+   "part": "B",
+   "setting": "10",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    60
+   ],
+   "mean_us": 1282.6162363636363,
+   "median_us": 952.788,
+   "p95_us": 2505.106,
+   "open_ms": 2047.152144,
+   "mean_us_lo": 994.4840727272727,
+   "mean_us_hi": 1618.0591272727272,
+   "memory_mb": 398.245888,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "41d2365415c1ed5f"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 528.832
+  },
+  {
+   "part": "B",
+   "setting": "10",
+   "engine": "duckdb",
+   "way": "reads",
+   "reps": 3,
+   "changes": [
+    60
+   ],
+   "mean_us": 99183.67678169902,
+   "median_us": 99622.38000298385,
+   "p95_us": 158149.1340039065,
+   "open_ms": 3963.3574200051953,
+   "mean_us_lo": 97228.81839975757,
+   "mean_us_hi": 118980.96009139078,
+   "memory_mb": 1908.576256,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "41d2365415c1ed5f"
+   ],
+   "confirm_runs": [
+    544
+   ],
+   "confirm_runs_same": [
+    492
+   ],
+   "confirm_share_same": 0.9044117647058824,
+   "watch_part": 0.18851744260813097
+  },
+  {
+   "part": "B",
+   "setting": "10",
+   "engine": "sqlite",
+   "way": "again, index",
+   "reps": 3,
+   "changes": [
+    60
+   ],
+   "mean_us": 69909.5967458561,
+   "median_us": 69384.39900113735,
+   "p95_us": 71251.43700250192,
+   "open_ms": 3245.1284839989967,
+   "mean_us_lo": 67233.34301773734,
+   "mean_us_hi": 70451.77634546152,
+   "memory_mb": 315.53536,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "41d2365415c1ed5f"
+   ],
+   "confirm_runs": [
+    600
+   ],
+   "confirm_runs_same": [
+    548
+   ],
+   "confirm_share_same": 0.9133333333333333
+  },
+  {
+   "part": "B",
+   "setting": "10",
+   "engine": "sqlite",
+   "way": "reads, index",
+   "reps": 3,
+   "changes": [
+    60
+   ],
+   "mean_us": 70180.14290925665,
+   "median_us": 70458.95000192104,
+   "p95_us": 103066.04699871968,
+   "open_ms": 4186.172653004178,
+   "mean_us_lo": 64682.450854558156,
+   "mean_us_hi": 71457.72312823366,
+   "memory_mb": 1923.62496,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "41d2365415c1ed5f"
+   ],
+   "confirm_runs": [
+    544
+   ],
+   "confirm_runs_same": [
+    492
+   ],
+   "confirm_share_same": 0.9044117647058824,
+   "watch_part": 0.002851106646883672
+  },
+  {
+   "part": "B",
+   "setting": "10",
+   "engine": "sqlite",
+   "way": "reads, no index",
+   "reps": 3,
+   "changes": [
+    60
+   ],
+   "mean_us": 635422.0782900071,
+   "median_us": 619604.1200018954,
+   "p95_us": 857977.0189971896,
+   "open_ms": 5034.600623999722,
+   "mean_us_lo": 565599.4399446751,
+   "mean_us_hi": 664768.7613825176,
+   "memory_mb": 1876.697088,
+   "notices": [
+    1
+   ],
+   "notices_sha": [
+    "41d2365415c1ed5f"
+   ],
+   "confirm_runs": [
+    544
+   ],
+   "confirm_runs_same": [
+    492
+   ],
+   "confirm_share_same": 0.9044117647058824,
+   "watch_part": 0.0003317712347609786
+  },
+  {
+   "part": "B",
+   "setting": "10, 200 changes",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    200
+   ],
+   "mean_us": 1347.2876666666666,
+   "median_us": 844.158,
+   "p95_us": 3330.056,
+   "open_ms": 2487.58797,
+   "mean_us_lo": 1253.5848564102564,
+   "mean_us_hi": 2131.298723076923,
+   "memory_mb": 398.979072,
+   "notices": [
+    2
+   ],
+   "notices_sha": [
+    "dd1cd31150c59a15"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 547.433
+  },
+  {
+   "part": "B",
+   "setting": "10, 200 changes",
+   "engine": "sqlite",
+   "way": "again, index",
+   "reps": 1,
+   "changes": [
+    200
+   ],
+   "mean_us": 80856.28629215092,
+   "median_us": 70465.49900405807,
+   "p95_us": 138121.63499824237,
+   "open_ms": 3365.490828997281,
+   "mean_us_lo": 80856.28629215092,
+   "mean_us_hi": 80856.28629215092,
+   "memory_mb": 314.609664,
+   "notices": [
+    2
+   ],
+   "notices_sha": [
+    "dd1cd31150c59a15"
+   ],
+   "confirm_runs": [
+    2000
+   ],
+   "confirm_runs_same": [
+    1708
+   ],
+   "confirm_share_same": 0.854
+  },
+  {
+   "part": "C",
+   "setting": "1500000",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 76.5951071339174,
+   "median_us": 31.427999999999997,
+   "p95_us": 109.779,
+   "open_ms": 4260.592845,
+   "mean_us_lo": 48.712672841051315,
+   "mean_us_hi": 89.26171264080101,
+   "memory_mb": 1577.0787839999998,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 17.069
+  },
+  {
+   "part": "C",
+   "setting": "1500000",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 65.66649086546684,
+   "median_us": 48.75299782725051,
+   "p95_us": 89.58100079325959,
+   "open_ms": 264.5469109993428,
+   "mean_us_lo": 63.18215267439589,
+   "mean_us_hi": 71.00271686521978,
+   "memory_mb": 23.66259199999999,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ],
+   "confirm_runs": [
+    57
+   ]
+  },
+  {
+   "part": "C",
+   "setting": "1500000",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 69.08470630638176,
+   "median_us": 53.258998377714306,
+   "p95_us": 88.58399814926088,
+   "open_ms": 8540.417873999104,
+   "mean_us_lo": 59.19254040970608,
+   "mean_us_hi": 88.34801940910357,
+   "memory_mb": 4.804608000000002,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ]
+  },
+  {
+   "part": "C",
+   "setting": "388806",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 90.36844705882353,
+   "median_us": 32.671,
+   "p95_us": 208.381,
+   "open_ms": 1008.0759290000001,
+   "mean_us_lo": 71.42944155193993,
+   "mean_us_hi": 91.31706007509386,
+   "memory_mb": 322.236416,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 20.919
+  },
+  {
+   "part": "C",
+   "setting": "388806",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 68.55057742924852,
+   "median_us": 49.54999894835055,
+   "p95_us": 98.51899812929332,
+   "open_ms": 347.91140299785184,
+   "mean_us_lo": 65.36428214651701,
+   "mean_us_hi": 69.54501874675539,
+   "memory_mb": 22.76966399999999,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ],
+   "confirm_runs": [
+    57
+   ]
+  },
+  {
+   "part": "C",
+   "setting": "388806",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 71.53625179473218,
+   "median_us": 70.67700062179938,
+   "p95_us": 114.27100253058597,
+   "open_ms": 4147.585004000575,
+   "mean_us_lo": 57.79917246013127,
+   "mean_us_hi": 73.92676369851229,
+   "memory_mb": 4.808703999999992,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ]
+  },
+  {
+   "part": "C",
+   "setting": "80000",
+   "engine": "dbsp",
+   "way": "dbsp, new rows",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 76.2568983729662,
+   "median_us": 28.672,
+   "p95_us": 131.33700000000002,
+   "open_ms": 234.456894,
+   "mean_us_lo": 71.92543704630789,
+   "mean_us_hi": 94.86664030037547,
+   "memory_mb": 118.68569600000001,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ],
+   "initial_view_matches": [
+    "True"
+   ],
+   "empty_step_us": 15.1
+  },
+  {
+   "part": "C",
+   "setting": "80000",
+   "engine": "sqlite",
+   "way": "affected, one index",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 55.31721557433704,
+   "median_us": 47.73800174007192,
+   "p95_us": 78.1499984441325,
+   "open_ms": 133.8935220046551,
+   "mean_us_lo": 54.8773497350057,
+   "mean_us_hi": 58.15212002852512,
+   "memory_mb": 2.506752000000006,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ],
+   "confirm_runs": [
+    57
+   ]
+  },
+  {
+   "part": "C",
+   "setting": "80000",
+   "engine": "sqlite",
+   "way": "watcher",
+   "reps": 3,
+   "changes": [
+    4000
+   ],
+   "mean_us": 55.97934397749046,
+   "median_us": 52.630995924118906,
+   "p95_us": 77.42200250504538,
+   "open_ms": 546.4449650025927,
+   "mean_us_lo": 55.92702330754212,
+   "mean_us_hi": 67.21166835960003,
+   "memory_mb": 2.437119999999993,
+   "notices": [
+    27
+   ],
+   "notices_sha": [
+    "6fbb76efb532b08d"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "part": "A",
+   "setting": "1",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "A",
+   "setting": "10",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "A",
+   "setting": "100",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "A",
+   "setting": "1000",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "B",
+   "setting": "1 (T1)",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "B",
+   "setting": "1 (T2)",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "B",
+   "setting": "1 (T3)",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "B",
+   "setting": "10",
+   "ways": 5,
+   "same_notices": true
+  },
+  {
+   "part": "B",
+   "setting": "10, 200 changes",
+   "ways": 2,
+   "same_notices": true
+  },
+  {
+   "part": "C",
+   "setting": "1500000",
+   "ways": 3,
+   "same_notices": true
+  },
+  {
+   "part": "C",
+   "setting": "388806",
+   "ways": 3,
+   "same_notices": true
+  },
+  {
+   "part": "C",
+   "setting": "80000",
+   "ways": 3,
+   "same_notices": true
+  }
+ ],
+ "expectations": {
+  "1 all ways send the same notices": true,
+  "2 D-old takes less time than W at every n": {
+   "1": true,
+   "10": true,
+   "100": true,
+   "1000": true
+  },
+  "3 D-new adds at least ten times the memory of W at n=100": true,
+  "4 part B n=10: D takes at most a tenth of the time of WR": true,
+  "5 at least half of the confirming runs find the preview unchanged": {
+   "1 (T1) duckdb reads": 1.0,
+   "1 (T1) sqlite reads, index": 1.0,
+   "1 (T1) sqlite reads, no index": 1.0,
+   "1 (T2) duckdb reads": 1.0,
+   "1 (T2) sqlite reads, index": 1.0,
+   "1 (T2) sqlite reads, no index": 1.0,
+   "1 (T3) duckdb reads": 1.0,
+   "1 (T3) sqlite reads, index": 1.0,
+   "1 (T3) sqlite reads, no index": 1.0,
+   "10 duckdb reads": 0.904,
+   "10 sqlite reads, index": 0.904,
+   "10 sqlite reads, no index": 0.904
+  },
+  "6 W at the large table at most 1.25 times W at the small one": 1.2341106807925621
+ },
+ "decision_rules": {
+  "D-old more than twice as fast as W at n=100": true,
+  "D-new more than twice as fast as W at n=100": false
+ }
+}
