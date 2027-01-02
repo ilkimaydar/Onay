@@ -80,7 +80,15 @@ FORMS = [
     ("DELETE FROM bug WHERE owner IN person", "name of a table"),
     ("DELETE FROM bug WHERE owner NOT IN person", "name of a table"),
     *[(f"DELETE FROM bug WHERE prio < {f}", "changes by itself") for f in ("date()", "time('now')", "datetime()", "julianday()", "unixepoch()", "strftime('%s')", "strftime('%s', lower('NOW'))",
-                                                                          "timediff('now', '2000-01-01')", "CURRENT_TIME", "random()", "changes()", "total_changes()", "last_insert_rowid()")],
+                                                                          "timediff('now', '2000-01-01')", "CURRENT_TIME", "random()", "changes()", "total_changes()", "last_insert_rowid()",
+                                                                          'date("now")', 'julianday("NOW")', "strftime('%s', \"now\")", 'datetime("subsec")', "datetime('subsecond')",
+                                                                          'date((("now")))', 'unixepoch("now", \'start of day\')', "date(/* no time */)", "strftime('%Y')")],
+    # a time value that the statement works out may come to 'now': refused, whatever it comes to
+    *[(f"DELETE FROM bug WHERE tag < {f}", "worked out by the statement") for f in (
+        "date('no' || 'w')", "date(x'6e6f77')", "date(CAST(x'6e6f77' AS TEXT))", "date(char(110, 111, 119))", "date(substr('xnow', 2))", "date(trim(' now '))", "date(replace('nxw', 'x', 'o'))",
+        """julianday(json_extract('["now"]', '$[0]'))""", "timediff(tag, 'no' || 'w')", "date((SELECT name FROM person WHERE id = 1))", "datetime(lower(owner))")],
+    # other spellings of the clock are not SQLite and are refused when the database runs the preview
+    *[(f"DELETE FROM bug WHERE tag < {f}", "database refuses") for f in ("CURDATE()", "SYSDATE", "LOCALTIMESTAMP", "UTC_DATE")],
     *[(f"DELETE FROM bug {tail}", "not kept in the log of changes") for tail in ("WHERE rowid = 1", "WHERE _rowid_ < 3", "WHERE oid = 2", "ORDER BY rowid DESC LIMIT 2",
                                                                                 "ORDER BY _rowid_ LIMIT 1", "WHERE prio > 0 ORDER BY oid LIMIT 1", "WHERE id IN (SELECT rowid FROM person)")],
     ("UPDATE bug SET owner = 'q' ORDER BY rowid LIMIT 1", "not kept in the log of changes"),
@@ -148,19 +156,19 @@ ACTIONS = [(noted("ON DELETE CASCADE"), 1, "DELETE FROM bug WHERE id = 1"), (not
 @pytest.mark.parametrize("ddl, ref, sql", ACTIONS)
 def test_foreign_key_action(tmp_path, ddl, ref, sql):
     fill = FILL + f"INSERT INTO note VALUES (5, {ref});"
-    assert "foreign-key action" in refusal(service(tmp_path, ddl=ddl, fill=fill, setup=("PRAGMA foreign_keys = ON",)), sql)
+    assert "foreign-key action" in refusal(service(tmp_path, ddl=ddl, fill=fill), sql)          # the service switches foreign keys on
     os.mkdir(tmp_path / "off")
-    assert exact(service(tmp_path / "off", ddl=ddl, fill=fill), sql) == "row"          # foreign keys not enforced: no action runs
+    assert exact(service(tmp_path / "off", ddl=ddl, fill=fill, setup=("PRAGMA foreign_keys = OFF",)), sql) == "row"          # switched off by hand: no action runs
 
 
 def test_foreign_key_action_on_the_table_itself(tmp_path):
     a = service(tmp_path, ddl="CREATE TABLE bug(id INTEGER PRIMARY KEY, owner TEXT, tag TEXT, prio INT REFERENCES bug(id) ON DELETE CASCADE);" + PERSON,
-                fill="INSERT INTO bug VALUES (1,'a','a',NULL),(2,'b','b',1);", setup=("PRAGMA foreign_keys = ON",))
+                fill="INSERT INTO bug VALUES (1,'a','a',NULL),(2,'b','b',1);")
     assert "foreign-key action" in refusal(a, "DELETE FROM bug WHERE id = 1")
 
 
 def test_foreign_key_without_action(tmp_path):
-    a = service(tmp_path, ddl=noted("ON DELETE RESTRICT"), fill=FILL + "INSERT INTO note VALUES (5, 1);", setup=("PRAGMA foreign_keys = ON",))
+    a = service(tmp_path, ddl=noted("ON DELETE RESTRICT"), fill=FILL + "INSERT INTO note VALUES (5, 1);")
     assert exact(a, "DELETE FROM bug WHERE id = 2") == "row"
     pid, _ = a.propose("DELETE FROM bug WHERE id = 1")
     with pytest.raises(Refused, match="FOREIGN KEY"):
@@ -169,7 +177,7 @@ def test_foreign_key_without_action(tmp_path):
 
 
 def test_constraint_checked_at_commit(tmp_path):
-    a = service(tmp_path, ddl=noted("DEFERRABLE INITIALLY DEFERRED"), fill=FILL + "INSERT INTO note VALUES (5, 1);", setup=("PRAGMA foreign_keys = ON",))
+    a = service(tmp_path, ddl=noted("DEFERRABLE INITIALLY DEFERRED"), fill=FILL + "INSERT INTO note VALUES (5, 1);")
     pid, _ = a.propose("DELETE FROM bug WHERE id = 1"); before = contents(a)
     with pytest.raises(Refused, match="FOREIGN KEY"):
         a.approve(pid)
@@ -266,7 +274,7 @@ def test_column_without_a_type(tmp_path):
     pid, _ = a.propose("UPDATE bug SET prio = z / (SELECT count(*) FROM person)")             # 5 / 2 is 2, 5.0 / 2 is 2.5
     qid, _ = a.propose("UPDATE bug SET owner = z WHERE id = 1")
     other = somebody(a); other.execute("UPDATE bug SET z = 5.0"); other.close()
-    assert a.news() == {pid: False}
+    assert a.news() == {pid: False, qid: False}                                             # qid: owner would become '5.0', not '5'
     assert not a.approve(pid) and not a.approve(qid)                                        # 5.0 is not the 5 that was shown
     a.refresh(qid)
     assert a.approve(qid) and contents(a)["bug", 1]["owner"] == "5.0"
@@ -333,6 +341,21 @@ def test_accepted(tmp_path, sql, cls):
 def test_columns_read_without_being_named_are_watched(tmp_path, sql, change):
     a = service(tmp_path); pid, _ = a.propose(sql)
     other = sqlite3.connect(a.db.execute("PRAGMA database_list").fetchone()[2], isolation_level=None); other.execute(change); other.close()
+    assert a.news() == {pid: False} and not a.approve(pid)
+
+
+COMMON = "CREATE TABLE bug(id INTEGER PRIMARY KEY, owner TEXT, n INT); CREATE TABLE person(id INTEGER PRIMARY KEY, name TEXT, n INT);"
+
+
+@pytest.mark.parametrize("sql", [
+    "DELETE FROM bug WHERE id IN (SELECT b.id FROM bug b JOIN person p USING (n))",
+    "DELETE FROM bug WHERE id IN (SELECT id FROM bug NATURAL JOIN person)",
+])
+def test_a_join_column_that_is_not_the_key_is_watched(tmp_path, sql):
+    a = service(tmp_path, ddl=COMMON, fill="INSERT INTO bug VALUES (1,'ann',5),(2,'ben',2); INSERT INTO person VALUES (1,'ann',5),(2,'ben',7);",
+                schema={"bug": ("id", ["id", "owner", "n"]), "person": ("id", ["id", "name", "n"])})
+    pid, _ = a.propose(sql)
+    other = somebody(a); other.execute("UPDATE person SET n = 9 WHERE id = 1"); other.close()
     assert a.news() == {pid: False} and not a.approve(pid)
 
 

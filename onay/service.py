@@ -1,19 +1,21 @@
 """service.py: approvals of writes on one SQLite file, and the same as a tool service (Model Context Protocol, revision 2026-07-28, Python SDK 2.x).
 
-Tools: propose_write(sql) shows what a write would do and opens a preview; approve(preview) commits it if the preview,
-computed again inside the committing transaction, is still the one that was shown; refresh(preview) shows the current
-state under the same address; withdraw(preview).
-Every open preview is a resource, preview://<number>. The server reads the log of changes every few milliseconds and sends
-the protocol's own message "resource updated" when a preview stops being true, or becomes true again.
+Tools: propose_write(sql) shows what a write would do and opens a preview; approve(preview, version) commits it if the
+version is that of the preview now open and the preview, computed again inside the committing transaction, is still the
+one that was shown; refresh(preview) shows the current state under the same address; withdraw(preview).
+Every open preview is a resource, preview://<number>, with all listed rows, all rows that differ, and a version: a hash of
+the listed rows, which a refresh changes when it changes the listing. The server reads the log of changes every few
+milliseconds and sends the protocol's own message "resource updated" when a preview stops being true or becomes true
+again, and after every refresh. Foreign keys are switched on, so that actions and checks of the schema run as declared.
 Run: python -m onay DATABASE.db '{"bug": ["id", ["id", "owner", ...]]}'
 
 A statement is refused, with the reason, when its preview would not be true to it (Plan.unfollowed, guard.check and
 guard.confirm), and the approving transaction commits only if exactly the listed rows were changed, to the listed values
-(guard.write). The steps are those of the service of our experiments (study/code/watch/service.py), which does not refuse
-these; here the service also checks its inputs, says in words what is wrong, and can take its log and its triggers out of
-the database again.
+(guard.write). The steps are those of the service of our current programs (study/code/current/watch/service.py); the one of
+the first experiments (study/code/watch/service.py) does not refuse these. Here the service also checks its inputs, says in
+words what is wrong, and can take its log and its triggers out of the database again.
 """
-import contextlib, json, os, re, sqlite3
+import contextlib, hashlib, json, os, re, sqlite3
 
 import sqlglot
 
@@ -26,15 +28,16 @@ class Approvals:
     """Approvals(path, {table: (key, [columns])}): previews of writes on one SQLite file, and a notice when one of them stops being true.
 
     propose(sql)     opens a preview; returns (its number, news). Refused (a ValueError) with the reason if the preview would not be true to the statement
-    look(number)     what a person reads: statement, rows, listing, differs (the rows that have changed since), holds
+    look(number)     what a person reads: statement, rows, listing, differs (the rows that have changed since), holds, version
     news()           changes since the last call: {number: True if the preview holds, False if it does not}
     refresh(number)  the preview of the same write in the current state
-    approve(number)  computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written, False if not,
-                     Refused if the write would change anything but the listed rows to the listed values
+    approve(number, version)  computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written, False if not,
+                     Refused if the write would change anything but the listed rows to the listed values, or if the version (from look) is not that of the open preview
     withdraw(number) closes a preview without writing
     tidy(), leave()  shorten the log; take log and triggers out of the database
 
-    It adds to every table that you name a second table _log_<table> and four triggers, and switches the file to write-ahead logging. Use one object per file."""
+    It adds to every table that you name a second table _log_<table> and four triggers, switches the file to write-ahead logging and its own
+    connection to foreign keys on. Use one object per file."""
 
     def __init__(self, path, schema):
         if not os.path.isfile(path):
@@ -44,6 +47,7 @@ class Approvals:
         self.before = self.db.execute("PRAGMA journal_mode").fetchone()[0]
         self.db.execute("PRAGMA journal_mode=WAL"); self.db.execute("PRAGMA synchronous=NORMAL")
         self.db.execute("PRAGMA recursive_triggers=ON")           # a REPLACE conflict then runs the delete triggers: the log sees the row that goes
+        self.db.execute("PRAGMA foreign_keys=ON")                 # off by default in SQLite; the guard refuses statements that would set off an action
         self.host = SQLiteHost(self.db, self.schema, stamp=True)
         for t in self.schema:
             self.host.govern(t); self.host.pos[t] = self.host.position(t)
@@ -121,10 +125,19 @@ class Approvals:
         if not self.watch.open:
             self.again = False                                    # back to the log, from here on
 
-    def approve(self, pid):
+    def preview_version(self, pid):
+        """a mark of the listed rows: it changes when a refresh changes the listing"""
+        return hashlib.blake2b(repr(sorted(map(repr, self.shown[pid]))).encode(), digest_size=8).hexdigest()
+
+    def approve(self, pid, version=None):
         """computes the preview again inside the writing transaction and writes only if it is the one that was shown; True if written, False if it has changed.
-        Refused, and nothing written, if the statement can no longer be previewed or would change anything but the listed rows to the listed values"""
-        pid = self._open(pid); opened = self.watch.open[pid][0]; self.db.execute("BEGIN IMMEDIATE")
+        Refused, and nothing written, if the statement can no longer be previewed or would change anything but the listed rows to the listed values.
+        version: that of the preview that the approver read (look). The server always asks for it, so that a preview that a refresh has replaced
+        since then is not committed; None, for a program of your own, approves the preview that is open."""
+        pid = self._open(pid)
+        if version is not None and version != self.preview_version(pid):
+            raise Refused("the preview has been replaced since this version was read; read it again")
+        opened = self.watch.open[pid][0]; self.db.execute("BEGIN IMMEDIATE")
         try:
             plan, now, _ = self._preview(opened.sql, opened.cls); same = self._same(now, pid)
             if same:
@@ -166,9 +179,9 @@ class Approvals:
         """the changes as the log shows them"""
         said = self.watch.step()
         for pid in [p for p in said if p in self.now]:            # rows that the statement reads have changed: one run of the preview query decides
-            plan = self.watch.open[pid][0]; was = self._same(self.now[pid], pid); again = Plan(plan.sql, self.schema); again.by_text = "reads", again.why
-            rows, parts = again.preview(self.host.run)
-            self.watch.drop(pid); self.watch.add(pid, plan, parts); self.now[pid] = rows; is_ = self._same(rows, pid)
+            plan = self.watch.open[pid][0]; was = self._same(self.now[pid], pid)
+            rows = self.host.run(plan.listing_sql); self.watch.rebase(pid)        # the listing alone; the watched rows are not read again
+            self.now[pid] = rows; is_ = self._same(rows, pid)
             if is_ == was:
                 said.pop(pid)
             else:
@@ -203,19 +216,20 @@ class Approvals:
             return {}
         self.version = v; return self.step()
 
-    def look(self, pid, listing=20):
-        """what a person reads before approving. listing: how many rows are shown (None: all); rows is the number of all, differing_rows of those that have changed"""
+    def look(self, pid, listing=None):
+        """what a person reads before approving: all listed rows and all rows that differ. rows is the number of listed rows, differing_rows of those that have changed,
+        version the mark to hand to approve. listing=n cuts the listing after n rows, for a program that shows them in pages"""
         pid = self._open(pid); plan, parts, w = self.watch.open[pid]
         if pid in self.now and self.now[pid] is None:
             holds = False; differs = [{"row": None, "error": "the statement raises an error on the rows as they are now"}]
         elif pid in self.now:                                     # a looked-up value is named by its column and the key of its row
             name = lambda r: r[:2] if isinstance(r[0], str) and r[0].endswith(" of row") else r[0]
             a, b = ({name(r): r[1:] for r in x} for x in (self.shown[pid], self.now[pid])); holds = self._same(self.now[pid], pid)
-            differs = [{"row": k, "shown": a.get(k), "now": b.get(k)} for k in sorted(set(a) | set(b), key=repr) if a.get(k) != b.get(k)]
+            differs = [{"row": k, "shown": a.get(k), "now": b.get(k)} for k in sorted(set(a) | set(b), key=repr) if repr(a.get(k)) != repr(b.get(k))]
         else:
             holds = w.holds; differs = [{"row": k, "shown": parts[i].shown.get(k), "now": x} for (i, k), x in w.diff.items()]
-        return {"preview": pid, "statement": plan.sql, "holds": holds, "log_decides": plan.exact, "rows": len(self.shown[pid]), "listing": self.shown[pid][:listing],
-                "differing_rows": len(differs), "differs": differs[:listing], "changed_at": self.changed.get(pid)}
+        return {"preview": pid, "version": self.preview_version(pid), "statement": plan.sql, "holds": holds, "log_decides": plan.exact, "rows": len(self.shown[pid]),
+                "listing": self.shown[pid][:listing], "differing_rows": len(differs), "differs": differs, "changed_at": self.changed.get(pid)}
 
     def tidy(self):
         """removes the rows of the log that this object has read; returns their number"""
@@ -273,11 +287,11 @@ def serve(path, schema, ms=10, approve=True):
         """Shows what an UPDATE, DELETE or INSERT would do. Nothing is written. Listen to preview://<number>."""
         return await answer(lambda: opened(sql))
 
-    async def commit(preview: str) -> str:
-        """Commits the write if its preview is still the one that was shown. Only after a person has said yes to this preview."""
+    async def commit(preview: str, version: str) -> str:
+        """Commits the write if this version of its preview is the one that is open and still true. Only after a person has said yes to this version."""
         def call():
             try:
-                out = {"committed": a.approve(preview)}
+                out = {"committed": a.approve(preview, version)}
             except Refused as e:
                 out = {"committed": False, "refused": str(e)}
             return a.step(), out
@@ -288,7 +302,7 @@ def serve(path, schema, ms=10, approve=True):
     @s.tool()
     async def refresh(preview: str) -> str:
         """Shows the preview of the same write in the current state."""
-        return await answer(lambda: (a.refresh(preview), a.look(preview)))
+        return await answer(lambda: ([*a.refresh(preview), preview], a.look(preview)))          # the resource has changed, whoever asked
 
     @s.tool()
     async def withdraw(preview: str) -> str:

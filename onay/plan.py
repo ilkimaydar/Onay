@@ -28,11 +28,14 @@ import sqlglot
 import sqlglot.expressions as E
 from sqlglot.errors import ParseError
 
+from .hosts import column_types
+
 VOLATILE = {"random", "rand", "randomblob", "uuid", "gen_random_uuid", "now", "currentdate", "currenttime", "currenttimestamp",
             "current_date", "current_time", "current_timestamp", "today", "getdate", "sysdate", "localtime", "localtimestamp", "date", "datetime", "julianday", "strftime", "unixepoch"}
 AGG = (E.Max, E.Min, E.Sum, E.Avg, E.Count, E.ArrayAgg, E.GroupConcat, E.Stddev, E.Variance)
 TIMED = {"date", "time", "datetime", "julianday", "unixepoch", "strftime", "timediff"}      # they read the clock when no time is given
 COUNTERS = {"changes", "total_changes", "last_insert_rowid"}                               # what the connection did last
+CLOCK = ("now", "subsec", "subsecond")                                                     # as a time value each of these reads the clock
 ROWID = {"rowid", "_rowid_", "oid"}
 COMPARE = (E.EQ, E.NEQ, E.GT, E.GTE, E.LT, E.LTE, E.NullSafeEQ, E.NullSafeNEQ)
 
@@ -463,14 +466,66 @@ class Plan:
         for f in t.find_all(E.Func):
             n = (f.name if isinstance(f, E.Anonymous) else "strftime" if isinstance(f, E.TimeToStr) else type(f).__name__).lower()
             given = f.expressions if isinstance(f, E.Anonymous) else f.this
-            if n in COUNTERS or n in TIMED and (not given or any(x.is_string and x.this.lower() in ("now", "subsec", "subsecond") for x in f.find_all(E.Literal))):
+            quoted = [c.name for c in f.find_all(E.Column) if not c.table and c.this.args.get("quoted")]      # SQLite reads "now" as 'now' when no column has the name
+            if n in COUNTERS or n in TIMED and (not given or any(x.lower() in CLOCK for x in quoted + [x.this for x in f.find_all(E.Literal) if x.is_string])):
                 return f"{n} changes by itself"
         for c in t.find_all(E.Column):
             if c.name.lower() in ROWID and c.name.lower() not in (x.lower() for x in self.schema[self._home(c, t)][1]):
                 return f"{c.name} is not kept in the log of changes; name the key column instead"
         if self.dialect == "sqlite" and any(self._late(e) for _, e in self.sets):
             return "a subquery in SET reads the table that the statement changes and may be worked out after rows have changed"
+        if self.dialect == "sqlite":
+            return self._time_values()[0]
         return None
+
+    def _time_values(self):
+        """The time values that the date functions of SQLite are given, read from the words of the statement: (why not, columns).
+        Followed are a number, NULL, a text that does not ask for the clock, and a column of a governed table (columns: {(table, column)}
+        of these, whose rows must not hold 'now'). Anything that the statement works out may come to 'now' and is refused."""
+        words = sqlglot.Dialect.get_or_raise("sqlite").tokenize(self.sql)
+        kind = [w.token_type.name for w in words]
+        tables = [t for t in self.schema if t == self.table or any(x.name.lower() == t.lower() for x in self.tree.find_all(E.Table))]
+        aliases = {a.alias.lower() for a in self.tree.find_all(E.Alias)}
+        columns = set()
+        for i, word in enumerate(words[:-1]):
+            name = word.text.lower()
+            if name not in TIMED or kind[i + 1] != "L_PAREN" or kind[i] == "STRING" or i and kind[i - 1] == "INTO":
+                continue
+            given, depth = [[]], 0
+            for j in range(i + 2, len(words)):
+                if depth == 0 and kind[j] == "R_PAREN":
+                    break
+                depth += {"L_PAREN": 1, "R_PAREN": -1}.get(kind[j], 0)
+                if depth == 0 and kind[j] == "COMMA":
+                    given.append([])
+                else:
+                    given[-1].append(j)
+            values = given[:2] if name == "timediff" else given[1:2] if name == "strftime" else given[:1]
+            if not values or not all(values):
+                return f"{name} changes by itself", columns                      # no time value: the clock
+            for at in values:
+                while len(at) > 2 and kind[at[-2]] == "COLLATE":
+                    at = at[:-2]
+                while len(at) > 1 and kind[at[0]] == "L_PAREN" and kind[at[-1]] == "R_PAREN":
+                    at = at[1:-1]
+                if len(at) == 2 and kind[at[0]] in ("DASH", "PLUS") and kind[at[1]] == "NUMBER":
+                    at = at[1:]
+                last = words[at[-1]].text.lower()
+                if len(at) == 1 and kind[at[0]] in ("NUMBER", "NULL"):
+                    continue
+                if len(at) == 1 and kind[at[0]] in ("STRING", "IDENTIFIER") and last in CLOCK:
+                    return f"{name} changes by itself", columns
+                if len(at) == 1 and kind[at[0]] == "STRING":
+                    continue
+                if len(at) in (1, 3) and all(kind[j] == "DOT" for j in at[1::2]) and kind[at[0]] != "STRING":
+                    here = {(t, c) for t in tables for c in self.schema[t][1] if c.lower() == last}
+                    if here and last not in aliases:
+                        columns |= here
+                        continue
+                    if len(at) == 1 and kind[at[0]] == "IDENTIFIER":              # "2027-01-01": no column has the name, so SQLite takes the text
+                        continue
+                return f"{name}: its time value is worked out by the statement and could be 'now'; give a column, a number or a text", columns
+        return None, columns
 
     def _late(self, expression):
         """Is a subquery of this SET expression that reads the changed table possibly worked out after rows have changed? SQLite works it out
@@ -515,7 +570,7 @@ class Plan:
         def kind(column):
             table = self._home(column, tree)
             if table not in types:
-                types[table] = {r[0].lower(): affinity(r[1]) for r in run(f"SELECT name, type FROM pragma_table_info('{table}')")}
+                types[table] = {c.lower(): affinity(t) for c, t in column_types(run, table).items()}
             return types[table].get(column.name.lower(), "number")               # rowid
 
         def bare(e):
@@ -585,6 +640,10 @@ class Plan:
         why = self.unfollowed()
         if why:
             raise Refused(why)
+        if self.dialect == "sqlite":
+            for t, c in sorted(self._time_values()[1]):             # a row that holds 'now' would be judged by the clock
+                if run(f"SELECT 1 FROM {t} WHERE lower(CAST({c} AS TEXT)) IN ('now', 'subsec', 'subsecond') LIMIT 1"):
+                    raise Refused(f"the column {c} of {t} holds 'now' in some row, which a date function reads as the clock")
         self.cls, self.why = self.by_text
         # classify() goes by the shape of the statement alone; before a listing is taken the inner selection has to be a plain one over its own table
         if self.cls == "extreme" and self._extreme(strict=True) is None or self.cls == "lookup" and any(self._lookup(x, strict=True) is None for x in self.tree.find_all(E.Subquery)):
@@ -667,14 +726,15 @@ class Plan:
                 used |= {c.lower() for c, _ in self.sets}
             show = [c for c in cols if (wide or c.lower() in used) and c != key]
             # a column without type affinity holds 5 and 5.0, which are equal as values and not the same to a statement: the type is watched, too
-            bare = {r[0].lower() for r in run(f"SELECT name, type FROM pragma_table_info('{name}')") if affinity(r[1]) == "none"} if self.dialect == "sqlite" else set()
+            bare = {c.lower() for c, t in column_types(run, name).items() if affinity(t) == "none"} if self.dialect == "sqlite" else set()
             typed = [c for c in show if c.lower() in bare]
             p = Part(name, key, show + [f"typeof {c}" for c in typed], [f"{name}.{c}" for c in show] + [f"typeof({name}.{c})" for c in typed], None, name)
             if any(q.table == p.table and q.names == p.names for q in parts):
                 continue
             p.shown = {r[0]: tuple(r[1:]) for r in run(p.select(name))}; parts.append(p)
         if self.kind == "insert":
-            return run(text(self.tree.expression, d)), parts
+            self.listing_sql = text(self.tree.expression, d)
+            return run(self.listing_sql), parts
         # the listing itself: the statement's own condition, run by the database
         sel = E.select(E.column(self.key, table=self.alias)); src = self.tree.this.copy(); q = sel.from_(src)
         extra = self.tree.args.get("from_") or self.tree.args.get("from")

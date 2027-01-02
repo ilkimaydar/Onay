@@ -26,7 +26,7 @@ class RowWatcher:
                 now[r[0]] = tuple(r[1:])
         for k in changed:
             x = now.get(k)
-            if x == p.shown.get(k):
+            if repr(x) == repr(p.shown.get(k)):      # the same values of the same kind: in a column without a type 5 can become 5.0
                 self.diff.pop((i, k), None)
             else:
                 self.diff[i, k] = x

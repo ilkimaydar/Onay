@@ -6,6 +6,17 @@ path of the service adds the log rows to the transaction. A log row holds: seq, 
 from .watcher import RowWatcher, SumWatcher
 
 
+def column_types(run, table):
+    """{column: declared type} of a SQLite table, as the type decides what is converted. In a STRICT table a column of type ANY
+    converts nothing; anywhere else the word ANY would convert, so such a column is given as one without a type"""
+    types = {r[0]: r[1] for r in run(f"SELECT name, type FROM pragma_table_info('{table}')")}
+    if any((t or "").upper() == "ANY" for t in types.values()):
+        made = run(f"SELECT sql FROM sqlite_master WHERE type = 'table' AND name = '{table}' COLLATE NOCASE")
+        if made and "STRICT" in made[0][0].rsplit(")", 1)[-1].upper():
+            types = {c: "" if (t or "").upper() == "ANY" else t for c, t in types.items()}
+    return types
+
+
 class Host:
     """common part: schema = {table: (key, [columns])}; the queries on the log have one parameter, the last position read"""
     arg = "?1"
@@ -46,7 +57,7 @@ class SQLiteHost(Host):
     def govern(self, table):
         k, cols = self.schema[table]; o = self.old
         # the log columns get the declared types of the table: SQLite converts by them when it compares
-        ty = {r[1]: r[2] for r in self.db.execute(f"PRAGMA table_info({table})")}
+        ty = column_types(self.run, table)
         made = self.db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)).fetchone()
         if made is None:
             raise ValueError(f"the database has no table {table!r}")
@@ -122,6 +133,18 @@ class Watch:
             for k in list(p.shown) + [k for j, k in getattr(w, "diff", {}) if j == i]:
                 self.lists[p.table].get(k, set()).discard((pid, i))
         self.all = {}
+
+    def rebase(self, pid):
+        """The rows as they are now become those that the preview was taken from (after a confirming run of a preview that the
+        log cannot decide). Only the differing rows are written over; the tables are not read again."""
+        _, parts, w = self.open[pid]
+        for (i, k), x in w.diff.items():
+            p = parts[i]
+            if x is None:
+                p.shown.pop(k, None); self.lists[p.table].get(k, set()).discard((pid, i))
+            else:
+                p.shown[k] = x
+        w.diff.clear()
 
     def _common(self, t):
         if t not in self.all:

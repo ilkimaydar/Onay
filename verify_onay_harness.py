@@ -42,10 +42,16 @@ def main():
     listed = {x[2]: x[1] for x in (line.split("\t") for line in text("study", "MANIFEST.tsv").split("\n")) if len(x) == 3}
     with open(os.path.join(ROOT, "study", "code", "watch", "plan.py"), "rb") as f:
         as_ran = hashlib.sha256(f.read()).hexdigest() == listed.get("code/watch/plan.py")
-    same = text("onay", "watcher.py") == text("study", "code", "watch", "watcher.py")
-    a, b = text("onay", "hosts.py").split("\n"), text("study", "code", "watch", "hosts.py").split("\n")
-    new, old = [x for x in a if x not in b], [x for x in b if x not in a]      # a time stamp that every version of SQLite knows, and two messages in words
-    check("sources equal those of the experiments, but for plan.py", same and as_ran and len(new) <= 7 and len(old) <= 3 and all("julianday" in x or "made" in x or "raise ValueError" in x for x in new), f"watcher.py equal; plan.py of the experiments unchanged in study/; hosts.py but for {len(new)} lines (time stamp, messages); service.py has the same steps, more checks and more messages")
+    # watcher.py differs in one line: a listed value is the same only if it is of the same kind (5 is not 5.0)
+    same = [x for x in text("onay", "watcher.py").split("\n") if "repr(x) == repr(p.shown.get(k))" not in x] == [x for x in text("study", "code", "watch", "watcher.py").split("\n") if x.strip() != "if x == p.shown.get(k):"]
+    # hosts.py of the package against that of the later runs (study/code/current), without the one function that reads the types of a STRICT table
+    ours = text("onay", "hosts.py")
+    start, end = ours.index("def column_types"), ours.index("class Host:")
+    a, b = (ours[:start] + ours[end:]).split("\n"), text("study", "code", "current", "watch", "hosts.py").split("\n")
+    new, old = [x for x in a if x not in b], [x for x in b if x not in a]      # a time stamp that every version of SQLite knows, messages in words, the call of that function
+    close = len(new) <= 7 and len(old) <= 4 and all(any(w in x for w in ("julianday", "made", "raise ValueError", "column_types")) for x in new)
+    check("sources against those of the experiments", same and as_ran and close,
+          f"watcher.py equal but for one comparison; plan.py of the experiments unchanged in study/; hosts.py as in the later runs but for {len(new)} lines (time stamp, messages, column types) and one function; service.py has the same steps, more checks and more messages")
     r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_watch.py", "tests/test_property.py", "tests/test_combined.py", cwd=os.path.join(ROOT, "study", "code"))
     check("unit tests of the experiments (the part on DuckDB only if duckdb is installed)", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
